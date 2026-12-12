@@ -1,125 +1,103 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Projects | Japhette Alec Pulido — Loomwell Ops</title>
-<meta name="theme-color" content="#13112b">
-<script>(function(){var r=document.documentElement,s=null;try{s=localStorage.getItem("theme")}catch(e){}if(s!=="dark"&&s!=="light"){s=window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"}r.setAttribute("data-theme",s)})();</script>
+<meta name="theme-color" content="#07060f">
+<script>(function(){var r=document.documentElement;r.className+=" js";var s=null;try{s=localStorage.getItem("theme")}catch(e){}if(s!=="dark"&&s!=="light"){s="dark"}r.setAttribute("data-theme",s)})();</script>
 <meta name="description" content="Four web apps built by Japhette Alec Pulido: Content Calendar, Job Application Tracker, Budget Tracker, and Contacts and Pipeline CRM.">
 <link rel="canonical" href="https://loomwell-ops.github.io/projects.html">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="spatial.css">
 <style>
-:root{--bg:#f6f5fd;--band:#edebfa;--surface:#fff;--ink:#1a1840;--muted:#55547a;--line:#dedcf2;--accent:#4b3fd6;--accent-ink:#fff;--warm:#c24e17;--glow:rgba(75,63,214,.2);--bgimg:url(bg-light.webp);--r1:20px;--r2:12px}
-:root[data-theme="dark"]{--bg:#13112b;--band:#1a1738;--surface:#1d1a3f;--ink:#f1f0fc;--muted:#b0aed6;--line:#2f2b5e;--accent:#9c93ff;--accent-ink:#13112b;--warm:#ff9a76;--glow:rgba(156,147,255,.32);--bgimg:url(bg.jpg)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,sans-serif;padding-bottom:3rem}
-::selection{background:var(--accent);color:var(--accent-ink)}
-.wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
-h1,h2{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;margin:0;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-header{position:relative;overflow:hidden;padding:calc(1rem + env(safe-area-inset-top,0px)) 0 3.5rem}
-header::before{content:"";position:absolute;inset:0;background:var(--bgimg) 75% 0/cover no-repeat}
-header::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 75% 20%,transparent 35%,color-mix(in srgb,var(--bg) 70%,transparent) 100%),linear-gradient(180deg,transparent 40%,var(--bg) 100%)}
-header>*{position:relative;z-index:1}
-nav{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;padding-bottom:1.5rem}
-.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
-.brand-mark{width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;font:700 .9rem "Bricolage Grotesque",sans-serif;background:linear-gradient(135deg,var(--accent),var(--warm));color:var(--accent-ink)}
-.brand strong{font-weight:500}
-.nav-links{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
-.nav-links a,#theme{font:inherit;font-size:.9rem;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;cursor:pointer;min-height:36px;display:inline-flex;align-items:center}
-.nav-links a:hover,#theme:hover{border-color:var(--accent)}
-h1{font-size:clamp(2.4rem,7vw,4.2rem);margin-top:2.5rem;max-width:14ch}
-.hero-p{color:var(--ink);opacity:.88;max-width:52ch;margin:1.1rem 0 0}
-main{padding:1rem 0 2rem;display:grid;gap:1.25rem}
-@media (min-width:56rem){main{grid-template-columns:1fr 1fr;align-items:start}}
-.proj-card{padding:1.6rem;border-radius:var(--r1);border:1px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(140deg,var(--accent),transparent 62%) border-box;box-shadow:0 18px 44px var(--glow)}
-.proj-card h2{font-size:1.6rem}
-.proj-card p{color:var(--muted);margin:.7rem 0 1.25rem;max-width:62ch}
-.btns{display:flex;gap:.7rem;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:.8rem 1.3rem;border-radius:var(--r2);font-weight:500;text-decoration:none;border:2px solid var(--accent);color:var(--accent);min-height:48px;transition:transform .15s,box-shadow .15s}
-.btn.main{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 24px var(--glow)}
-.btn:active{transform:scale(.97);box-shadow:0 0 22px var(--glow)}
-@media (max-width:30rem){.btns{flex-direction:column}.btn{width:100%}}
-details{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:1rem}
-summary{cursor:pointer;font-weight:500;color:var(--accent);list-style:none;display:flex;justify-content:space-between;gap:1rem;min-height:32px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.4rem;line-height:1}
-details[open] summary::after{content:"\2212"}
-iframe.demo{width:100%;height:min(70vh,580px);border:1px solid var(--line);border-radius:var(--r2);margin-top:.9rem;background:#fff}
-.note{font-size:.82rem;color:var(--muted);margin:.6rem 0 0}
-@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+.proj-hero { padding: 2.25rem 0 1.25rem; }
+.proj-hero p { color: var(--muted); max-width: 54ch; margin: 1rem 0 0; }
+.proj-main { padding: 1.25rem 1.25rem 3.5rem; display: grid; gap: 1.5rem; }
+@media (min-width: 56rem) { .proj-main { grid-template-columns: 1fr 1fr; align-items: start; } }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <nav aria-label="Primary">
-      <a class="brand" href="index.html"><span class="brand-mark">JP</span><strong>Japhette Alec Pulido</strong></a>
-      <div class="nav-links">
-        <a href="index.html">← Portfolio</a>
-        <a href="design.html">Design work</a>
-        <a href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call</a>
-        <button id="theme" type="button" aria-pressed="false">Dark</button>
-      </div>
-    </nav>
-    <h1>Web apps &amp; live demos</h1>
-    <p class="hero-p">Four web apps I built and use myself: a client content calendar, a job application tracker, a USD/PHP budget tracker, and a contacts &amp; pipeline CRM.</p>
+<div class="bg" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">JP</span><span>Japhette Alec Pulido</span></a>
+    <div class="nav-links">
+      <a href="index.html">← Portfolio</a>
+      <a class="social-pill" href="social.html">Social work</a>
+      <a href="design.html">Design work</a>
+      <a class="cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call</a>
+      <button id="theme" type="button" aria-pressed="true">Light</button>
+    </div>
   </div>
+</nav>
+
+<header class="wrap proj-hero">
+  <span class="pill">Live Web Applications</span>
+  <h1>Web apps &amp; <span class="grad">live demos</span></h1>
+  <p>Four web apps I built and use myself: a client content calendar, a job application tracker, a USD/PHP budget tracker, and a contacts &amp; pipeline CRM.</p>
 </header>
 
-<main class="wrap">
-  <article class="proj-card" id="proj-calendar">
-    <h2>Content Calendar</h2>
-    <p>A web app I built to replace my Excel social media content calendar. Posts are planned in one place, stored in a database, and sent to the client for approval.</p>
-    <div class="btns">
-      <a class="btn main" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-calendar-demo">Open live demo ↗</a>
-      <a class="btn" href="https://loomwell-ops.github.io/smm-calendar/" target="_blank" rel="noopener" data-goatcounter-click="project-calendar">Open app</a>
+<main id="main" class="wrap proj-main" tabindex="-1">
+  <article class="browser-card" id="proj-calendar">
+    <div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><span class="browser-url">loomwell-ops.github.io/smm-calendar/</span></div>
+    <div class="browser-body">
+      <h2>Content Calendar</h2>
+      <p>A web app I built to replace my Excel social media content calendar. Posts are planned in one place, stored in a database, and sent to the client for approval.</p>
+      <div class="btns">
+        <a class="btn main" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-calendar-demo">Open live demo ↗</a>
+        <a class="btn alt" href="https://loomwell-ops.github.io/smm-calendar/" target="_blank" rel="noopener" data-goatcounter-click="project-calendar">Open app</a>
+      </div>
+      <details class="fold"><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" title="Content Calendar live demo" loading="lazy"></iframe></details>
     </div>
-    <details><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" title="Content Calendar live demo" loading="lazy"></iframe></details>
   </article>
 
-  <article class="proj-card" id="proj-tracker">
-    <h2>Job Application Tracker</h2>
-    <p>A web app I built to run my own job search: applications, follow-up reminders, board and calendar views, and tools that tailor a resume to each job.</p>
-    <div class="btns">
-      <a class="btn main" href="https://loomwell-ops.github.io/tracker/demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-tracker-demo">Open live demo ↗</a>
-      <a class="btn" href="https://loomwell-ops.github.io/tracker/" target="_blank" rel="noopener" data-goatcounter-click="project-tracker">Open tracker</a>
+  <article class="browser-card" id="proj-tracker">
+    <div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><span class="browser-url">loomwell-ops.github.io/tracker/</span></div>
+    <div class="browser-body">
+      <h2>Job Application Tracker</h2>
+      <p>A web app I built to run my own job search: applications, follow-up reminders, board and calendar views, and tools that tailor a resume to each job.</p>
+      <div class="btns">
+        <a class="btn main" href="https://loomwell-ops.github.io/tracker/demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-tracker-demo">Open live demo ↗</a>
+        <a class="btn alt" href="https://loomwell-ops.github.io/tracker/" target="_blank" rel="noopener" data-goatcounter-click="project-tracker">Open tracker</a>
+      </div>
+      <details class="fold"><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/tracker/demo.html" title="Job Application Tracker live demo" loading="lazy"></iframe></details>
     </div>
-    <details><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/tracker/demo.html" title="Job Application Tracker live demo" loading="lazy"></iframe></details>
   </article>
 
-  <article class="proj-card" id="proj-budget">
-    <h2>Budget Tracker</h2>
-    <p>A web app I built to track my own money as a remote worker paid in US dollars and spending in pesos. Logs income and expenses in USD or PHP with saved exchange rates, charts, recurring bills, and CSV export.</p>
-    <div class="btns">
-      <a class="btn main" href="https://loomwell-ops.github.io/budget/" target="_blank" rel="noopener" data-goatcounter-click="project-budget">Open budget tracker ↗</a>
+  <article class="browser-card" id="proj-budget">
+    <div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><span class="browser-url">loomwell-ops.github.io/budget/</span></div>
+    <div class="browser-body">
+      <h2>Budget Tracker</h2>
+      <p>A web app I built to track my own money as a remote worker paid in US dollars and spending in pesos. Logs income and expenses in USD or PHP with saved exchange rates, charts, recurring bills, and CSV export.</p>
+      <div class="btns">
+        <a class="btn main" href="https://loomwell-ops.github.io/budget/" target="_blank" rel="noopener" data-goatcounter-click="project-budget">Open budget tracker ↗</a>
+      </div>
+      <details class="fold"><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/budget/" title="Budget Tracker live demo" loading="lazy"></iframe></details>
     </div>
-    <details><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/budget/" title="Budget Tracker live demo" loading="lazy"></iframe></details>
   </article>
 
-  <article class="proj-card" id="proj-crm">
-    <h2>Contacts and Pipeline CRM</h2>
-    <p>A lightweight CRM I built from what I learned running pipelines in GoHighLevel. Drag-and-drop pipeline board, searchable contacts list with a dated notes timeline, and customizable stages.</p>
-    <div class="btns">
-      <a class="btn main" href="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-crm-demo">Open live demo ↗</a>
-      <a class="btn" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="project-crm-book">Book a call for a walkthrough</a>
+  <article class="browser-card" id="proj-crm">
+    <div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><span class="browser-url">loomwell-ops.github.io/contact-pipeline-lead/</span></div>
+    <div class="browser-body">
+      <h2>Contacts and Pipeline CRM</h2>
+      <p>A lightweight CRM I built from what I learned running pipelines in GoHighLevel. Drag-and-drop pipeline board, searchable contacts list with a dated notes timeline, and customizable stages.</p>
+      <div class="btns">
+        <a class="btn main" href="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-crm-demo">Open live demo ↗</a>
+        <a class="btn alt" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="project-crm-book">Book a call for a walkthrough</a>
+      </div>
+      <details class="fold"><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" title="CRM live demo" loading="lazy"></iframe></details>
     </div>
-    <details><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" title="CRM live demo" loading="lazy"></iframe></details>
   </article>
 </main>
 
-<script>
-(function(){var r=document.documentElement,b=document.getElementById("theme");
-function apply(t){r.setAttribute("data-theme",t);b.textContent=t==="dark"?"Light":"Dark";b.setAttribute("aria-pressed",t==="dark")}
-apply(r.getAttribute("data-theme")||"dark");
-b.addEventListener("click",function(){var t=r.getAttribute("data-theme")==="dark"?"light":"dark";apply(t);try{localStorage.setItem("theme",t)}catch(e){}});})();
-</script>
 <script data-goatcounter="https://loomwell-ops.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="spatial.js" defer></script>
 </body>
 </html>
