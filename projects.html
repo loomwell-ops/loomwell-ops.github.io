@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="kinetic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Projects | Japhette Alec Pulido — Loomwell Ops</title>
-<meta name="theme-color" content="#07060f">
-<script>(function(){var r=document.documentElement;r.className+=" js";var s=null;try{s=localStorage.getItem("theme")}catch(e){}if(s!=="dark"&&s!=="light"){s="dark"}r.setAttribute("data-theme",s)})();</script>
+<meta name="theme-color" content="#0c0e12">
+<script>(function(){var r=document.documentElement;r.className+=" js";var s=null;try{s=localStorage.getItem("loomwell-theme")}catch(e){}if(s!=="kinetic"&&s!=="swiss"&&s!=="liquid"){s="kinetic"}r.setAttribute("data-theme",s)})();</script>
 <meta name="description" content="Four web apps built by Japhette Alec Pulido: Content Calendar, Job Application Tracker, Budget Tracker, and Contacts and Pipeline CRM.">
 <link rel="canonical" href="https://loomwell-ops.github.io/projects.html">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="spatial.css">
 <style>
-.proj-hero { padding: 2.25rem 0 1.25rem; }
+.proj-hero { padding: 2.5rem 0 1.25rem; }
 .proj-hero p { color: var(--muted); max-width: 54ch; margin: 1rem 0 0; }
-.proj-main { padding: 1.25rem 1.25rem 3.5rem; display: grid; gap: 1.5rem; }
+.proj-main { padding: 1.25rem 1.5rem 3.5rem; display: grid; gap: 1.5rem; }
 @media (min-width: 56rem) { .proj-main { grid-template-columns: 1fr 1fr; align-items: start; } }
 </style>
 </head>
@@ -30,10 +30,14 @@
     <a class="brand" href="index.html"><span class="brand-mark">JP</span><span>Japhette Alec Pulido</span></a>
     <div class="nav-links">
       <a href="index.html">← Portfolio</a>
-      <a class="social-pill" href="social.html">Social work</a>
+      <a href="social.html">Social work</a>
       <a href="design.html">Design work</a>
+      <div class="theme-switch" role="group" aria-label="Switch visual theme">
+        <button type="button" data-set-theme="kinetic" aria-pressed="true">Kinetic</button>
+        <button type="button" data-set-theme="swiss" aria-pressed="false">Swiss</button>
+        <button type="button" data-set-theme="liquid" aria-pressed="false">Liquid</button>
+      </div>
       <a class="cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call</a>
-      <button id="theme" type="button" aria-pressed="true">Light</button>
     </div>
   </div>
 </nav>

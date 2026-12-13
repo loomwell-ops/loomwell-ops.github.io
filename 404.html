@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="kinetic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#07060f">
+<meta name="theme-color" content="#0c0e12">
 <title>Page not found | Japhette Alec Pulido</title>
-<script>(function(){var r=document.documentElement;r.className+=" js";var s=null;try{s=localStorage.getItem("theme")}catch(e){}if(s!=="dark"&&s!=="light"){s="dark"}r.setAttribute("data-theme",s)})();</script>
+<script>(function(){var r=document.documentElement;r.className+=" js";var s=null;try{s=localStorage.getItem("loomwell-theme")}catch(e){}if(s!=="kinetic"&&s!=="swiss"&&s!=="liquid"){s="kinetic"}r.setAttribute("data-theme",s)})();</script>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/spatial.css">
 <style>
 body { display: grid; place-items: center; padding: 1.5rem; }
@@ -26,9 +26,13 @@ main { max-width: 34rem; width: 100%; }
     <span class="pill">404 Not Found</span>
     <h1>That page <span class="grad">doesn’t exist.</span></h1>
     <p style="margin:0.85rem 0 1.5rem">The link may be old or mistyped. The portfolio, resume, and booking page are all on the home page.</p>
-    <div class="btns">
-      <a class="btn main" href="/">Back to the portfolio</a>
-      <button id="theme" type="button" aria-pressed="true">Light</button>
+    <div class="btns" style="justify-content:space-between">
+      <a class="btn main" href="/">Back to portfolio</a>
+      <div class="theme-switch" role="group" aria-label="Switch visual theme">
+        <button type="button" data-set-theme="kinetic" aria-pressed="true">Kinetic</button>
+        <button type="button" data-set-theme="swiss" aria-pressed="false">Swiss</button>
+        <button type="button" data-set-theme="liquid" aria-pressed="false">Liquid</button>
+      </div>
     </div>
   </div>
 </main>

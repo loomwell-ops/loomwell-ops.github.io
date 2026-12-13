@@ -1,763 +1,1717 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="kinetic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Japhette Alec Pulido | Executive Assistant &amp; GoHighLevel Automation</title>
-<meta name="theme-color" content="#07060f">
-<script>(function(){var r=document.documentElement;r.className+=" js";var s=null;try{s=localStorage.getItem("theme")}catch(e){}if(s!=="dark"&&s!=="light"){s="dark"}r.setAttribute("data-theme",s)})();</script>
-<meta name="description" content="GoHighLevel automation and executive assistant support. I build the follow-up systems that turn leads into booked customers. Philippines-based, US hours.">
-<meta property="og:title" content="Japhette Alec Pulido | Executive Assistant &amp; GoHighLevel Automation">
+<title>Japhette Alec Pulido | Creative Direction, GoHighLevel &amp; Operations</title>
+<meta name="theme-color" content="#0c0e12">
+<script>(function(){var r=document.documentElement;r.className+=" js";var s=null;try{s=localStorage.getItem("loomwell-theme")}catch(e){}if(s!=="kinetic"&&s!=="swiss"&&s!=="liquid"){s="kinetic"}r.setAttribute("data-theme",s)})();</script>
+<meta name="description" content="Creative direction, GoHighLevel automation, and executive operations. I direct social creative and build the follow-up systems that turn leads into booked customers. Manila-based, US hours.">
+<meta property="og:title" content="Japhette Alec Pulido | Loomwell Ops">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://loomwell-ops.github.io/">
-<meta property="og:description" content="GoHighLevel automation and executive assistant support. I build the follow-up systems that turn leads into booked customers. Philippines-based, US hours.">
+<meta property="og:description" content="Creative direction, GoHighLevel automation, and executive operations. Philippines-based, US hours.">
 <meta property="og:image" content="https://loomwell-ops.github.io/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Japhette Alec Pulido, Executive Assistant and GoHighLevel automation">
-<meta property="og:site_name" content="Japhette Alec Pulido">
-<link rel="canonical" href="https://loomwell-ops.github.io/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Japhette Alec Pulido", "jobTitle": "Executive Assistant & GoHighLevel Automation Specialist", "description": "GoHighLevel automation and executive assistant support. I build the follow-up systems that turn leads into booked customers. Philippines-based, US hours.", "url": "https://loomwell-ops.github.io/", "email": "loomwellops@gmail.com", "image": "https://loomwell-ops.github.io/profile.jpg", "address": {"@type": "PostalAddress", "addressCountry": "PH"}, "sameAs": ["https://www.linkedin.com/in/japhette-alec-pulido"], "knowsAbout": ["Executive Assistance", "Operations Support", "GoHighLevel", "Funnels and Automation", "Lead Follow-up", "Cold Calling", "Customer Support", "Performance Reporting", "Social Media Management", "Workflow Automation", "Email Marketing", "Zapier", "Make", "HubSpot"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Colegio de San Juan de Letran"}}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://loomwell-ops.github.io/og-image.jpg">
+<link rel="canonical" href="https://loomwell-ops.github.io/">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="/favicon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Japhette Alec Pulido","jobTitle":"Creative Director, Social Media Manager & GoHighLevel Automation Specialist","description":"GoHighLevel automation, creative direction, and executive operations support. Philippines-based, US hours.","url":"https://loomwell-ops.github.io/","email":"loomwellops@gmail.com","image":"https://loomwell-ops.github.io/profile.jpg","address":{"@type":"PostalAddress","addressLocality":"Manila","addressCountry":"PH"},"sameAs":["https://www.linkedin.com/in/japhette-alec-pulido"],"knowsAbout":["Creative Direction","Social Media Management","GoHighLevel","Lead Follow-up","CRM Engineering","Executive Assistance","Workflow Automation"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="spatial.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <style>
-.hero {
+/* ==========================================================================
+   3-THEME TOKENS: KINETIC (Default) | SWISS | LIQUID
+   ========================================================================== */
+:root,
+:root[data-theme="kinetic"] {
+  --bg: #0c0e12;
+  --bg-2: #12151c;
+  --surface: #151922;
+  --surface-2: #1c212d;
+  --ink: #f4f6f9;
+  --muted: #949eb0;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.24);
+  --accent: #f5c518;
+  --accent-2: #e5e9f0;
+  --accent-ink: #0c0e12;
+  --badge-bg: rgba(245, 197, 24, 0.12);
+  --r1: 10px;
+  --r2: 6px;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --display-transform: none;
+  --display-track: -0.035em;
+  --glass-blur: 0px;
+}
+
+:root[data-theme="swiss"] {
+  --bg: #f3f0e8;
+  --bg-2: #e8e4d9;
+  --surface: #faf8f3;
+  --surface-2: #ede9df;
+  --ink: #0e0e10;
+  --muted: #52514d;
+  --line: rgba(14, 14, 16, 0.14);
+  --line-strong: rgba(14, 14, 16, 0.34);
+  --accent: #e02818;
+  --accent-2: #0e0e10;
+  --accent-ink: #ffffff;
+  --badge-bg: rgba(224, 40, 24, 0.09);
+  --r1: 2px;
+  --r2: 2px;
+  --font-display: "Oswald", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --display-transform: uppercase;
+  --display-track: 0.01em;
+  --glass-blur: 0px;
+}
+
+:root[data-theme="liquid"] {
+  --bg: #09071a;
+  --bg-2: #110d2b;
+  --surface: rgba(22, 18, 52, 0.66);
+  --surface-2: rgba(34, 28, 76, 0.78);
+  --ink: #f3f1ff;
+  --muted: #b6b1d6;
+  --line: rgba(154, 134, 240, 0.22);
+  --line-strong: rgba(154, 134, 240, 0.45);
+  --accent: #9a86f0;
+  --accent-2: #ff8a65;
+  --accent-ink: #09071a;
+  --badge-bg: rgba(154, 134, 240, 0.16);
+  --r1: 18px;
+  --r2: 12px;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --display-transform: none;
+  --display-track: -0.03em;
+  --glass-blur: 24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Desktop Zero-Scroll Viewport Lock */
+@media (min-width: 68rem) {
+  body { overflow: hidden; display: flex; flex-direction: column; height: 100vh; }
+  main.stage { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+  section.chapter {
+    position: absolute;
+    inset: 0;
+    padding: 1.5rem 2.5rem 1.25rem;
+    max-width: 1560px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 67.99rem) {
+  body { overflow-y: auto; }
+  section.chapter {
+    padding: 1.5rem 1.25rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+/* Theme Backdrops */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+:root[data-theme="kinetic"] .backdrop {
+  background:
+    radial-gradient(60% 55% at 88% 8%, rgba(245, 197, 24, 0.08), transparent 62%),
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 72px 72px, 72px 72px;
+}
+:root[data-theme="swiss"] .backdrop {
+  background-image: linear-gradient(90deg, rgba(14,14,16,0.055) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+}
+:root[data-theme="liquid"] .backdrop {
+  background: url("bg.jpg") right center / cover no-repeat;
+  opacity: 0.34;
+  -webkit-mask-image: radial-gradient(circle at 75% 40%, #000 18%, transparent 78%);
+  mask-image: radial-gradient(circle at 75% 40%, #000 18%, transparent 78%);
+}
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Custom Cursor (Desktop Pointer Only) */
+.cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 2.25rem;
-  align-items: center;
-  padding: 2.5rem 0 1.75rem;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: width 0.22s ease, height 0.22s ease, opacity 0.2s ease, background 0.2s ease;
 }
-.hero p { max-width: 52ch; color: var(--muted); margin: 1rem 0; }
-.proofline { font-weight: 600; color: var(--ink) !important; margin: 0 0 1.25rem !important; }
-.hero-social-callout {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  padding: 0.55rem 1rem;
-  min-height: 48px;
-  border-radius: 999px;
-  border: 1px solid var(--magenta);
-  background: rgba(255, 61, 242, 0.08);
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 0.92rem;
-  font-weight: 500;
-  transition: box-shadow 0.2s ease, background 0.2s ease;
-}
-.hero-social-callout:hover {
-  background: rgba(255, 61, 242, 0.16);
-  color: var(--ink);
-  box-shadow: 0 0 22px var(--glow-m);
-}
-.hero-social-callout strong { color: var(--magenta); }
-.hero-visual {
+.cursor.on { opacity: 1; }
+.cursor.big { width: 88px; height: 88px; text-align: center; padding: 0 6px; line-height: 1.1; }
+@media (hover: none), (pointer: coarse) { .cursor { display: none !important; } }
+
+/* ==========================================================================
+   TOP BAR (WHISPER-THIN, SINGLE ROW)
+   ========================================================================== */
+header.topbar {
   position: relative;
-  border-radius: var(--r1);
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  overflow: hidden;
-  box-shadow: 0 0 36px var(--glow-v), 0 0 18px var(--glow-c);
+  z-index: 40;
+  flex: none;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
 }
-:root[data-theme="light"] .hero-visual { box-shadow: 0 12px 30px var(--glow-v); }
-.hero-visual img.hero-cover {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-}
-.hero-visual-bar {
+.topbar-inner {
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 0.7rem 2.5rem;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  background: var(--surface-2);
-  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
-.hero-visual-bar img.photo {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 50% 25%;
-  border: 2px solid var(--cyan);
-  flex: none;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
 }
-.hero-visual-meta {
-  min-width: 0;
+.brand-mark {
+  width: 30px; height: 30px;
+  border-radius: var(--r2);
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: grid; place-items: center;
   font-family: var(--font-mono);
   font-size: 0.76rem;
+  font-weight: 700;
+}
+.brand small {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   color: var(--muted);
-}
-.hero-visual-meta b { display: block; color: var(--ink); font-size: 0.85rem; }
-
-.pipe {
-  list-style: none;
-  margin: 1.5rem 0 0;
-  padding: 1rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r2);
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  align-items: center;
-}
-.pipe li {
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
-  background: var(--bg-2);
-  border: 1px solid var(--line);
   font-weight: 500;
-  font-size: 0.9rem;
+  margin-left: 0.25rem;
+}
+
+nav.chapters {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+nav.chapters button {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--r2);
   cursor: pointer;
-  min-height: 48px;
+  transition: all 0.2s ease;
+}
+nav.chapters button:hover { color: var(--ink); background: var(--surface); }
+nav.chapters button[aria-selected="true"] {
+  color: var(--ink);
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+nav.chapters button span { color: var(--accent); margin-right: 0.35rem; font-weight: 700; }
+
+.top-right { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+
+.theme-switch {
   display: inline-flex;
   align-items: center;
-}
-.pipe li:hover, .pipe li.on { border-color: var(--cyan); box-shadow: 0 0 14px var(--glow-c); }
-.pipe li:last-child { background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #07060f; border-color: transparent; font-weight: 700; }
-:root[data-theme="light"] .pipe li:last-child { color: #ffffff; }
-.pipe button { background: none; border: 0; color: inherit; font: inherit; padding: 0; cursor: pointer; min-height: 40px; }
-.pd-i { display: none; }
-.pd { margin: 0.65rem 0 0; font-size: 0.92rem; color: var(--cyan); min-height: 1.5em; }
-.cap { color: var(--muted); font-size: 0.88rem; margin: 0.35rem 0 0; }
-
-#clients { padding: 0; margin-bottom: 2rem; }
-#clients .lgs { display: grid; grid-template-columns: 1fr 2fr; gap: 1.25rem; }
-#clients .tg { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); margin: 0 0 0.6rem; }
-.logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 0.65rem; }
-.logos li { display: grid; place-items: center; height: 4.6rem; padding: 0.5rem; border-radius: var(--r2); border: 1px solid var(--line); overflow: hidden; }
-.logos img { max-width: 100%; max-height: 3.4rem; width: auto; height: auto; object-fit: contain; }
-.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
-.quotes blockquote {
-  margin: 0;
-  background: var(--surface);
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
   border: 1px solid var(--line);
-  border-left: 4px solid var(--cyan);
-  border-radius: var(--r2);
-  padding: 1.3rem;
-}
-.quotes p { margin: 0 0 0.75rem; color: var(--ink); }
-.quotes cite { font-style: normal; font-family: var(--font-mono); font-size: 0.82rem; color: var(--violet); }
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.75rem; }
-.duo > section { padding: 1.35rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); }
-.duo h2 { font-size: 1.35rem; margin-bottom: 0.65rem; }
-.duo p, .duo li { color: var(--muted); }
-.duo ul { margin: 0 0 0.65rem; padding-left: 1.2rem; }
-
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
-.grid > div {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r2);
-  padding: 1.3rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.grid > div:hover { border-color: var(--cyan); box-shadow: 0 0 20px var(--glow-v); }
-.grid h3 { margin-bottom: 0.45rem; }
-.grid p { margin: 0; color: var(--muted); font-size: 0.96rem; }
-.grid p + p { margin-top: 0.55rem; }
-.grid .price { color: var(--cyan); font-family: var(--font-mono); font-weight: 600; }
-.n {
-  display: inline-grid;
-  place-items: center;
-  width: 1.85rem;
-  height: 1.85rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--cyan), var(--violet));
-  color: #07060f;
+.theme-switch button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
   font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.88rem;
-  margin-bottom: 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
-:root[data-theme="light"] .n { color: #ffffff; }
+.theme-switch button:hover { color: var(--ink); }
+.theme-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
 
-.stats { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; }
-.stats li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); padding: 1rem; }
-.stats b { display: block; font-family: var(--font-display); font-size: 1.85rem; line-height: 1.1; color: var(--cyan); }
-.stats span { font-size: 0.9rem; color: var(--muted); }
+.top-cta {
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--r2);
+  background: var(--accent);
+  color: var(--accent-ink);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.top-cta:hover { opacity: 0.9; transform: translateY(-1px); }
 
-.live {
+/* ==========================================================================
+   COMMON ELEMENTS
+   ========================================================================== */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.kicker i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-transform: var(--display-transform);
+  letter-spacing: var(--display-track);
+  line-height: 0.98;
+  margin: 0;
+}
+
+.accent-word { color: var(--accent); }
+:root[data-theme="liquid"] .accent-word {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btns { display: flex; gap: 0.7rem; flex-wrap: wrap; align-items: center; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: var(--r2);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+.btn.main { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.ghost { background: transparent; }
+
+.surface-card {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--line);
+  border-radius: var(--r1);
+}
+
+/* ==========================================================================
+   CHAPTER 01 — OVERVIEW (MONUMENTAL SPLIT + 2.5S SNAPPY SLIDESHOW)
+   ========================================================================== */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 3.5rem;
+  align-items: center;
+  height: 100%;
+}
+.hero-copy h1 {
+  font-size: clamp(2.8rem, 5.4vw, 5.4rem);
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+}
+.hero-lead {
+  font-size: clamp(1rem, 1.25vw, 1.18rem);
+  color: var(--muted);
+  max-width: 48ch;
+  margin: 0 0 1.4rem;
+}
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.15rem 0;
+  margin: 1.5rem 0 1.6rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  max-width: 38rem;
+}
+.hero-metrics b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  color: var(--ink);
+  line-height: 1.05;
+}
+.hero-metrics span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.sub-links {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+.sub-links a { color: var(--muted); text-decoration: none; }
+.sub-links a:hover { color: var(--accent); }
+
+/* Museum Plate Stage */
+.plate-stage {
+  position: relative;
+  height: min(74vh, 660px);
+  width: 100%;
+  border-radius: var(--r1);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-2);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.plate-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #07080b;
+}
+.plate-viewport img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.plate-progress {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: rgba(255,255,255,0.14);
+  z-index: 4;
+}
+.plate-progress i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+}
+.plate-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1.1rem;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+.plate-bar b { color: var(--ink); font-weight: 600; }
+.plate-bar span { color: var(--muted); }
+.plate-controls { display: flex; align-items: center; gap: 0.4rem; }
+.plate-controls button {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  width: 30px; height: 30px;
+  border-radius: var(--r2);
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+.plate-controls button:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ==========================================================================
+   CHAPTER 02 — WORK (EXHIBITION INDEX + LIVE PREVIEW + LIGHTBOX)
+   ========================================================================== */
+.work-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 3rem;
+  align-items: center;
+  height: 100%;
+}
+.work-header { margin-bottom: 1.25rem; }
+.work-header h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); margin-bottom: 0.5rem; }
+.work-header p { color: var(--muted); margin: 0; max-width: 54ch; font-size: 0.96rem; }
+
+.exhibit-list {
+  list-style: none;
+  margin: 0; padding: 0;
+  border-top: 1px solid var(--line);
+}
+.exhibit-row {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.05rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background 0.18s ease, padding-left 0.18s ease;
+}
+.exhibit-row:hover, .exhibit-row.active {
+  background: var(--surface);
+  padding-left: 1.15rem;
+}
+.exhibit-row .idx { font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent); font-weight: 700; }
+.exhibit-row .name { font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 600; }
+.exhibit-row .role { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); text-transform: uppercase; }
+.exhibit-row .arrow { font-family: var(--font-mono); color: var(--accent); }
+
+.work-preview {
+  height: min(68vh, 600px);
+  border-radius: var(--r1);
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+.work-preview-img {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: #07080b;
+  overflow: hidden;
+}
+.work-preview-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+.work-preview:hover .work-preview-img img { transform: scale(1.03); }
+.work-preview-cap {
+  padding: 1rem 1.2rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.work-preview-cap b { display: block; font-size: 0.96rem; }
+.work-preview-cap small { color: var(--muted); font-size: 0.82rem; }
+.work-links { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem; }
+
+/* ==========================================================================
+   CHAPTER 03 — SYSTEMS (GHL ENGINE + 4 LIVE WEB APPS)
+   ========================================================================== */
+.systems-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 2.25rem;
+  align-items: stretch;
+  max-height: 100%;
+}
+.sys-panel {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+}
+.sys-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.sys-head h2 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
+
+/* 5-Stage Pipeline Strip */
+.pipe-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+}
+.pipe-strip button {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.5rem 0.35rem;
+  border-radius: var(--r2);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.18s ease;
+}
+.pipe-strip button.on, .pipe-strip button:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--badge-bg);
+}
+.pipe-note {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent);
+  margin: -0.35rem 0 0;
+  min-height: 1.3em;
+}
+
+.sys-tabs {
+  display: flex;
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.65rem;
+}
+.sys-tabs button {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--r2);
+  cursor: pointer;
+}
+.sys-tabs button[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.sim-triggers { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.75rem; }
+.sim-triggers button {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.sim-triggers button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.sim-log {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.sim-log li {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--r2);
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  font-size: 0.84rem;
+}
+.sim-log li small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  margin-bottom: 0.2rem;
+}
+
+.funnel-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.funnel-bars li {
+  display: grid;
+  grid-template-columns: 6.2rem 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+}
+.funnel-bars .bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--r2);
+  background: var(--badge-bg);
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+/* ROI Compact */
+.roi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
+.roi-grid label { display: grid; gap: 0.2rem; font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); }
+.roi-grid input[type="number"] {
+  padding: 0.42rem 0.55rem;
+  border-radius: var(--r2);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-2);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  width: 100%;
+}
+.roi-out {
+  margin-top: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--r2);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.86rem;
+}
+.roi-out b { color: var(--accent); font-family: var(--font-mono); font-size: 1.05rem; }
+
+/* 4 Web Apps Grid */
+.apps-col { display: flex; flex-direction: column; gap: 0.85rem; }
+.apps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; flex: 1; }
+.app-card {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.app-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.app-card .url { font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent); }
+.app-card h3 { font-size: 1.15rem; margin-top: 0.25rem; }
+.app-card p { margin: 0; font-size: 0.83rem; color: var(--muted); line-height: 1.45; }
+.app-card .foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ==========================================================================
+   CHAPTER 04 — CONTACT, SERVICES & PROOF
+   ========================================================================== */
+.contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-  padding: 1.4rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r1);
-  background: var(--surface);
+  gap: 2.5rem;
+  align-items: center;
+  height: 100%;
 }
-.rtabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.85rem 0 0.75rem; }
-.rtabs button {
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin: 1.1rem 0 1.25rem;
+}
+.tier { padding: 1.1rem; }
+.tier.featured { border-color: var(--accent); }
+.tier .num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); font-weight: 700; }
+.tier h3 { font-size: 1.05rem; margin: 0.3rem 0; }
+.tier .price { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 0.4rem; }
+.tier p { margin: 0; font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+
+.quote-box {
+  padding: 1.2rem 1.35rem;
+  border-left: 3px solid var(--accent);
+}
+.quote-box p { margin: 0 0 0.65rem; font-size: 0.92rem; line-height: 1.5; }
+.quote-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 500;
-  min-height: 48px;
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
+  font-size: 0.74rem;
+  color: var(--muted);
 }
-.rtabs button[aria-selected="true"] { background: var(--cyan); color: #07060f; border-color: var(--cyan); font-weight: 700; }
-:root[data-theme="light"] .rtabs button[aria-selected="true"] { color: #ffffff; }
-.funnel { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
-.funnel li { display: grid; grid-template-columns: 6.8rem 1fr; align-items: center; gap: 0.65rem; font-size: 0.9rem; }
-.funnel .fb {
+.quote-dots { display: flex; gap: 0.35rem; }
+.quote-dots button {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--line); background: transparent; color: var(--muted);
+  font-family: var(--font-mono); font-size: 0.68rem; cursor: pointer;
+}
+.quote-dots button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+
+.contact-card { padding: 1.8rem; display: flex; flex-direction: column; gap: 1.15rem; }
+.me-row { display: flex; align-items: center; gap: 1rem; }
+.me-row img {
+  width: 68px; height: 68px; border-radius: 50%;
+  object-fit: cover; object-position: 50% 25%;
+  border: 2px solid var(--accent);
+}
+.me-row b { display: block; font-family: var(--font-display); font-size: 1.3rem; }
+.me-row span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); }
+.faq-mini details { border-top: 1px solid var(--line); padding: 0.55rem 0; }
+.faq-mini summary {
+  cursor: pointer; font-weight: 600; font-size: 0.88rem;
+  list-style: none; display: flex; justify-content: space-between; align-items: center;
+}
+.faq-mini summary::-webkit-details-marker { display: none; }
+.faq-mini summary::after { content: "+"; font-family: var(--font-mono); color: var(--accent); }
+.faq-mini details[open] summary::after { content: "−"; }
+.faq-mini p { margin: 0.35rem 0 0; font-size: 0.82rem; color: var(--muted); }
+.doc-links {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1rem;
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: 0.74rem;
+}
+.doc-links a { color: var(--muted); text-decoration: none; }
+.doc-links a:hover { color: var(--accent); }
+
+/* ==========================================================================
+   BOTTOM DOCK RAIL (DESKTOP)
+   ========================================================================== */
+footer.dock {
+  position: relative;
+  z-index: 40;
+  flex: none;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.dock-inner {
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 0.55rem 2.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.45rem;
-  min-width: 4.2rem;
-  padding: 0.45rem 0.7rem;
-  border-radius: 6px;
-  border-left: 3px solid var(--cyan);
-  background: rgba(156, 147, 255, 0.16);
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
 }
-.cols { display: flex; align-items: flex-end; gap: 0.65rem; height: 11rem; margin-top: 1rem; }
-.cols > div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.25rem; font-size: 0.85rem; }
-.cols i { display: block; width: 100%; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--cyan), var(--violet)); }
-.cols span { color: var(--muted); }
-.simb { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-.simb button {
-  min-height: 48px;
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
+.dock-nav { display: flex; align-items: center; gap: 0.5rem; }
+.dock-nav button {
+  appearance: none;
   border: 1px solid var(--line);
-  background: var(--bg-2);
+  background: var(--surface);
   color: var(--ink);
-  font: inherit;
-  font-size: 0.88rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--r2);
   cursor: pointer;
 }
-.simb button[aria-pressed="true"] { border-color: var(--magenta); color: var(--magenta); font-weight: 600; }
-.phone { margin: 0.85rem 0 0; border: 1px solid var(--line); border-radius: var(--r1); background: var(--bg-2); padding: 0.85rem; }
-.ph-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); padding-bottom: 0.55rem; border-bottom: 1px solid var(--line); }
-.ph-badge { font-size: 0.72rem; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid var(--cyan); color: var(--cyan); }
-.phone ol { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
-.phone li { display: grid; gap: 0.15rem; padding: 0.65rem 0.85rem; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); font-size: 0.92rem; }
-.phone li small { font-family: var(--font-mono); font-size: 0.74rem; color: var(--cyan); }
-.phone li.sys { background: transparent; border-style: dashed; color: var(--muted); }
+.dock-nav button:hover { border-color: var(--accent); color: var(--accent); }
 
-.callout {
-  display: flex;
-  gap: 1rem 1.5rem;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-left: 5px solid var(--magenta);
-  border-radius: var(--r2);
-  padding: 1.25rem 1.4rem;
-  margin-top: 1.5rem;
-}
-.callout p { margin: 0.25rem 0 0; max-width: 52ch; color: var(--muted); }
-#roi {
-  width: min(46rem, 94vw);
+/* ==========================================================================
+   MODALS (LIGHTBOX & LIVE APP IFRAME)
+   ========================================================================== */
+dialog.modal {
+  width: min(1100px, 94vw);
   max-height: 92vh;
-  overflow: auto;
-  padding: 1.5rem;
-  border: 1px solid var(--cyan);
+  padding: 0;
+  border: 1px solid var(--line-strong);
   border-radius: var(--r1);
-  background: var(--bg-2);
+  background: var(--bg);
   color: var(--ink);
-  box-shadow: 0 0 48px var(--glow-v);
+  overflow: hidden;
 }
-#roi::backdrop { background: rgba(7, 6, 15, 0.78); }
-.roi-x { float: right; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1.4rem; cursor: pointer; }
-.cgrid { display: grid; gap: 0.85rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); margin-top: 1rem; }
-.calc label { display: grid; gap: 0.3rem; font-size: 0.9rem; color: var(--muted); }
-.calc input[type="number"] { min-height: 48px; padding: 0.55rem 0.75rem; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
-.calc input[type="range"] { width: 100%; accent-color: var(--cyan); min-height: 36px; }
-.cviz { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; margin-top: 1rem; }
-.cleg { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; font-size: 0.92rem; }
-.cleg i { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; margin-right: 0.5rem; vertical-align: middle; }
-.cleg .d0 { background: var(--muted); }
-.cleg .d1 { background: var(--cyan); }
-.cres { margin-top: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--r2); background: var(--surface); display: grid; gap: 0.4rem; }
-.cres b { color: var(--cyan); }
-
-.proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1rem; }
-.dgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1rem 0; }
-.dgrid img { width: 100%; aspect-ratio: 11 / 6; object-fit: cover; border-radius: var(--r2); border: 1px solid var(--line); display: block; }
-
-.tabs { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; margin-bottom: 1.25rem; }
-.tabs button {
+dialog.modal::backdrop { background: rgba(5, 6, 10, 0.86); backdrop-filter: blur(8px); }
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 500;
-  min-height: 48px;
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
+  font-size: 0.78rem;
+}
+.modal-close {
+  appearance: none;
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--ink);
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  font-size: 1.2rem;
   cursor: pointer;
-  white-space: nowrap;
 }
-.tabs button[aria-pressed="true"] { background: var(--cyan); color: #07060f; border-color: var(--cyan); font-weight: 700; }
-:root[data-theme="light"] .tabs button[aria-pressed="true"] { color: #ffffff; }
-.strip { display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 0.75rem; }
-.th { all: unset; cursor: zoom-in; flex: none; scroll-snap-align: start; }
-.th img { height: 18rem; width: auto; display: block; border-radius: var(--r2); border: 1px solid var(--line); }
-.strip figure { margin: 0; flex: none; scroll-snap-align: start; }
-.strip video { height: 18rem; max-width: 82vw; object-fit: contain; display: block; background: #000; border-radius: var(--r2); border: 1px solid var(--line); }
-figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.3rem; }
-#lb { max-width: 96vw; max-height: 96vh; padding: 0; border: 0; background: transparent; }
-#lb img { max-width: 94vw; max-height: 90vh; display: block; border-radius: var(--r2); }
-#lb::backdrop { background: rgba(7, 6, 15, 0.88); }
-#lb .x { position: absolute; top: 0.5rem; right: 0.5rem; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--cyan); background: rgba(7, 6, 15, 0.85); color: #fff; font-size: 1.4rem; cursor: pointer; }
-
-.tiers { list-style: none; padding: 0; margin: 1rem 0 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
-.tiers li { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--violet); border-radius: var(--r2); padding: 1.25rem; }
-.tiers li:nth-child(2) { border-top-color: var(--cyan); box-shadow: 0 0 24px var(--glow-c); }
-:root[data-theme="light"] .tiers li:nth-child(2) { box-shadow: 0 8px 24px var(--glow-v); }
-.tiers b { display: block; font-family: var(--font-display); font-size: 1.25rem; text-transform: uppercase; }
-.tiers p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.94rem; }
-.tiers .price { color: var(--cyan); font-family: var(--font-mono); font-weight: 600; }
-.job { display: grid; grid-template-columns: 11rem 1fr; gap: 0.5rem 2rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
-.job time { color: var(--cyan); font-size: 0.84rem; }
-.job .co { color: var(--violet); font-weight: 600; margin: 0.15rem 0 0.5rem; }
-.job ul { margin: 0; padding-left: 1.15rem; color: var(--muted); }
-.tools li { padding: 0; }
-.tools a { display: flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.85rem; color: var(--ink); text-decoration: none; min-height: 48px; }
-.tools img { width: 22px; height: 22px; flex: none; padding: 2px; border-radius: 6px; background: #fff; object-fit: contain; }
-.aud { display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; }
-.linkbtn { background: none; border: 0; padding: 0; color: var(--cyan); text-decoration: underline; font: inherit; cursor: pointer; min-height: 48px; display: inline-flex; align-items: center; }
-.shot { margin: 1.25rem 0 0; max-width: 44rem; }
-.shot img { width: 100%; height: auto; border-radius: var(--r2); border: 1px solid var(--line); }
-.vid { max-width: 44rem; }
-.vid video { width: 100%; border-radius: var(--r2); background: #000; display: block; }
-
-@media (max-width: 56rem) {
-  .hero { grid-template-columns: 1fr; gap: 1.5rem; }
-  .live { grid-template-columns: 1fr; }
-  .proj-grid { grid-template-columns: 1fr; }
-  .duo { grid-template-columns: 1fr; }
-  #clients .lgs { grid-template-columns: 1fr; }
-  .job { grid-template-columns: 1fr; }
+.modal-close:hover { border-color: var(--accent); color: var(--accent); }
+.lb-body {
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 1.5rem;
+  align-items: center;
 }
-@media (max-width: 40rem) {
-  .pipe { flex-direction: column; align-items: stretch; }
-  .pipe li { border-radius: var(--r2); justify-content: space-between; flex-direction: column; align-items: stretch; }
-  .pipe li.on .pd-i { display: block; margin-top: 0.35rem; font-size: 0.88rem; color: var(--muted); font-weight: 400; }
-  .pd { display: none; }
-  .dgrid { grid-template-columns: 1fr; }
+.lb-stage {
+  background: #07080b;
+  border-radius: var(--r2);
+  border: 1px solid var(--line);
+  height: min(68vh, 560px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.lb-info h3 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+.lb-info p { color: var(--muted); font-size: 0.9rem; margin: 0 0 1rem; }
+.lb-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; margin-bottom: 1rem; }
+.lb-thumbs button {
+  padding: 0; border: 1px solid var(--line); border-radius: var(--r2);
+  overflow: hidden; aspect-ratio: 4/5; cursor: pointer; background: #000;
+}
+.lb-thumbs button.on { border-color: var(--accent); border-width: 2px; }
+.lb-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.iframe-wrap { height: min(76vh, 660px); width: 100%; background: #0c0e12; }
+.iframe-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+@media (max-width: 67.99rem) {
+  .topbar-inner, .dock-inner { padding-inline: 1.25rem; }
+  .hero-grid, .work-layout, .systems-layout, .contact-layout, .lb-body { grid-template-columns: 1fr; gap: 1.75rem; }
+  .plate-stage, .work-preview { height: 480px; }
+  .tiers-grid, .apps-grid, .roi-grid { grid-template-columns: 1fr; }
+  .pipe-strip { grid-template-columns: repeat(2, 1fr); }
+  footer.dock { display: none; }
 }
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
-<a class="skip" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
 
-<nav class="site-nav" aria-label="Primary" id="top">
-  <div class="nav-inner">
-    <a class="brand" href="#top"><span class="brand-mark">JP</span><span>Japhette Alec Pulido</span></a>
-    <div class="nav-links">
-      <a href="#case-study">Case study</a>
-      <a href="#projects">Projects</a>
-      <a href="#services">Services</a>
-      <a href="#faq">FAQ</a>
-      <a class="social-pill" href="social.html">Social Media Manager? See my social work</a>
-      <a class="cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="nav-book">Book a call</a>
-      <button id="theme" type="button" aria-pressed="true">Light</button>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#overview" data-go="0">
+      <span class="brand-mark">JP</span>
+      <span>Japhette Pulido</span>
+      <small>// Loomwell Ops</small>
+    </a>
+
+    <nav class="chapters" role="tablist" aria-label="Portfolio chapters">
+      <button type="button" role="tab" aria-selected="true" data-go="0"><span>01</span>Overview</button>
+      <button type="button" role="tab" aria-selected="false" data-go="1"><span>02</span>Work</button>
+      <button type="button" role="tab" aria-selected="false" data-go="2"><span>03</span>Systems</button>
+      <button type="button" role="tab" aria-selected="false" data-go="3"><span>04</span>Contact</button>
+    </nav>
+
+    <div class="top-right">
+      <div class="theme-switch" role="group" aria-label="Switch visual theme">
+        <button type="button" data-set-theme="kinetic" aria-pressed="true">Kinetic</button>
+        <button type="button" data-set-theme="swiss" aria-pressed="false">Swiss</button>
+        <button type="button" data-set-theme="liquid" aria-pressed="false">Liquid</button>
+      </div>
+      <a class="top-cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="nav-book">Book a call ↗</a>
     </div>
   </div>
-</nav>
+</header>
 
-<div class="wrap">
-<main id="main" tabindex="-1">
+<main class="stage" id="stage">
 
-  <!-- 1. HERO -->
-  <header class="hero">
-    <div>
-      <span class="pill" id="avail">Open to new roles and clients · Philippines (PHT) · adjusts to your time zone</span>
-      <h1>I build the follow-up systems that <span class="grad">turn leads into booked customers.</span></h1>
-      <p>Executive Assistant and Operations Support with GoHighLevel funnels and automation. Running my own business since 2012 and supporting US-based clients remotely for three years.</p>
-      <p class="proofline">I booked about 50 gym appointments a month, around 90% of quota, with GoHighLevel follow-up.</p>
-      <div class="btns">
-        <a class="btn main" href="https://calendly.com/loomwellops/30min" id="bookbtn" target="_blank" rel="noopener" data-goatcounter-click="hero-book">Book a call ↗</a>
-        <a class="btn lnk" href="resume.pdf" target="_blank" rel="noopener" data-goatcounter-click="resume-download">Download resume</a>
-        <a class="btn lnk" href="mailto:loomwellops@gmail.com" data-goatcounter-click="hero-email">Email me</a>
+  <!-- ======================================================================
+       01. OVERVIEW
+       ====================================================================== -->
+  <section class="chapter" id="overview" data-chapter="0">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="kicker"><i></i>Manila, PH (US Hours) · Creative Direction &amp; GHL Systems</span>
+        <h1>Creative direction &amp; <span class="accent-word">automated systems</span> that turn leads into customers.</h1>
+        <p class="hero-lead">I direct high-contrast social campaigns, build custom publishing &amp; CRM web apps, and engineer GoHighLevel follow-up pipelines for US-based brands.</p>
+
+        <div class="hero-metrics">
+          <div><b>~50/mo</b><span>Appointments booked (90% quota)</span></div>
+          <div><b>5 Stores</b><span>DHL hubs across 4 US states</span></div>
+          <div><b>4 Apps</b><span>Custom CRM &amp; SMM tools built</span></div>
+        </div>
+
+        <div class="btns">
+          <a class="btn main" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="hero-book">Book a 30-min call ↗</a>
+          <button type="button" class="btn" data-go="1">Explore exhibition →</button>
+          <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener" data-goatcounter-click="resume-download">Resume (PDF)</a>
+        </div>
+
+        <div class="sub-links">
+          <a href="lookbook.html" data-goatcounter-click="hero-lookbook">17-Page Lookbook ↗</a>
+          <a href="social.html" data-goatcounter-click="hero-social">Social Media Portfolio ↗</a>
+          <a href="design.html" data-goatcounter-click="hero-design">Brand &amp; Logo Archive ↗</a>
+          <a href="projects.html" data-goatcounter-click="hero-projects">All Web Apps ↗</a>
+        </div>
       </div>
-      <a class="hero-social-callout" href="social.html"><strong>Social Media Manager?</strong> See my social work →</a>
-    </div>
-    <figure class="hero-visual" style="margin:0">
-      <img class="hero-cover" src="work/lb/borders.jpg" alt="DHL Express editorial campaign cover: Borders Are Just Lines on Paper" width="720" height="894">
-      <figcaption class="hero-visual-bar">
-        <img class="photo" src="profile.jpg" width="48" height="48" alt="Portrait of Japhette Alec Pulido, smiling, in a dark blazer">
-        <div class="hero-visual-meta">
-          <b>Japhette Alec Pulido · Loomwell Ops</b>
-          <span>Creative direction &amp; automated client operations</span>
+
+      <div class="plate-stage" id="heroStage" data-cursor="NEXT PLATE">
+        <div class="plate-viewport">
+          <img id="plateImg" src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" alt="DHL Express — Borders Are Just Lines on Paper">
+          <div class="plate-progress"><i id="plateBar"></i></div>
         </div>
-      </figcaption>
-    </figure>
-  </header>
-
-  <ol class="pipe" aria-label="Example lead pipeline I have built in GoHighLevel"><li><button type="button" aria-expanded="false">New Lead</button><span class="pd-i">Typically, the lead is tagged by source and gets a quick first reply.</span></li><li><button type="button" aria-expanded="false">Contacted</button><span class="pd-i">Typically, calls and messages are logged, and quiet leads get a nudge.</span></li><li><button type="button" aria-expanded="false">Trial Booked</button><span class="pd-i">Typically, a confirmation goes out, then reminders before the visit.</span></li><li><button type="button" aria-expanded="false">Showed Up</button><span class="pd-i">Typically, the visit is marked and the lead moves on to a membership follow-up.</span></li><li><button type="button" aria-expanded="false">Member</button><span class="pd-i">Typically, the new member is tagged and moved to the member list.</span></li></ol>
-<p class="pd" id="pd" data-d="Hover or tap a stage to see what typically happens there."></p>
-<p class="cap">A pipeline I built in GoHighLevel at Fit Body Boot Camp, with automated follow-up at every stage.
-
-  <!-- 2. PROOF -->
-  <section id="proof">
-    <h2>What clients say</h2>
-    <section id="clients" aria-label="Brands I have worked on">
-<div class="lgs">
-<div class="lg"><p class="tg">Clients</p><ul class="logos" aria-label="Client logos"><li style="background:rgb(255, 255, 255)"><img src="work/clients/client-1.jpg" alt="Fit Body Boot Camp logo" loading="lazy" width="235" height="90"></li><li style="background:rgb(255, 203, 4)"><img src="work/clients/client-2.jpg" alt="DHL logo" loading="lazy" width="420" height="94"></li></ul></div>
-<div class="lg"><p class="tg">My own and concept brands</p><ul class="logos" aria-label="Own and concept brand logos"><li style="background:rgb(253, 253, 253)"><img src="work/clients/client-3.jpg" alt="WJ Construction and Engineering Services logo" loading="lazy" width="420" height="325"></li><li style="background:rgb(9, 9, 10)"><img src="work/clients/client-4.jpg" alt="Elusive Wraps logo" loading="lazy" width="420" height="140"></li><li style="background:rgb(0, 0, 0)"><img src="work/clients/client-5.jpg" alt="Zapatos logo" loading="lazy" width="420" height="420"></li><li style="background:rgb(1, 1, 1)"><img src="work/clients/client-6.jpg" alt="DR.PPF logo" loading="lazy" width="420" height="399"></li></ul></div>
-</div>
-</section>
-    <div class="quotes" id="quotes">
-      <blockquote><p>“Japhette took a massive weight off our shoulders by building out our employee handbooks, attendance policies, and day-to-day compliance tracking across multiple store locations. He jumped right in, organized our processes, and consistently delivered reliable support without needing to be micromanaged.”</p><cite>Romelle, Assistant, Consulting Company</cite></blockquote>
-      <blockquote><p>“Working with Japhette completely elevated our local marketing and store operations. From designing sharp ad creatives and promotional graphics to streamlining our retail compliance and onboarding forms, he brings a rare mix of creativity and operational discipline.”</p><cite>Dom, Store Owner, DHL Express Partner Location</cite></blockquote>
-      <blockquote><p>“Japhette was instrumental in keeping our member accounts, billing, and lead funnels running smoothly. He handled everything from CRM automation and social media content to member support with speed, accuracy, and zero drama.”</p><cite>Steve, Owner, Fit Body Boot Camp</cite></blockquote>
-    </div>
-    <div class="duo"><section id="about" class="about"><div><h2>About me</h2><p>I’m Japhette, based in the Philippines. I’ve run my own business since 2012 and spent the last three years helping US-based clients reply to leads faster, book more appointments, and keep operations organized.</p></div></section>
-<section id="fit" class="fit"><h2>Who I work best with</h2><ul><li>Gyms, studios, and clinics that book trials or consultations</li><li>Local service businesses that get leads from ads, calls, or referrals</li><li>Small teams whose leads go cold because follow-up depends on someone remembering</li><li>Owners who want one organized system instead of five disconnected tools</li></ul><p class="note">Not sure you fit? Request a free audit and I’ll tell you honestly.</p><p class="note"><a href="#services">See my 3 ways to start →</a></p></section>
-    <section id="intro" hidden>
-<h2>Meet me</h2>
-<div class="vid"><video id="introv" controls preload="metadata" playsinline></video></div>
-</section>
-  </section>
-
-  <!-- 3. WHAT I DO -->
-  <section id="work">
-<h2>What I do</h2>
-<div class="grid bento">
-<div><h3>Lead capture and follow-up</h3><p>Missed-call text-back, instant replies to forms and ad leads, self-booking calendars with reminders, and multi-day nurture sequences.</p></div>
-<div><h3>Funnels and sales</h3><p>Landing pages with payment, memberships and class packs through Stripe and PayPal, upsell sequences, and abandoned-checkout follow-up.</p></div>
-<div><h3>Retention and reviews</h3><p>Onboarding check-ins, win-back messages for inactive members, failed-payment reminders, and automatic review requests.</p></div>
-<div><h3>Reporting and dashboards</h3><p>Lead sources, show rates, and trial-to-member conversion, plus weekly and monthly performance reports.</p></div>
-<div><h3>Executive support</h3><p>Calendar, email, and scheduling for a business owner, inbound and outbound calls, and meeting notes with follow-ups.</p></div>
-<div><h3>Social media</h3><p>Content planning and scheduling for multi-location brands, adapted to each store’s market.</p></div>
-</div>
-</section>
-
-  <!-- 4. CASE STUDY -->
-  <section id="case-study">
-<h2>Case study: from new lead to member</h2>
-<p class="gd">At Fit Body Boot Camp I built the follow-up in GoHighLevel so every lead gets a quick reply and a clear next step, and nobody has to remember to chase them.</p>
-<div class="grid steps">
-<div><span class="n">1</span><h3>New lead</h3><p>Form and ad leads get an instant reply. Missed calls get an automatic text-back.</p></div>
-<div><span class="n">2</span><h3>Contacted</h3><p>Call follow-up sequences and multi-day nurture messages, with contacts tagged by stage.</p></div>
-<div><span class="n">3</span><h3>Trial booked</h3><p>A self-booking calendar with confirmations and reminders.</p></div>
-<div><span class="n">4</span><h3>Showed up</h3><p>Onboarding check-ins after the first visit.</p></div>
-<div><span class="n">5</span><h3>Member</h3><p>Review requests, failed-payment reminders, and win-back messages if they go quiet.</p></div>
-</div>
-<ul class="stats" id="stats"><li><b>~100</b><span>calls a day, logged in Google Sheets</span></li><li><b>~50</b><span>gym appointments booked a month</span></li><li><b>~90%</b><span>of the monthly appointment quota</span></li><li><b>~20</b><span>discovery meetings a week</span></li><li><b>5 stores</b><span>in 4 states supported</span></li><li><b>3 years</b><span>supporting US-based clients remotely</span></li></ul>
-<div class="live"><div class="lv-a"><h3>Sample report</h3>
-<div class="rtabs" role="tablist" aria-label="Sample report views"><button type="button" role="tab" id="rt1" aria-selected="true" aria-controls="rp1">Pipeline</button><button type="button" role="tab" id="rt2" aria-selected="false" aria-controls="rp2" tabindex="-1">Lead sources</button><button type="button" role="tab" id="rt3" aria-selected="false" aria-controls="rp3" tabindex="-1">Calls</button></div>
-<div class="rpanel" role="tabpanel" id="rp1" aria-labelledby="rt1"><ol class="funnel" aria-label="Sample pipeline for one week, with the share that moves to each next stage"><li><span>New lead</span><span class="fb" style="width:100%"><b>84</b></span></li><li><span>Contacted</span><span class="fb" style="width:85%"><b>71</b><small>85%</small></span></li><li><span>Trial booked</span><span class="fb" style="width:37%"><b>31</b><small>44%</small></span></li><li><span>Showed up</span><span class="fb" style="width:26%"><b>22</b><small>71%</small></span></li><li><span>Member</span><span class="fb" style="width:11%"><b>9</b><small>41%</small></span></li></ol></div>
-<div class="rpanel" role="tabpanel" id="rp2" aria-labelledby="rt2" hidden><ol class="funnel" aria-label="Sample leads by source for one week"><li><span>Facebook ads</span><span class="fb" style="width:100%"><b>38</b></span></li><li><span>Instagram</span><span class="fb" style="width:45%"><b>17</b></span></li><li><span>Google search</span><span class="fb" style="width:37%"><b>14</b></span></li><li><span>Referrals</span><span class="fb" style="width:24%"><b>9</b></span></li><li><span>Website form</span><span class="fb" style="width:16%"><b>6</b></span></li></ol></div>
-<div class="rpanel" role="tabpanel" id="rp3" aria-labelledby="rt3" hidden><div class="cols" role="img" aria-label="Sample calls logged per weekday: Monday 96, Tuesday 104, Wednesday 100, Thursday 108, Friday 92, 500 in total"><div><b>96</b><i style="height:7.1rem"></i><span>Mon</span></div><div><b>104</b><i style="height:7.7rem"></i><span>Tue</span></div><div><b>100</b><i style="height:7.4rem"></i><span>Wed</span></div><div><b>108</b><i style="height:8.0rem"></i><span>Thu</span></div><div><b>92</b><i style="height:6.8rem"></i><span>Fri</span></div></div><p class="note">500 calls logged in the sample week.</p></div>
-<p class="note">Sample data with fictional numbers, to show the format. In the pipeline view, percentages show the share of the previous stage. Same figures as the <a href="sample-weekly-report.pdf" target="_blank" rel="noopener">sample weekly report</a>.</p>
-</div><div class="lv-b"><h3>Try the automation</h3><div class="sim"><p class="gd">Try it: pick an event to see what the lead receives.</p><div class="simb" id="simb"><button type="button" data-k="lead" aria-pressed="false">New lead</button><button type="button" data-k="call" aria-pressed="false">Missed call</button><button type="button" data-k="booked" aria-pressed="false">Booked appointment</button><button type="button" data-k="noshow" aria-pressed="false">No-show</button><button type="button" data-k="quiet" aria-pressed="false">Quiet lead</button></div><div class="phone"><div class="ph-head"><span>Example contact</span><span class="ph-badge">Example automation</span></div><ol id="simo" aria-live="polite"></ol></div><p class="note">Example messages and timing only. Real wording and timing are set for each business, and texting needs the lead’s consent.</p></div>
-</div></div>
-<figure class="shot" id="shot" hidden><img alt=""><figcaption></figcaption></figure>
-<p class="gd" style="margin-top:1.5rem">I tracked lead sources, show rates, and trial-to-member conversion, and sent weekly and monthly reports. Alongside the automation, I made and took about 100 calls a day, logged in Google Sheets, and booked about 50 gym appointments a month, roughly 90% of the monthly quota.</p>
-</section>
-  <section id="calculator" class="calcbar"><div class="callout"><div><h3>What could faster follow-up be worth?</h3><p>Plug in your own numbers for a rough monthly and yearly figure. Nothing is sent or saved.</p></div><button type="button" class="btn main" id="roi-open" aria-haspopup="dialog">Open ROI calculator</button></div></section>
-  <dialog id="roi" aria-labelledby="roi-h"><button type="button" class="roi-x" aria-label="Close calculator">×</button><div class="calc"><h2 id="roi-h">What could faster follow-up be worth?</h2>
-<p class="gd">Change the example numbers to yours. Nothing is sent or saved. This is an illustration, not a prediction.</p>
-<div class="cgrid"><label for="c-leads">Leads per month<input type="number" id="c-leads" value="80" min="0" max="100000" step="1" inputmode="decimal"></label><label for="c-book">Leads who book an appointment (%)<input type="number" id="c-book" value="35" min="0" max="100" step="1" inputmode="decimal"></label><label for="c-show">Booked people who show up (%)<input type="number" id="c-show" value="70" min="0" max="100" step="1" inputmode="decimal"></label><label for="c-close">People who show up and become customers (%)<input type="number" id="c-close" value="40" min="0" max="100" step="1" inputmode="decimal"></label><label for="c-ltv">Average customer value ($)<input type="number" id="c-ltv" value="1200" min="0" max="10000000" step="50" inputmode="decimal"></label><label for="c-lift">Improvement from faster follow-up and reminders: <b id="c-lift-v">10%</b><input type="range" id="c-lift" min="0" max="30" value="10"></label></div>
-<div class="cviz"><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Ring chart: customers per month today, and the possible gain from faster follow-up"><circle cx="60" cy="60" r="48" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="cv-a" cx="60" cy="60" r="48" fill="none" stroke="var(--muted)" stroke-width="14" transform="rotate(-90 60 60)"/><circle id="cv-b" cx="60" cy="60" r="48" fill="none" stroke="var(--accent)" stroke-width="14" transform="rotate(-90 60 60)"/><text id="cv-t" x="60" y="60" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">+0</text><text x="60" y="76" text-anchor="middle" font-size="9" fill="var(--muted)">more / month</text></svg><ul class="cleg"><li><i class="d0"></i><span id="cv-l0">Today</span></li><li><i class="d1"></i><span id="cv-l1">Possible gain</span></li></ul></div>
-<div class="cres" id="c-out" aria-live="polite"></div>
-<p class="note">Assumes the improvement applies to both the booking rate and the show rate, each capped at 100%. Your real results depend on your offer, your leads, and your team.</p>
-<p><a class="btn main" href="#audit" data-goatcounter-click="calc-audit">Request a free audit</a> <a class="btn alt" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="calc-book">Book a 30-minute call</a></p></div></dialog>
-
-  <!-- 5. PROJECTS -->
-  <section id="projects">
-    <h2>Projects</h2>
-    <p class="gd">Four web apps I built and use myself: plan and approve client content in the calendar, keep my job search on track in the tracker, manage cash flow in USD and PHP in the budget tracker, and run leads through a contacts and pipeline CRM.</p>
-    <div class="proj-grid">
-      <article class="browser-card" id="proj-calendar">
-        <div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><span class="browser-url">loomwell-ops.github.io/smm-calendar/</span></div>
-        <div class="browser-body">
-          <h3>Content Calendar</h3>
-          <p>A web app I built to replace my Excel social media content calendar. Posts are planned in one place, stored in a database, and sent to the client for approval.</p>
-          <div class="btns">
-            <a class="btn main" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-calendar-demo">Open the live demo</a>
-            <a class="btn alt" href="https://loomwell-ops.github.io/smm-calendar/" target="_blank" rel="noopener" data-goatcounter-click="project-calendar">Open the app</a>
+        <div class="plate-bar">
+          <div>
+            <b id="plateTitle">Borders Are Just Lines on Paper.</b>
+            <span id="plateSub"> · DHL Express · 01 / 06</span>
           </div>
-          <details class="fold"><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" title="Content Calendar live demo" loading="lazy"></iframe><p class="note">Sample data only. Pick the agency view or the client view. If the demo does not load here, open it in its own tab.</p></details>
-        </div>
-      </article>
-
-      <article class="browser-card" id="proj-tracker">
-        <div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><span class="browser-url">loomwell-ops.github.io/tracker/</span></div>
-        <div class="browser-body">
-          <h3>Job Application Tracker</h3>
-          <p>A web app I built to run my own job search: applications, follow-up reminders, board and calendar views, and tools that tailor a resume to each job. Create a free account to keep your data, or open the demo with sample data. No account needed.</p>
-          <div class="btns">
-            <a class="btn main" href="https://loomwell-ops.github.io/tracker/demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-tracker-demo">Open the live demo</a>
-            <a class="btn alt" href="https://loomwell-ops.github.io/tracker/" target="_blank" rel="noopener" data-goatcounter-click="project-tracker">Open the tracker</a>
+          <div class="plate-controls">
+            <button type="button" id="platePrev" aria-label="Previous plate">←</button>
+            <button type="button" id="plateNext" aria-label="Next plate">→</button>
           </div>
-          <details class="fold"><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/tracker/demo.html" title="Job Application Tracker live demo" loading="lazy"></iframe><p class="note">Sample data only. Nothing is saved. If it does not load here, open it in its own tab.</p></details>
         </div>
-      </article>
-
-      <article class="browser-card" id="proj-budget">
-        <div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><span class="browser-url">loomwell-ops.github.io/budget/</span></div>
-        <div class="browser-body">
-          <h3>Budget Tracker</h3>
-          <p>A web app I built to track my own money as a remote worker paid in US dollars and spending in pesos. It logs income and expenses in USD or PHP with the exchange rate saved on each entry, and shows a balance chart, a 6-month cash flow comparison, a 30-day forecast, recurring bills and payouts on a calendar, wallets, and monthly budgets per category. Data stays in your browser, and you can export it to CSV.</p>
-          <div class="btns">
-            <a class="btn main" href="https://loomwell-ops.github.io/budget/" target="_blank" rel="noopener" data-goatcounter-click="project-budget">Open the budget tracker</a>
-          </div>
-          <details class="fold"><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/budget/" title="Budget Tracker live demo" loading="lazy"></iframe><p class="note">It starts empty at ₱0.00. Add a transaction to see the charts fill in. If the demo does not load here, open the app in its own tab.</p></details>
-        </div>
-      </article>
-
-      <article class="browser-card" id="proj-crm">
-        <div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><span class="browser-url">loomwell-ops.github.io/contact-pipeline-lead/</span></div>
-        <div class="browser-body">
-          <h3>Contacts and Pipeline CRM</h3>
-          <p>A lightweight CRM I built from what I learned running pipelines in GoHighLevel. It has a drag-and-drop pipeline board, a searchable contacts list with a dated notes timeline for each contact, and settings to rename the pipeline stages for any business. Sign-in is required for the real app, and each user only sees their own data. The live demo uses sample data, so you can try it without signing in.</p>
-          <div class="btns">
-            <a class="btn main" href="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-crm-demo">Open the live demo</a>
-            <a class="btn alt" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="project-crm-book">Book a call for a walkthrough</a>
-          </div>
-          <details class="fold"><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" title="CRM live demo" loading="lazy"></iframe><p class="note">Sample data only. Nothing is saved or sent. If it does not load here, open it in its own tab.</p></details>
-        </div>
-      </article>
-    </div>
-
-    <article class="browser-card" id="proj-soon" style="margin-top:1.25rem">
-      <div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><span class="browser-url">in-development // automations</span></div>
-      <div class="browser-body">
-        <h3>Booking and follow-up automations <span class="badge">Coming soon</span></h3>
-        <p>The next step for the CRM: a booking page with reminders and simple follow-up automations, like instant replies and no-show rebooking. It is in development. Tell me what you would want it to do on an intro call.</p>
-        <div class="btns"><a class="btn main" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="project-book">Book a call</a><a class="btn alt" href="projects.html">All projects page →</a></div>
       </div>
-    </article>
-
-    <section id="design" class="dsg"><h2>Design and brand work</h2><p class="gd">Logo and brand concepts for DR.PPF and Elusive Wraps, plus social graphics and video. The lookbook is a 17-page walkthrough of my DHL social campaigns, concept studies, and the custom tools I use to publish them.</p><a class="dgrid" href="design.html" aria-label="See all design work" data-goatcounter-click="design-thumbs"><img src="work/t/drppf-1.jpg" alt="Chrome blackletter wordmark on black with gold frame" loading="lazy"><img src="work/t/drppf-7.jpg" alt="Geometric panther head over car outline" loading="lazy"><img src="work/t/elusive-60.jpg" alt="Elusive Wraps brand concept" loading="lazy"></a><p><a class="btn main" href="design.html" data-goatcounter-click="design-all">See all design work</a> <a class="btn alt" href="lookbook.html" data-goatcounter-click="lookbook-open">View the lookbook</a> <a class="btn alt" href="lookbook.pdf" target="_blank" rel="noopener" data-goatcounter-click="lookbook-pdf">Lookbook (PDF)</a></p></section>
-    <section id="my-work" class="work">
-<h2>Work</h2>
-<p class="gd">Pick a client, then swipe or scroll sideways. Tap an image to enlarge it. Logo and brand design has its own page: <a href="design.html">see the design work</a>.</p>
-<details class="fold" id="work-fold"><summary>Show social media and video samples</summary>
-<div class="tabs" role="group" aria-label="Choose a client"><button type="button" data-g="g-dhl" aria-pressed="false">DHL Partner Shop</button><button type="button" data-g="g-fbbc" aria-pressed="false">Fit Body Boot Camp</button><button type="button" data-g="g-shiputah" aria-pressed="false">Ship Utah</button><button type="button" data-g="g-wj" aria-pressed="false">WJ Construction</button><button type="button" data-g="g-zap" aria-pressed="false">Zapatos</button><button type="button" data-g="g-ai" aria-pressed="false">AI video</button></div>
-<div class="group" id="g-dhl"><h3>DHL Express Partner Shop</h3><p class="gd">Facebook and Instagram posts, carousels, and short videos for a DHL Express partner shop. Some visuals are AI-assisted.</p><h4>Four steps to ship (4)</h4><div class="strip" tabindex="0" role="region" aria-label="DHL Express Partner Shop: Four steps to ship"><button type="button" class="th"><img src="work/t/dhl-01.jpg" data-full="work/dhl-01.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Step 1: Pack it" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-02.jpg" data-full="work/dhl-02.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Step 2: Bring ID and address" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-03.jpg" data-full="work/dhl-03.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Step 3: We handle the paperwork" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-04.jpg" data-full="work/dhl-04.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Step 4: Track it online" loading="lazy" width="886" height="1100"></button></div><h4>The dog carousel (7)</h4><div class="strip" tabindex="0" role="region" aria-label="DHL Express Partner Shop: The dog carousel"><button type="button" class="th"><img src="work/t/dhl-05.jpg" data-full="work/dhl-05.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Don’t swipe" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-06.jpg" data-full="work/dhl-06.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Too late" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-07.jpg" data-full="work/dhl-07.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Express department" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-08.jpg" data-full="work/dhl-08.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Packing department" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-09.jpg" data-full="work/dhl-09.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Customs department" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-10.jpg" data-full="work/dhl-10.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Tracking department" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-11.jpg" data-full="work/dhl-11.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Ship the world" loading="lazy" width="886" height="1100"></button></div><h4>Posts (19)</h4><div class="strip" tabindex="0" role="region" aria-label="DHL Express Partner Shop: Posts"><button type="button" class="th"><img src="work/t/dhl-12.jpg" data-full="work/dhl-12.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Halloween at the shop" loading="lazy" width="733" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-13.jpg" data-full="work/dhl-13.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Your mailbox, your business address" loading="lazy" width="1100" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-14.jpg" data-full="work/dhl-14.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Ready when you are, globe and parcel" loading="lazy" width="880" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-15.jpg" data-full="work/dhl-15.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Ready when you are, storefront" loading="lazy" width="825" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-16.jpg" data-full="work/dhl-16.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Ship more, do more with us banner" loading="lazy" width="1100" height="409"></button><button type="button" class="th"><img src="work/t/dhl-17.jpg" data-full="work/dhl-17.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Need it printed?" loading="lazy" width="1100" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-18.jpg" data-full="work/dhl-18.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Ask us anything Thursday" loading="lazy" width="1100" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-19.jpg" data-full="work/dhl-19.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="From our counter to their door" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-20.jpg" data-full="work/dhl-20.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Not sure which service fits?" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-21.jpg" data-full="work/dhl-21.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Track every shipment" loading="lazy" width="1100" height="581"></button><button type="button" class="th"><img src="work/t/dhl-22.jpg" data-full="work/dhl-22.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Holiday gifts going overseas?" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-23.jpg" data-full="work/dhl-23.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Thank you for shipping with us" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-24.jpg" data-full="work/dhl-24.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Veterans Day" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-25.jpg" data-full="work/dhl-25.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Did you know: DHL’s first couriers" loading="lazy" width="1100" height="733"></button><button type="button" class="th"><img src="work/t/dhl-26.jpg" data-full="work/dhl-26.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Did you know: the initials in DHL" loading="lazy" width="733" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-27.jpg" data-full="work/dhl-27.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Breast Cancer Awareness Month banner" loading="lazy" width="1100" height="619"></button><button type="button" class="th"><img src="work/t/dhl-28.jpg" data-full="work/dhl-28.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Breast Cancer Awareness Month poster" loading="lazy" width="825" height="1100"></button><button type="button" class="th"><img src="work/t/dhl-29.jpg" data-full="work/dhl-29.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="At the DHL counter" loading="lazy" width="1100" height="733"></button><button type="button" class="th"><img src="work/t/dhl-30.jpg" data-full="work/dhl-30.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Pointing out destinations on the map" loading="lazy" width="1100" height="733"></button></div><h4>Videos (5)</h4><div class="strip" tabindex="0" role="region" aria-label="DHL Express Partner Shop: Videos"><figure><video controls playsinline preload="none" poster="work/t/dhl-31.jpg" class="port"><source src="work/dhl-31.mp4" type="video/mp4"></video><figcaption>Packing peanuts slow motion</figcaption></figure><figure><video controls playsinline preload="none" poster="work/t/dhl-32.jpg" class="port"><source src="work/dhl-32.mp4" type="video/mp4"></video><figcaption>Shop montage</figcaption></figure><figure><video controls playsinline preload="none" poster="work/t/dhl-33.jpg" class="port"><source src="work/dhl-33.mp4" type="video/mp4"></video><figcaption>Shop montage with kinetic text</figcaption></figure><figure><video controls playsinline preload="none" poster="work/t/dhl-34.jpg" class="port"><source src="work/dhl-34.mp4" type="video/mp4"></video><figcaption>AI video: the shop dog dancing</figcaption></figure><figure><video controls playsinline preload="none" poster="work/t/dhl-35.jpg" class="port"><source src="work/dhl-35.mp4" type="video/mp4"></video><figcaption>Awareness month video, made in Canva</figcaption></figure></div></div>
-<div class="group" id="g-shiputah"><h3>Ship Utah Consulting</h3><p class="gd">A client testimonial quote and the “Signs of Chaos” mail center series.</p><h4>Posts (4)</h4><div class="strip" tabindex="0" role="region" aria-label="Ship Utah Consulting: Posts"><button type="button" class="th"><img src="work/t/shiputah-36.jpg" data-full="work/shiputah-36.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Client testimonial quote" loading="lazy" width="880" height="1100"></button><button type="button" class="th"><img src="work/t/shiputah-37.jpg" data-full="work/shiputah-37.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Signs of Chaos" loading="lazy" width="880" height="1100"></button><button type="button" class="th"><img src="work/t/shiputah-38.jpg" data-full="work/shiputah-38.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Sign 1: You’re the only one who knows" loading="lazy" width="880" height="1100"></button><button type="button" class="th"><img src="work/t/shiputah-39.jpg" data-full="work/shiputah-39.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Sign 2: Your SOPs live in your head" loading="lazy" width="880" height="1100"></button></div></div>
-<div class="group" id="g-fbbc"><h3>Fit Body Boot Camp</h3><p class="gd">Ad and community post graphics. Visuals are AI-assisted.</p><h4>Posts (4)</h4><div class="strip" tabindex="0" role="region" aria-label="Fit Body Boot Camp: Posts"><button type="button" class="th"><img src="work/t/fbbc-40.jpg" data-full="work/fbbc-40.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="30 minutes, real results ad" loading="lazy" width="882" height="1100"></button><button type="button" class="th"><img src="work/t/fbbc-41.jpg" data-full="work/fbbc-41.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Join the Fit Body family" loading="lazy" width="1100" height="1100"></button><button type="button" class="th"><img src="work/t/fbbc-42.jpg" data-full="work/fbbc-42.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Bring a Friend Friday" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/fbbc-45.jpg" data-full="work/fbbc-45.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Crush the class" loading="lazy" width="886" height="1100"></button></div></div>
-<div class="group" id="g-wj"><h3>WJ Construction and Engr. Services</h3><p class="gd">Social media posts for CCTV and network cabling services. Visuals are AI-assisted.</p><h4>Posts (4)</h4><div class="strip" tabindex="0" role="region" aria-label="WJ Construction and Engr. Services: Posts"><button type="button" class="th"><img src="work/t/wj-47.jpg" data-full="work/wj-47.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="5 signs your CCTV needs an upgrade" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/wj-48.jpg" data-full="work/wj-48.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Connecting the future, one cable at a time" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/wj-49.jpg" data-full="work/wj-49.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Security blind spot detected" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/wj-50.jpg" data-full="work/wj-50.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="How we plan a camera layout" loading="lazy" width="886" height="1100"></button></div></div>
-<div class="group" id="g-zap"><h3>Zapatos</h3><p class="gd">Product posts, lifestyle posts, and logo concepts for my own shoe store. Lifestyle visuals and logo concepts are AI-assisted.</p><h4>Product drops (3)</h4><div class="strip" tabindex="0" role="region" aria-label="Zapatos: Product drops"><button type="button" class="th"><img src="work/t/zap-51.jpg" data-full="work/zap-51.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="AE86 Tofu Shop Edition" loading="lazy" width="880" height="1100"></button><button type="button" class="th"><img src="work/t/zap-52.jpg" data-full="work/zap-52.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Patchwork Low" loading="lazy" width="880" height="1100"></button><button type="button" class="th"><img src="work/t/zap-53.jpg" data-full="work/zap-53.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Suede slides, size 42" loading="lazy" width="880" height="1100"></button></div><h4>Lifestyle posts (5)</h4><div class="strip" tabindex="0" role="region" aria-label="Zapatos: Lifestyle posts"><button type="button" class="th"><img src="work/t/zap-54.jpg" data-full="work/zap-54.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Sneaker or loafer?" loading="lazy" width="614" height="1100"></button><button type="button" class="th"><img src="work/t/zap-55.jpg" data-full="work/zap-55.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="New arrivals" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/zap-56.jpg" data-full="work/zap-56.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="One pair, three outfits" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/zap-57.jpg" data-full="work/zap-57.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Unboxing, sole first" loading="lazy" width="886" height="1100"></button><button type="button" class="th"><img src="work/t/zap-58.jpg" data-full="work/zap-58.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Phone, shoebox, and tape measure scene" loading="lazy" width="886" height="1100"></button></div><h4>Logo concepts (13)</h4><div class="strip" tabindex="0" role="region" aria-label="Zapatos: Logo concepts"><button type="button" class="th"><img src="work/t/zaplogo-1.jpg" data-full="work/zaplogo-1.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Graffiti sneakers logo in orange and teal" loading="lazy" width="880" height="880"></button><button type="button" class="th"><img src="work/t/zaplogo-2.jpg" data-full="work/zaplogo-2.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Graffiti sneaker sticker logo" loading="lazy" width="880" height="880"></button><button type="button" class="th"><img src="work/t/zaplogo-3.jpg" data-full="work/zaplogo-3.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Neon retro synthwave sneaker logo" loading="lazy" width="880" height="880"></button><button type="button" class="th"><img src="work/t/zaplogo-4.jpg" data-full="work/zaplogo-4.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Orange Z built from a sneaker" loading="lazy" width="880" height="880"></button><button type="button" class="th"><img src="work/t/zaplogo-5.jpg" data-full="work/zaplogo-5.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Black and yellow beast emblem" loading="lazy" width="880" height="880"></button><button type="button" class="th"><img src="work/t/zaplogo-6.jpg" data-full="work/zaplogo-6.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Ukiyo-e waves sneaker poster" loading="lazy" width="880" height="880"></button><button type="button" class="th"><img src="work/t/zaplogo-7.jpg" data-full="work/zaplogo-7.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Talavera folk-art sneaker poster" loading="lazy" width="880" height="880"></button><button type="button" class="th"><img src="work/t/zaplogo-8.jpg" data-full="work/zaplogo-8.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Holographic chrome sneaker emblem" loading="lazy" width="880" height="880"></button><button type="button" class="th"><img src="work/t/zaplogo-9.jpg" data-full="work/zaplogo-9.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Vintage bootmaker crest on leather" loading="lazy" width="880" height="880"></button><button type="button" class="th"><img src="work/t/zaplogo-10.jpg" data-full="work/zaplogo-10.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Cosmic orbital sneaker emblem" loading="lazy" width="880" height="880"></button><button type="button" class="th"><img src="work/t/zaplogo-11.jpg" data-full="work/zaplogo-11.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Eco-grown sneaker logo with plants" loading="lazy" width="880" height="880"></button><button type="button" class="th"><img src="work/t/zaplogo-12.jpg" data-full="work/zaplogo-12.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Sneaker mascot sticker logo" loading="lazy" width="880" height="880"></button><button type="button" class="th"><img src="work/t/zaplogo-13.jpg" data-full="work/zaplogo-13.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Retro pixel arcade sneaker logo" loading="lazy" width="880" height="880"></button></div></div>
-<div class="group" id="g-ai"><h3>AI video</h3><p class="gd">Short clips made with Higgsfield AI.</p><h4>Videos (6)</h4><div class="strip" tabindex="0" role="region" aria-label="AI video: Videos"><figure><video controls playsinline preload="none" poster="work/t/ai-76.jpg" class="port"><source src="work/ai-76.mp4" type="video/mp4"></video><figcaption>White sports car at night</figcaption></figure><figure><video controls playsinline preload="none" poster="work/t/ai-77.jpg" class="port"><source src="work/ai-77.mp4" type="video/mp4"></video><figcaption>Black SUV in the smoke</figcaption></figure><figure><video controls playsinline preload="none" poster="work/t/ai-78.jpg" class="land"><source src="work/ai-78.mp4" type="video/mp4"></video><figcaption>Group dance</figcaption></figure><figure><video controls playsinline preload="none" poster="work/t/ai-79.jpg" class="port"><source src="work/ai-79.mp4" type="video/mp4"></video><figcaption>Two dancers in a purple studio</figcaption></figure><figure><video controls playsinline preload="none" poster="work/t/ai-80.jpg" class="land"><source src="work/ai-80.mp4" type="video/mp4"></video><figcaption>AE86 sneaker spin</figcaption></figure><figure><video controls playsinline preload="none" poster="work/t/ai-81.jpg" class="land"><source src="work/ai-81.mp4" type="video/mp4"></video><figcaption>Blue and white sneaker spin</figcaption></figure></div></div>
-</details>
-</section>
+    </div>
   </section>
 
-  <!-- 6. SERVICES -->
-  <section id="services">
-<h2>Services</h2>
-<p class="gd">Starting rates are below. I confirm the final scope and price in writing after a short intro call.</p>
-<h3 style="margin-top:1.25rem">Three ways to start</h3>
-<ol class="tiers"><li><b>1. Free mini audit</b><p class="price">Free</p><p>Send me how you handle leads today. I send back the 3 changes that matter most. <a href="#audit">Request one</a></p></li><li><b>2. Lead-to-booking setup</b><p class="price">Fixed price, from $300</p><p>About two weeks. Pipeline, instant replies, booking calendar, reminders, no-show rebooking, and a checklist your team can follow.</p></li><li><b>3. Ongoing support</b><p class="price">Monthly hours agreed in writing</p><p>Keep the system running and improving, with executive assistant help and a weekly report.</p></li></ol>
-<details class="fold"><summary>All services and starting rates</summary>
-<div class="grid">
-<div><h3>GoHighLevel automation</h3><p>Lead capture, pipelines with automated follow-up, booking calendars and reminders, missed-call text-back, and reporting. A good fit for gyms, studios, and local service businesses.</p><p class="price">From $12 an hour</p></div>
-<div><h3>Social media management</h3><p>Monthly content planning, a content calendar with client approval, scheduling, and posts adapted to each location or market.</p><p class="price">From $350 a month</p></div>
-<div><h3>Executive assistant and operations</h3><p>Calendar, email, and calls, plus handbooks, checklists, compliance tracking, and customer or member support.</p><p class="price">From $8 an hour</p></div>
-</div>
-</details>
-<details class="fold pkg"><summary>Problems I fix</summary>
-<p class="gd"><b>GoHighLevel and systems</b></p><ul><li>Leads sitting in a spreadsheet or inbox for days: I connect your form to GoHighLevel and set up an instant reply and a text reminder.</li><li>A messy CRM with duplicate contacts: I clean it up and build a simple pipeline so your team knows who to follow up with each morning.</li><li>New inquiries buried in email: I route website forms into GoHighLevel and Slack so someone sees them right away.</li></ul>
-<p class="gd"><b>Executive assistant and admin</b></p><ul><li>An overflowing inbox: I set up filters for invoices and client threads, plus a short daily check-in routine.</li><li>Forgotten contracts and welcome packets: I build an onboarding checklist (for example in Notion) so nothing gets skipped.</li><li>Calendar chaos across time zones: I sort out scheduling and double-bookings.</li></ul>
-<p class="gd"><b>Social media and content</b></p><ul><li>Approvals scattered across Drive and email: I set up one shared content calendar so posts go out on schedule.</li><li>Long recordings you never reuse: I cut them into short clips and graphics.</li></ul></details>
-<details class="fold pkg"><summary>What is in the lead-to-booking setup</summary>
-<p class="gd"><b>Included:</b></p><ul><li>Pipeline stages built around how your business sells</li><li>Instant reply to new leads and missed-call text-back</li><li>Booking calendar with confirmations and reminders</li><li>No-show and follow-up sequences</li><li>A simple report on lead sources and show rates</li><li>A written checklist so your team can run it</li></ul>
-<p class="gd"><b>Timeline:</b> usually about two weeks, depending on scope.</p>
-<p class="gd"><b>What I need from you:</b> access to your CRM or calendar, your offers and prices, and who approves what.</p>
-<p class="note">Final scope and price are confirmed in writing after the intro call.</p></details>
-<p style="margin-top:1.25rem"><a class="btn main" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="services-book">Book a free intro call</a> <a class="btn alt" href="5-follow-up-automations.pdf" target="_blank" rel="noopener" data-goatcounter-click="services-checklist">Free: 5 follow-up automations (PDF)</a> <a class="btn alt" href="services-and-rates.pdf" target="_blank" rel="noopener">Download services sheet</a></p>
-<div class="callout" id="audit"><div><h3>Free mini audit</h3><p>Send me how you handle leads today. I look for slow replies, missed follow-ups, missing reminders, and leads that go cold, then send back the 3 changes that matter most, free.</p></div><div class="aud"><a class="btn main" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=loomwellops%40gmail.com&amp;su=Free%20mini%20audit&amp;body=Hi%20Japhette%2C%20here%20is%20how%20we%20handle%20leads%20today%3A" target="_blank" rel="noopener" data-goatcounter-click="audit-gmail">Request a free audit</a><p class="note">Opens Gmail in a new tab. No Gmail? <a href="mailto:loomwellops@gmail.com?subject=Free%20mini%20audit" data-goatcounter-click="audit-mailto">Use your mail app</a> or <button type="button" class="linkbtn" id="cpe">copy my email</button>.</p><p class="note" id="audit-note" hidden>Your calculator numbers are included in the email.</p><p class="note"><a href="sample-audit.pdf" target="_blank" rel="noopener" data-goatcounter-click="sample-audit">See a sample audit (PDF)</a></p></div></div>
-</section>
+  <!-- ======================================================================
+       02. WORK — EXHIBITION INDEX
+       ====================================================================== -->
+  <section class="chapter" id="work" data-chapter="1" hidden>
+    <div class="work-layout">
+      <div>
+        <div class="work-header">
+          <span class="kicker"><i></i>Selected Exhibition · Client &amp; Concept Studies</span>
+          <h2>Work that stops the scroll.</h2>
+          <p>Hover any collection to preview. Click to open the full gallery viewer, or jump straight into the 17-page Lookbook.</p>
+        </div>
 
-  <!-- 7. FAQ & BACKGROUND -->
-  <section id="faq" class="faq">
-    <h2>FAQ &amp; background</h2>
-    <div id="faq" class="hp faq" role="tabpanel" aria-labelledby="ht-faq"><details><summary>Can you work in my time zone?</summary><p>Yes. I’m based in the Philippines (PHT) and I adjust my hours to yours. We agree on the overlap on the intro call, and messages get a reply within one business day.</p></details>
-<details><summary>What can you set up in GoHighLevel?</summary><p>Pipelines with automated follow-up at each stage, instant replies to new leads, missed-call text-back, booking calendars with reminders, call follow-up sequences, email blasts, contact tagging, and reporting.</p></details>
-<details><summary>Do you only work with gyms?</summary><p>No. My work includes a DHL Express partner shop network (5 stores in 4 states), a construction and engineering business, and fitness studios.</p></details>
-<details><summary>What happens on the intro call?</summary><p>We spend 30 minutes on your goals and how leads, bookings, and social media work today. I tell you honestly whether I can help, and if so, what I would do first. There is no prep and no cost.</p></details>
-<details><summary>How does pricing work?</summary><p>I quote after the intro call, based on the size of the work. You get the scope and price in writing before we start.</p></details>
-</div>
+        <ul class="exhibit-list" id="exhibitList">
+          <li class="exhibit-row active" data-col="dhl" data-cursor="OPEN GALLERY">
+            <span class="idx">01</span>
+            <span class="name">DHL Express Art Covers</span>
+            <span class="role">Client · 5 US Hubs</span>
+            <span class="arrow">↗</span>
+          </li>
+          <li class="exhibit-row" data-col="zapatos" data-cursor="OPEN GALLERY">
+            <span class="idx">02</span>
+            <span class="name">Zapatos Sneaker Culture</span>
+            <span class="role">Brand · Spec Studies</span>
+            <span class="arrow">↗</span>
+          </li>
+          <li class="exhibit-row" data-col="carousels" data-cursor="OPEN GALLERY">
+            <span class="idx">03</span>
+            <span class="name">Conversion &amp; Q4 Carousels</span>
+            <span class="role">Client · Meta $1/Day</span>
+            <span class="arrow">↗</span>
+          </li>
+          <li class="exhibit-row" data-col="fbbc" data-cursor="OPEN GALLERY">
+            <span class="idx">04</span>
+            <span class="name">Fit Body Boot Camp &amp; Ship Utah</span>
+            <span class="role">Client · Feeds &amp; Ads</span>
+            <span class="arrow">↗</span>
+          </li>
+          <li class="exhibit-row" data-col="brands" data-cursor="OPEN GALLERY">
+            <span class="idx">05</span>
+            <span class="name">DR.PPF &amp; Elusive Wraps</span>
+            <span class="role">Brand · 37 Concepts</span>
+            <span class="arrow">↗</span>
+          </li>
+        </ul>
 
-    <details class="fold" id="experience"><summary>Experience &amp; education</summary>
-      
+        <div class="work-links">
+          <a class="btn main" href="lookbook.html" data-goatcounter-click="work-lookbook">Open 17-Page Lookbook ↗</a>
+          <a class="btn" href="social.html">Full Social Work</a>
+          <a class="btn" href="design.html">All 37 Brand Concepts</a>
+        </div>
+      </div>
 
-<article class="job"><time>Jan 2026 – Oct 2026</time><div><h3>Executive Assistant and Operations Support</h3><div class="co">DHL Express Partner Shop</div><ul>
-<li>Managed the owner’s calendar, email, and scheduling, and handled inbound and outbound calls.</li>
-<li>Ran about 20 discovery meetings a week, with notes and follow-ups.</li>
-<li>Wrote operations handbooks, streamlined compliance and onboarding forms, and advised staff across 5 stores in 4 states (Utah, Colorado, California, and Washington).</li>
-<li>Created social media content for each store’s market.</li></ul></div></article>
-<article class="job"><time>Sep 2023 – Dec 2025</time><div><h3>General Virtual Assistant</h3><div class="co">Fit Body Boot Camp</div><ul>
-<li>Built GoHighLevel funnels and automations (call follow-up sequences, email blasts, contact tagging) so every lead got a quick reply and a clear next step.</li>
-<li>Made and took about 100 calls a day, tracked in Google Sheets, and booked about 50 gym appointments a month, roughly 90% of the monthly quota.</li>
-<li>Prepared weekly and monthly reports on lead sources, show rates, and trial-to-member conversion.</li>
-<li>Handled billing, refund, and cancellation requests.</li></ul></div></article>
-<article class="job"><time>Sep 2012 – present</time><div><h3>Owner and Operations Manager</h3><div class="co">WJ Construction and Engr. Services</div><ul>
-<li>Run every part of the business, part-time alongside remote work since 2020.</li>
-<!-- TODO: add 2-3 specifics here (e.g. scheduling crews, quotes, clients, CCTV and cabling projects) --></ul></div></article>
-<details class="fold"><summary>Earlier roles and education</summary>
-<article class="job"><time>Mar 2024 – Jan 2026</time><div><h3>Social Media Creative</h3><div class="co">Chicken Chingu (project-based)</div><ul>
-<li>Created and delivered social media content on a project basis.</li></ul></div></article>
-<article class="job"><time>2019 – 2023</time><div><h3>Earlier roles</h3><div class="co">Samsung, TikTok, 1-800-Flowers (via Inspiro)</div><ul>
-<li>Technical Support at Samsung (Feb 2019 – Mar 2020).</li>
-<li>Content Moderator at TikTok (Mar 2020 – Apr 2023).</li>
-<li>Customer Service at 1-800-Flowers via Inspiro (Apr – Aug 2023).</li></ul></div></article>
-<article class="job"><time>2008 – 2012</time><div><h3>BS Information Technology, Major in System Engineering</h3><div class="co">Colegio de San Juan de Letran</div></div></article>
-</details>
-
-    </details>
-    <details class="fold" id="how"><summary>How I work &amp; your first two weeks</summary>
-      <div class="grid">
-<div><h3>Your time zone</h3><p>I’m based in the Philippines (PHT) and I adjust my working hours to your time zone, wherever you are. We agree on overlap hours up front. I reply to email and WhatsApp within one business day, and flag anything urgent the same day.</p></div>
-<div><h3>Communication</h3><p>I work in email, Slack, Google Workspace and Microsoft 365, and send notes and follow-ups after meetings.</p></div>
-<div><h3>Reporting</h3><p>Weekly and monthly performance reports, with calls and leads tracked in Google Sheets.</p><p><a href="sample-weekly-report.pdf" target="_blank" rel="noopener">See a sample weekly report (PDF)</a></p></div>
-<div><h3>Documentation</h3><p>I write handbooks and checklists so the work can be repeated, as I did for 5 stores in 4 states.</p></div>
-</div>
-<details class="fold"><summary>Your first two weeks</summary>
-<p class="gd">What working together looks like at the start, so you know what to expect.</p>
-<div class="grid steps">
-<div><span class="n">1</span><h3>Days 1–2: Intake and access</h3><p>One call to learn your goals and how leads, bookings, and customers move today. You share access to your calendar, inbox, CRM, and shared files.</p></div>
-<div><span class="n">2</span><h3>Days 3–5: Map and quick wins</h3><p>I map the path from first contact to booked appointment, tidy the inbox and calendar, and set up the fast fixes first, such as missed-call text-back and instant replies.</p></div>
-<div><span class="n">3</span><h3>Week 2: Build and document</h3><p>I build the pipeline stages and follow-up sequences, test them with real leads, and write the checklist or handbook for everything I set up.</p></div>
-<div><span class="n">4</span><h3>End of week 2: Report and review</h3><p>You get a first report on lead sources, response, and bookings, and we agree on priorities and a weekly check-in.</p></div>
-</div>
-<p style="margin:1rem 0"><a class="btn alt" href="client-onboarding-checklist.pdf" target="_blank" rel="noopener">See the client onboarding checklist (PDF)</a></p>
-</details>
-
-    </details>
-    <details class="fold" id="skills"><summary>Skills &amp; 30 tools</summary>
-      <h3>Skills</h3>
-<ul class="chips"><li>GoHighLevel funnels and automation</li><li>Cold calling</li><li>Customer support</li><li>Calendar and inbox management</li><li>Reporting</li><li>Social media management</li><li>Operations documentation</li><li>Workflow automation</li><li>Email marketing</li></ul>
-<h3>Key tools</h3>
-<ul class="chips"><li>GoHighLevel</li><li>HubSpot</li><li>Zapier</li><li>Google Workspace</li><li>Canva</li><li>Slack</li></ul>
-<details class="fold"><summary>See all 30 tools</summary>
-<h4 class="tg">CRM and automation</h4><ul class="chips tools"><li><a href="https://www.gohighlevel.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=gohighlevel.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>GoHighLevel</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://www.salesforce.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=salesforce.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Salesforce</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://www.zendesk.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=zendesk.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Zendesk</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://www.hubspot.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=hubspot.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>HubSpot</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://mailchimp.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=mailchimp.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Mailchimp</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://zapier.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=zapier.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Zapier</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://www.make.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=make.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Make</span><span class="sr"> (opens in a new tab)</span></a></li></ul>
-<h4 class="tg">Payments and booking</h4><ul class="chips tools"><li><a href="https://stripe.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=stripe.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Stripe</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://www.paypal.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=paypal.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>PayPal</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://calendly.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=calendly.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Calendly</span><span class="sr"> (opens in a new tab)</span></a></li></ul>
-<h4 class="tg">Productivity and communication</h4><ul class="chips tools"><li><a href="https://workspace.google.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=workspace.google.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Google Workspace</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://workspace.google.com/products/sheets/" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=sheets.google.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Google Sheets</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://workspace.google.com/products/meet/" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=meet.google.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Google Meet</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://zoom.us" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=zoom.us&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Zoom</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://www.loom.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=loom.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Loom</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://www.microsoft.com/microsoft-365" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=microsoft.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Microsoft 365</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://www.notion.so" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=notion.so&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Notion</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://asana.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=asana.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Asana</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://trello.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=trello.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Trello</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://slack.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=slack.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Slack</span><span class="sr"> (opens in a new tab)</span></a></li></ul>
-<h4 class="tg">Social media and design</h4><ul class="chips tools"><li><a href="https://business.facebook.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=facebook.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Meta Business Suite</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://buffer.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=buffer.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Buffer</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://www.canva.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=canva.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Canva</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://www.capcut.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=capcut.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>CapCut</span><span class="sr"> (opens in a new tab)</span></a></li></ul>
-<h4 class="tg">Web and data</h4><ul class="chips tools"><li><a href="https://github.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=github.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>GitHub</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://supabase.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=supabase.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Supabase</span><span class="sr"> (opens in a new tab)</span></a></li></ul>
-<h4 class="tg">AI</h4><ul class="chips tools"><li><a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=chatgpt.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>ChatGPT</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://claude.ai" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=claude.ai&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Claude</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=gemini.google.com&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Gemini</span><span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://higgsfield.ai" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=higgsfield.ai&amp;sz=64" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><span>Higgsfield AI</span><span class="sr"> (opens in a new tab)</span></a></li></ul>
-</details>
-<div id="certs" hidden><h3>Certifications</h3><ul class="chips" id="certlist"></ul></div>
-
-    </details>
+      <div class="work-preview" id="workPreview" data-cursor="EXPLORE">
+        <div class="work-preview-img">
+          <img id="workPreviewImg" src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" alt="Selected campaign preview">
+        </div>
+        <div class="work-preview-cap">
+          <div>
+            <b id="workPreviewTitle">DHL Express Art Covers</b>
+            <small id="workPreviewDesc">Replaced stock franchise templates across 5 U.S. hubs with one-subject editorial covers.</small>
+          </div>
+          <span class="tag" id="workPreviewTag">Client Work</span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- 8. CONTACT -->
-  <footer id="contact">
-<div class="cta-card">
-<img class="cta-photo" src="profile.jpg" width="112" height="112" alt="" loading="lazy" onerror="this.style.display='none'">
-<div>
-<span class="pill">Open to new roles and clients</span>
-<h2>Let’s turn your leads into <span class="grad">booked customers.</span></h2>
-<p>Tell me how leads reach you today and I’ll tell you what I would fix first.</p>
-<p class="hrs"><strong>My hours:</strong> calls Monday to Friday, about 4–8 pm Pacific and 5–9 pm Mountain (I’m in the Philippines, PHT). I reply within one business day.</p>
-<div class="btns"><a class="btn main" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="footer-book">Book a 30-minute call ↗</a><a class="btn alt" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=loomwellops%40gmail.com&amp;su=Hello" target="_blank" rel="noopener" data-goatcounter-click="footer-email">Email me</a></div>
-</div>
-</div>
-<ul class="contact-row"><li><a href="mailto:loomwellops@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>loomwellops@gmail.com</a></li><li><a href="https://www.linkedin.com/in/japhette-alec-pulido/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 8v.01M12 17v-6M12 13a3 3 0 0 1 6 0v4"/></svg>linkedin.com/in/japhette-alec-pulido</a></li><li><a href="https://wa.me/639569027896" target="_blank" rel="noopener" data-goatcounter-click="footer-whatsapp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.1-5.1A8 8 0 1 1 21 12z"/></svg>WhatsApp</a></li><li><a href="resume.pdf" target="_blank" rel="noopener" data-goatcounter-click="footer-resume"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Resume (PDF)</a></li></ul>
-<p class="more"><a href="#work">What I do</a><a href="#experience">Experience</a><a href="design.html">Design work</a><a href="lookbook.html">Lookbook</a><a href="#projects">Projects</a><a href="#skills">Skills and tools</a><a href="#how">How I work</a><a href="#faq">FAQ</a></p>
-<p class="up"><a href="#top">Back to top</a></p>
-</footer>
+  <!-- ======================================================================
+       03. SYSTEMS — GOHIGHLEVEL ENGINE + 4 LIVE WEB APPS
+       ====================================================================== -->
+  <section class="chapter" id="systems" data-chapter="2" hidden>
+    <div class="systems-layout">
+      <!-- Left: GoHighLevel Engine -->
+      <div class="surface-card sys-panel">
+        <div class="sys-head">
+          <div>
+            <span class="kicker" style="margin-bottom:0.4rem"><i></i>Fit Body Boot Camp Case Study</span>
+            <h2>GoHighLevel Engine</h2>
+          </div>
+          <a href="sample-weekly-report.pdf" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent)">Sample PDF ↗</a>
+        </div>
+
+        <div class="pipe-strip" id="pipeStrip">
+          <button type="button" class="on" data-note="Tagged by source; instant SMS + email with booking link within 60 seconds.">1. New Lead</button>
+          <button type="button" data-note="Calls logged (~100/day); quiet leads get 24h &amp; 48h automated nudges.">2. Contacted</button>
+          <button type="button" data-note="Self-booking calendar confirmation + 24h and 2h pre-visit reminders.">3. Booked</button>
+          <button type="button" data-note="First visit marked; automated onboarding check-in triggers.">4. Showed Up</button>
+          <button type="button" data-note="Tagged as Member; review requests, failed-payment &amp; win-back flows.">5. Member</button>
+        </div>
+        <p class="pipe-note" id="pipeNote">Tagged by source; instant SMS + email with booking link within 60 seconds.</p>
+
+        <div class="sys-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-sys="sim">Automation Sim</button>
+          <button type="button" role="tab" aria-selected="false" data-sys="rep">Weekly Report</button>
+          <button type="button" role="tab" aria-selected="false" data-sys="roi">ROI Calculator</button>
+        </div>
+
+        <!-- Tab 1: Automation Simulator -->
+        <div id="sys-sim">
+          <div class="sim-triggers" id="simTriggers">
+            <button type="button" data-k="call" aria-pressed="true">Missed Call</button>
+            <button type="button" data-k="lead" aria-pressed="false">New Lead</button>
+            <button type="button" data-k="booked" aria-pressed="false">Booked</button>
+            <button type="button" data-k="noshow" aria-pressed="false">No-Show</button>
+            <button type="button" data-k="quiet" aria-pressed="false">Quiet Lead</button>
+          </div>
+          <ol class="sim-log" id="simLog"></ol>
+        </div>
+
+        <!-- Tab 2: Weekly Report -->
+        <div id="sys-rep" hidden>
+          <ol class="funnel-bars">
+            <li><span>New Lead</span><span class="bar" style="width:100%"><b>84</b><small>100%</small></span></li>
+            <li><span>Contacted</span><span class="bar" style="width:85%"><b>71</b><small>85%</small></span></li>
+            <li><span>Trial Booked</span><span class="bar" style="width:45%"><b>31</b><small>44%</small></span></li>
+            <li><span>Showed Up</span><span class="bar" style="width:34%"><b>22</b><small>71%</small></span></li>
+            <li><span>Member</span><span class="bar" style="width:20%"><b>9</b><small>41%</small></span></li>
+          </ol>
+          <p class="note" style="margin-top:0.65rem">Sample weekly report format (500 calls logged, ~90% monthly appointment quota at Fit Body Boot Camp).</p>
+        </div>
+
+        <!-- Tab 3: ROI Calculator -->
+        <div id="sys-roi" hidden>
+          <div class="roi-grid">
+            <label>Leads / mo<input type="number" id="r-leads" value="80" min="0"></label>
+            <label>Book %<input type="number" id="r-book" value="35" min="0" max="100"></label>
+            <label>Show %<input type="number" id="r-show" value="70" min="0" max="100"></label>
+            <label>Close %<input type="number" id="r-close" value="40" min="0" max="100"></label>
+            <label>Value ($)<input type="number" id="r-ltv" value="1200" min="0" step="50"></label>
+            <label>Lift: <span id="r-lift-v">10%</span><input type="range" id="r-lift" min="5" max="30" value="10" style="accent-color:var(--accent)"></label>
+          </div>
+          <div class="roi-out">
+            <div>Possible upside from faster follow-up:<br><small style="color:var(--muted)" id="r-cust">+1.6 customers / mo</small></div>
+            <b id="r-rev">+$1,920 / mo</b>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 4 Custom Web Apps -->
+      <div class="apps-col">
+        <div class="sys-head">
+          <div>
+            <span class="kicker" style="margin-bottom:0.4rem"><i></i>Custom Engineering · GitHub Pages + Supabase</span>
+            <h2>4 Live Web Apps</h2>
+          </div>
+          <a href="projects.html" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent)">All projects ↗</a>
+        </div>
+
+        <div class="apps-grid">
+          <article class="surface-card app-card" data-demo="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" data-title="SMM Publishing Calendar" data-cursor="LIVE DEMO">
+            <div>
+              <span class="url">/smm-calendar/</span>
+              <h3>Content Calendar</h3>
+              <p>Multi-channel calendar with live IG grid preview and client approval portal. Cut sign-off from 4 days to under 24h.</p>
+            </div>
+            <div class="foot"><span>Supabase · HTML/JS</span><span>Launch Demo ↗</span></div>
+          </article>
+
+          <article class="surface-card app-card" data-demo="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" data-title="Contacts &amp; Pipeline CRM" data-cursor="LIVE DEMO">
+            <div>
+              <span class="url">/contact-pipeline-lead/</span>
+              <h3>Pipeline CRM</h3>
+              <p>Drag-and-drop 6-stage lead board, searchable contacts, dated notes timeline, and custom stages.</p>
+            </div>
+            <div class="foot"><span>GHL-Inspired · Custom</span><span>Launch Demo ↗</span></div>
+          </article>
+
+          <article class="surface-card app-card" data-demo="https://loomwell-ops.github.io/tracker/demo.html" data-title="Job Application Tracker" data-cursor="LIVE DEMO">
+            <div>
+              <span class="url">/tracker/</span>
+              <h3>Application Tracker</h3>
+              <p>Board &amp; calendar views, automated follow-up reminders, and resume tailoring workflows.</p>
+            </div>
+            <div class="foot"><span>Supabase · Sync</span><span>Launch Demo ↗</span></div>
+          </article>
+
+          <article class="surface-card app-card" data-demo="https://loomwell-ops.github.io/budget/" data-title="USD / PHP Budget Tracker" data-cursor="LIVE DEMO">
+            <div>
+              <span class="url">/budget/</span>
+              <h3>USD/PHP Budget</h3>
+              <p>Dual-currency cash flow tracker for remote workers paid in USD and spending in PHP, with 30-day forecast &amp; CSV export.</p>
+            </div>
+            <div class="foot"><span>LocalStorage · Charts</span><span>Launch App ↗</span></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       04. CONTACT, SERVICES & PROOF
+       ====================================================================== -->
+  <section class="chapter" id="contact" data-chapter="3" hidden>
+    <div class="contact-layout">
+      <div>
+        <span class="kicker"><i></i>Services &amp; Social Proof</span>
+        <h2 style="font-size:clamp(2rem,3.6vw,3.1rem)">Three ways to start.</h2>
+
+        <div class="tiers-grid">
+          <div class="surface-card tier">
+            <span class="num">01 // AUDIT</span>
+            <h3>Free Mini Audit</h3>
+            <div class="price">Free</div>
+            <p>Send how you handle leads or social today. I send back the 3 highest-leverage fixes.</p>
+          </div>
+          <div class="surface-card tier featured">
+            <span class="num">02 // SPRINT</span>
+            <h3>Lead-to-Booking Setup</h3>
+            <div class="price">From $300 fixed</div>
+            <p>2-week sprint: GHL pipeline, instant replies, booking reminders, no-show rebooking &amp; SOP.</p>
+          </div>
+          <div class="surface-card tier">
+            <span class="num">03 // RETAINER</span>
+            <h3>Ongoing Support</h3>
+            <div class="price">SMM $350/mo · GHL $12/hr</div>
+            <p>Monthly creative direction, content calendar, GHL ops, or EA support ($8/hr).</p>
+          </div>
+        </div>
+
+        <div class="surface-card quote-box">
+          <p id="qText">“Working with Japhette completely elevated our local marketing and store operations. From designing sharp ad creatives and promotional graphics to streamlining our retail compliance and onboarding forms, he brings a rare mix of creativity and operational discipline.”</p>
+          <div class="quote-meta">
+            <span id="qAuthor">Dom — Store Owner, DHL Express Partner Location</span>
+            <div class="quote-dots" id="qDots">
+              <button type="button" class="on" data-q="0">1</button>
+              <button type="button" data-q="1">2</button>
+              <button type="button" data-q="2">3</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="surface-card contact-card">
+        <div class="me-row">
+          <img src="profile.jpg" alt="Japhette Alec Pulido" width="68" height="68">
+          <div>
+            <b>Japhette Alec Pulido</b>
+            <span id="manilaClock">Manila, PH · Adjusts to US Time Zones</span>
+          </div>
+        </div>
+
+        <p style="margin:0;color:var(--muted);font-size:0.94rem">Tell me how leads or content move today—I’ll tell you honestly what I’d fix first. Replies within one business day.</p>
+
+        <div class="btns">
+          <a class="btn main" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="footer-book">Book a 30-min call ↗</a>
+          <a class="btn" href="mailto:loomwellops@gmail.com?subject=Free%20mini%20audit" data-goatcounter-click="footer-email">Email me</a>
+          <a class="btn ghost" href="https://wa.me/639569027896" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/japhette-alec-pulido/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+
+        <div class="faq-mini">
+          <details>
+            <summary>Can you work in my time zone?</summary>
+            <p>Yes. Based in Manila (PHT), I adjust hours to overlap US Pacific/Mountain business hours (calls Mon–Fri, 4–8 pm PT).</p>
+          </details>
+          <details>
+            <summary>What happens on the 30-minute intro call?</summary>
+            <p>We review your goals, current lead follow-up, or social workflow. Zero prep, zero cost—written scope &amp; price before any work starts.</p>
+          </details>
+          <details>
+            <summary>Do you only work with gyms and shipping stores?</summary>
+            <p>No—I’ve supported multi-location retail (5 DHL hubs), fitness studios, B2B consulting, and construction/engineering brands.</p>
+          </details>
+        </div>
+
+        <div class="doc-links">
+          <a href="resume.pdf" target="_blank" rel="noopener">Resume.pdf</a>
+          <a href="lookbook.pdf" target="_blank" rel="noopener">Lookbook.pdf</a>
+          <a href="services-and-rates.pdf" target="_blank" rel="noopener">Rates.pdf</a>
+          <a href="sample-audit.pdf" target="_blank" rel="noopener">Sample Audit.pdf</a>
+          <a href="5-follow-up-automations.pdf" target="_blank" rel="noopener">5 Automations.pdf</a>
+          <a href="client-onboarding-checklist.pdf" target="_blank" rel="noopener">Onboarding.pdf</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 </main>
-</div>
 
-<dialog id="lb" aria-label="Enlarged image"><img alt=""><button type="button" class="x" aria-label="Close">×</button></dialog>
+<footer class="dock">
+  <div class="dock-inner">
+    <span id="dockCounter">01 / 04 — OVERVIEW</span>
+    <span>Keys: ← → or 1–4 · Theme saved automatically</span>
+    <div class="dock-nav">
+      <button type="button" id="dockPrev">← Prev</button>
+      <button type="button" id="dockNext">Next →</button>
+    </div>
+  </div>
+</footer>
 
+<!-- Gallery Lightbox Modal -->
+<dialog class="modal" id="lbModal" aria-label="Collection gallery">
+  <div class="modal-head">
+    <span id="lbHead">COLLECTION // 01</span>
+    <button type="button" class="modal-close" id="lbClose" aria-label="Close">×</button>
+  </div>
+  <div class="lb-body">
+    <div class="lb-stage"><img id="lbImg" src="" alt=""></div>
+    <div class="lb-info">
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+      <div class="lb-thumbs" id="lbThumbs"></div>
+      <a class="btn main" id="lbLink" href="lookbook.html" style="width:100%">View full breakdown ↗</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- Live Web App Iframe Modal -->
+<dialog class="modal" id="appModal" aria-label="Live application demo">
+  <div class="modal-head">
+    <span id="appHead">LIVE DEMO</span>
+    <div style="display:flex;gap:0.6rem;align-items:center">
+      <a id="appNewTab" href="#" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">Open in new tab ↗</a>
+      <button type="button" class="modal-close" id="appClose" aria-label="Close">×</button>
+    </div>
+  </div>
+  <div class="iframe-wrap"><iframe id="appIframe" src="" title="Live web app demo"></iframe></div>
+</dialog>
+
+<script src="spatial.js" defer></script>
 <script>
-(function(){var w=document.getElementById("my-work");if(!w)return;var b=[].slice.call(w.querySelectorAll(".tabs button")),g=[].slice.call(w.querySelectorAll(".group"));
-function show(id){b.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.g===id)});g.forEach(function(x){x.hidden=x.id!==id})}
-b.forEach(function(x){x.addEventListener("click",function(){show(x.dataset.g)})});if(b[0])show(b[0].dataset.g);
-var d=document.getElementById("lb"),i=d.querySelector("img");
-w.addEventListener("click",function(e){var t=e.target.closest(".th img");if(t){i.src=t.dataset.full||t.src;i.alt=t.alt;d.showModal()}});
-d.addEventListener("click",function(){d.close()});
-d.addEventListener("close",function(){i.removeAttribute("src")});})();
+(function () {
+  var isDesktop = function () { return window.matchMedia("(min-width: 68rem)").matches; };
 
-(function(){
-var $=function(i){return document.getElementById(i)};
-function safe(u){return typeof u==="string"&&/^(https:\/\/|[A-Za-z0-9_\-\/.]+$)/.test(u)}
-fetch("site-config.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(c){c=c||{};
-if(safe(c.intro_video)){var v=$("introv");if(v){v.src=c.intro_video;if(safe(c.intro_poster))v.poster=c.intro_poster;$("intro").hidden=false}}
-if(c.certifications&&c.certifications.length){var l=$("certlist");if(l){c.certifications.forEach(function(x){var li=document.createElement("li");li.textContent=x;l.appendChild(li)});$("certs").hidden=false}}
-if(safe(c.workflow_screenshot)){var f=$("shot");if(f){var im=f.querySelector("img");im.src=c.workflow_screenshot;im.alt=c.workflow_caption||"GoHighLevel workflow";f.querySelector("figcaption").textContent=c.workflow_caption||"";f.hidden=false}}
-});
-})();
+  // ---- 1. Chapter Navigation ----
+  var chapters = [].slice.call(document.querySelectorAll("section.chapter"));
+  var navBtns = [].slice.call(document.querySelectorAll("nav.chapters button"));
+  var dockCounter = document.getElementById("dockCounter");
+  var NAMES = ["01 / 04 — OVERVIEW", "02 / 04 — WORK", "03 / 04 — SYSTEMS", "04 / 04 — CONTACT"];
+  var cur = 0;
 
-(function(){var b=document.getElementById("cpe");if(!b)return;var t="loomwellops@gmail.com";b.addEventListener("click",function(){function ok(){b.textContent="copied"}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){window.prompt("Copy this email:",t)})}else{window.prompt("Copy this email:",t)}})})();
+  function go(idx) {
+    idx = (idx + chapters.length) % chapters.length;
+    if (!isDesktop()) {
+      chapters.forEach(function (c) { c.hidden = false; });
+      chapters[idx].scrollIntoView({ behavior: "smooth" });
+      cur = idx;
+      return;
+    }
+    var prev = chapters[cur];
+    var next = chapters[idx];
+    navBtns.forEach(function (b, i) { b.setAttribute("aria-selected", String(i === idx)); });
+    if (dockCounter) dockCounter.textContent = NAMES[idx];
 
-(function(){var g=function(i){return document.getElementById(i)},out=g("c-out");if(!out)return;
-function n(i,mx){var v=parseFloat(g(i).value);if(!isFinite(v)||v<0)v=0;return Math.min(v,mx)}
-var f=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
-function el(t,h){var e=document.createElement(t);e.innerHTML=h;return e}
-function run(){var L=n("c-leads",1e6),b=n("c-book",100)/100,s=n("c-show",100)/100,c=n("c-close",100)/100,v=n("c-ltv",1e8),k=n("c-lift",30)/100;
-g("c-lift-v").textContent=Math.round(k*100)+"%";
-var c0=L*b*s*c,c1=L*Math.min(b*(1+k),1)*Math.min(s*(1+k),1)*c,x=c1-c0,fm=function(q){return q.toFixed(1)};
-out.innerHTML="";
-out.appendChild(el("div","Today: about <b>"+fm(c0)+"</b> new customers a month, worth about <b>"+f.format(c0*v)+"</b>."));
-out.appendChild(el("div","With better follow-up: about <b>"+fm(c1)+"</b> a month, worth about <b>"+f.format(c1*v)+"</b>."));
-out.appendChild(el("div","<span class='big'>Possible gap: about <b>"+fm(x)+"</b> more customers and <b>"+f.format(x*v)+"</b> a month, or <b>"+f.format(x*v*12)+"</b> a year.</span>"));if(window.cviz)window.cviz(c0,c1,x)}
-["c-leads","c-book","c-show","c-close","c-ltv","c-lift"].forEach(function(i){g(i).addEventListener("input",run)});run()})();
+    if (prev === next) { next.hidden = false; return; }
+    prev.hidden = true;
+    next.hidden = false;
+    cur = idx;
 
-(function(){var S={
-lead:[["Within a minute","Text","Hi [First name], thanks for reaching out to [Business]. Pick a time that works for you here: [booking link]. Reply STOP to opt out."],["Within a minute","Email","Hi [First name], thanks for getting in touch. You can book a time here: [booking link], or just reply with any questions."],["Right away","Pipeline","Contact added to New lead and tagged with where they came from."]],
-call:[["About 30 seconds later","Text","Sorry we missed your call! What can we help with? You can also book a time here: [booking link]. Reply STOP to opt out."],["Right away","Pipeline","Contact created if new, and a task added to call them back."]],
-booked:[["Right away","Email and text","You’re booked for [day] at [time]. Add it to your calendar: [link]. Need to change it? Reschedule here: [link]."],["24 hours before","Text","Reminder: you’re booked tomorrow at [time]. Reply C to confirm, or reschedule here: [link]."],["2 hours before","Text","See you at [time]! Address and parking info: [link]."]],
-noshow:[["Same day","Text","We missed you today! Want to pick a new time? [booking link]"],["2 days later","Email","Hi [First name], just checking in. If you’d still like to come in, here’s my calendar: [booking link]."],["If still no reply","Pipeline","Move to the nurture list and stop the sequence."]],
-quiet:[["After 24 to 48 hours","Text","Hi [First name], just checking in. Still interested in [offer]? Happy to answer questions or help you book: [booking link]."],["A few days later","Email","Last note from me. If now isn’t the right time, no problem. Book whenever you’re ready: [booking link]."],["If still no reply","Pipeline","Tag as Nurture and stop. No more chasing."]]};
-var bar=document.getElementById("simb"),o=document.getElementById("simo");if(!bar||!o)return;
-function show(k){[].forEach.call(bar.children,function(b){b.setAttribute("aria-pressed",b.dataset.k===k?"true":"false")});o.innerHTML="";
-S[k].forEach(function(r){var li=document.createElement("li");li.className=r[1]==="Pipeline"?"sys":(r[1]==="Email"?"em":"");var a=document.createElement("small");a.textContent=r[0]+" · "+r[1];var m=document.createElement("span");m.textContent=r[2];li.appendChild(a);li.appendChild(m);o.appendChild(li)})}
-bar.addEventListener("click",function(e){var b=e.target.closest("button");if(b)show(b.dataset.k)});show("call")})();
+    if (window.gsap) {
+      gsap.fromTo(next, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" });
+    }
+  }
 
-(function(){var ul=document.querySelector(".pipe"),pd=document.getElementById("pd");if(!ul||!pd)return;var lis=[].slice.call(ul.children),mq=matchMedia("(max-width:40rem)");
-function set(li,open){lis.forEach(function(x){var on=x===li&&open;x.classList.toggle("on",on);x.querySelector("button").setAttribute("aria-expanded",on?"true":"false")});pd.textContent=li&&open?li.querySelector(".pd-i").textContent:pd.dataset.d}
-set(null,false);
-ul.addEventListener("click",function(e){var li=e.target.closest("li");if(!li)return;set(li,mq.matches?!li.classList.contains("on"):true)});
-lis.forEach(function(li){li.addEventListener("mouseenter",function(){if(!mq.matches&&matchMedia("(hover:hover)").matches)set(li,true)});li.addEventListener("focusin",function(){if(!mq.matches)set(li,true)})});
-ul.addEventListener("mouseleave",function(){if(!mq.matches&&matchMedia("(hover:hover)").matches)set(null,false)})})();
+  document.addEventListener("click", function (e) {
+    var trigger = e.target.closest("[data-go]");
+    if (trigger) {
+      e.preventDefault();
+      go(parseInt(trigger.getAttribute("data-go"), 10));
+    }
+  });
+  document.getElementById("dockPrev").addEventListener("click", function () { go(cur - 1); });
+  document.getElementById("dockNext").addEventListener("click", function () { go(cur + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (document.querySelector("dialog[open]") || e.target.tagName === "INPUT") return;
+    if (e.key === "ArrowRight") go(cur + 1);
+    else if (e.key === "ArrowLeft") go(cur - 1);
+    else if (e.key >= "1" && e.key <= "4") go(parseInt(e.key, 10) - 1);
+  });
 
-(function(){var g=function(i){return document.getElementById(i)};if(!g("c-leads"))return;
-var G=document.querySelector('a[data-goatcounter-click="audit-gmail"]'),M=document.querySelector('a[data-goatcounter-click="audit-mailto"]'),note=g("audit-note"),dirty=false,ids=["c-leads","c-book","c-show","c-close","c-ltv"];
-function upd(){var b="Hi Japhette, here is how we handle leads today:";if(dirty)b+="\n- About "+g("c-leads").value+" leads a month\n- "+g("c-book").value+"% book an appointment\n- "+g("c-show").value+"% of those show up\n- "+g("c-close").value+"% become customers\n- Average customer value: $"+g("c-ltv").value;
-b+="\n\nThe biggest follow-up problem we have is: ";var su="Free mini audit";
-if(G)G.href="https://mail.google.com/mail/?view=cm&fs=1&to=loomwellops%40gmail.com&su="+encodeURIComponent(su)+"&body="+encodeURIComponent(b);
-if(M)M.href="mailto:loomwellops@gmail.com?subject="+encodeURIComponent(su)+"&body="+encodeURIComponent(b);if(note)note.hidden=!dirty}
-ids.forEach(function(i){g(i).addEventListener("input",function(){dirty=true;upd()})});upd()})();
+  function syncResponsive() {
+    if (!isDesktop()) {
+      chapters.forEach(function (c) { c.hidden = false; });
+    } else {
+      chapters.forEach(function (c, i) { c.hidden = i !== cur; });
+    }
+  }
+  window.addEventListener("resize", syncResponsive);
+  syncResponsive();
 
-(function(){var t=[].slice.call(document.querySelectorAll(".rtabs [role=tab]"));
-function sel(b,f){t.forEach(function(x){var on=x===b;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).hidden=!on});if(f)b.focus()}
-t.forEach(function(b,i){b.addEventListener("click",function(){sel(b)});b.addEventListener("keydown",function(e){var k=e.key,n=k==="ArrowRight"?i+1:k==="ArrowLeft"?i-1:k==="Home"?0:k==="End"?t.length-1:null;if(n===null)return;e.preventDefault();sel(t[(n+t.length)%t.length],true)})});})();
+  // ---- 2. Snappy 2.5s Overview Slideshow ----
+  var PLATES = [
+    { src: "work/lb/borders.jpg", fb: "borders.jpg", title: "Borders Are Just Lines on Paper.", sub: "DHL Express · 01 / 06" },
+    { src: "work/lb/dont-blend-in.jpg", fb: "dont-blend-in.jpg", title: "Don’t Blend In.", sub: "DHL Express · 02 / 06" },
+    { src: "work/lb/4am-delivery.jpg", fb: "4am-delivery.jpg", title: "4:00 AM Delivery.", sub: "Zapatos Concept · 03 / 06" },
+    { src: "work/lb/stop-reading-ads.jpg", fb: "stop-reading-ads.jpg", title: "Stop Reading Ads. Send the Box.", sub: "DHL Express · 04 / 06" },
+    { src: "work/lb/snip-it.jpg", fb: "snip-it.jpg", title: "Snip It. I Dare You.", sub: "Zapatos Concept · 05 / 06" },
+    { src: "work/lb/one-roll.jpg", fb: "one-roll.jpg", title: "One Roll. 220+ Countries.", sub: "DHL Express · 06 / 06" }
+  ];
+  var pIdx = 0, pTimer = null, pPaused = false;
+  var plateImg = document.getElementById("plateImg");
+  var plateTitle = document.getElementById("plateTitle");
+  var plateSub = document.getElementById("plateSub");
+  var plateBar = document.getElementById("plateBar");
+  var heroStage = document.getElementById("heroStage");
 
-(function(){var C=2*Math.PI*48,g=function(i){return document.getElementById(i)},a=g("cv-a"),b=g("cv-b");if(!a||!b)return;
-window.cviz=function(c0,c1,x){var f=c1>0?c0/c1:0,d=Math.max(0,c1-c0);
-a.setAttribute("stroke-dasharray",(f*C)+" "+C);a.setAttribute("stroke-dashoffset","0");
-b.setAttribute("stroke-dasharray",((1-f)*C)+" "+C);b.setAttribute("stroke-dashoffset",String(-f*C));
-g("cv-t").textContent="+"+d.toFixed(1);g("cv-l0").textContent="Today: "+c0.toFixed(1)+" customers a month";g("cv-l1").textContent="Possible gain: +"+d.toFixed(1)+" a month"};
-var l=g("c-lift");if(l)l.dispatchEvent(new Event("input"))})();
+  function showPlate(n) {
+    pIdx = (n + PLATES.length) % PLATES.length;
+    var p = PLATES[pIdx];
+    plateImg.onerror = function () { this.onerror = null; this.src = p.fb; };
+    plateImg.src = p.src;
+    plateImg.alt = p.title;
+    plateTitle.textContent = p.title;
+    plateSub.textContent = " · " + p.sub;
+    if (window.gsap) {
+      gsap.fromTo(plateImg, { clipPath: "inset(0 0 100% 0)", scale: 1.06 }, { clipPath: "inset(0 0 0% 0)", scale: 1, duration: 0.42, ease: "power3.out" });
+      gsap.killTweensOf(plateBar);
+      gsap.fromTo(plateBar, { width: "0%" }, { width: "100%", duration: 2.5, ease: "none" });
+    }
+    clearTimeout(pTimer);
+    if (!pPaused) pTimer = setTimeout(function () { showPlate(pIdx + 1); }, 2500);
+  }
+  heroStage.addEventListener("mouseenter", function () { pPaused = true; clearTimeout(pTimer); if (window.gsap) gsap.killTweensOf(plateBar); });
+  heroStage.addEventListener("mouseleave", function () { pPaused = false; showPlate(pIdx); });
+  document.getElementById("platePrev").addEventListener("click", function (e) { e.stopPropagation(); showPlate(pIdx - 1); });
+  document.getElementById("plateNext").addEventListener("click", function (e) { e.stopPropagation(); showPlate(pIdx + 1); });
+  heroStage.addEventListener("click", function () { showPlate(pIdx + 1); });
+  window.addEventListener("load", function () { showPlate(0); });
 
-(function(){
-var d=document.getElementById("roi"),ob=document.getElementById("roi-open");
-if(d&&ob){ob.addEventListener("click",function(){if(d.showModal)d.showModal()});
-d.addEventListener("click",function(e){if(e.target===d||e.target.closest(".roi-x")){d.close();return}var a=e.target.closest('a[href="#audit"]');if(a){e.preventDefault();d.close();var t=document.getElementById("audit");if(t)t.scrollIntoView()}})}
+  // ---- 3. Exhibition Index & Lightbox ----
+  var COLLECTIONS = {
+    dhl: {
+      title: "DHL Express Art Covers",
+      tag: "Client Work",
+      desc: "Replaced stock franchise templates across 5 U.S. hubs with one-subject editorial covers sized for $1/day Meta reach tests.",
+      link: "lookbook.html#p03",
+      items: [
+        { src: "work/lb/borders.jpg", fb: "borders.jpg", alt: "Borders Are Just Lines on Paper." },
+        { src: "work/lb/dont-blend-in.jpg", fb: "dont-blend-in.jpg", alt: "Don’t Blend In." },
+        { src: "work/lb/stop-reading-ads.jpg", fb: "stop-reading-ads.jpg", alt: "Stop Reading Ads. Send the Box." },
+        { src: "work/lb/one-roll.jpg", fb: "one-roll.jpg", alt: "One Roll. 220+ Countries." }
+      ]
+    },
+    zapatos: {
+      title: "Zapatos Sneaker Culture",
+      tag: "Brand Concept",
+      desc: "Editorial sneaker-culture & street-style concept studies designed for organic shares, comments, and saves with zero ad spend.",
+      link: "lookbook.html#p11",
+      items: [
+        { src: "work/lb/4am-delivery.jpg", fb: "4am-delivery.jpg", alt: "4:00 AM Delivery — Initial D Study" },
+        { src: "work/lb/snip-it.jpg", fb: "snip-it.jpg", alt: "Snip It. I Dare You. — Off-White Study" },
+        { src: "work/t/zap-51.jpg", fb: "4am-delivery.jpg", alt: "AE86 Tofu Shop Edition" }
+      ]
+    },
+    carousels: {
+      title: "Conversion & Q4 Carousels",
+      tag: "Client Work",
+      desc: "Storefront objection-handling carousels (real counter staff & vans) plus the 7-slide Q4 progressive holiday tear reveal.",
+      link: "lookbook.html#p07",
+      items: [
+        { src: "work/lb/carousel-hook.jpg", fb: "carousel-hook.jpg", alt: "Fast & Furious Storefront Hook" },
+        { src: "work/lb/holiday-payoff.jpg", fb: "holiday-payoff.jpg", alt: "Q4 Progressive Holiday Tear Payoff" },
+        { src: "work/t/dhl-01.jpg", fb: "carousel-hook.jpg", alt: "Four Steps to Ship" }
+      ]
+    },
+    fbbc: {
+      title: "Fit Body Boot Camp & Ship Utah",
+      tag: "Client Work",
+      desc: "High-converting gym promo creatives, community posts, and B2B consulting carousels ('Signs of Chaos').",
+      link: "social.html#feeds",
+      items: [
+        { src: "work/t/fbbc-40.jpg", fb: "report.jpg", alt: "Fit Body Boot Camp — 30 Minutes Real Results" },
+        { src: "work/t/shiputah-37.jpg", fb: "audit.jpg", alt: "Ship Utah — Signs of Chaos" },
+        { src: "work/t/wj-47.jpg", fb: "services.jpg", alt: "WJ Construction — CCTV Upgrade" }
+      ]
+    },
+    brands: {
+      title: "DR.PPF & Elusive Wraps",
+      tag: "Brand Identity",
+      desc: "37 logo marks, brand boards, and vehicle-wrap identity explorations built from briefs for two Sydney automotive shops.",
+      link: "design.html",
+      items: [
+        { src: "work/t/drppf-1.jpg", fb: "og-image.jpg", alt: "DR.PPF Chrome Blackletter Wordmark" },
+        { src: "work/t/drppf-7.jpg", fb: "og-image.jpg", alt: "DR.PPF Geometric Panther Mark" },
+        { src: "work/t/elusive-60.jpg", fb: "og-image.jpg", alt: "Elusive Wraps Speed Wordmark" }
+      ]
+    }
+  };
+
+  var activeCol = "dhl";
+  var exRows = [].slice.call(document.querySelectorAll(".exhibit-row"));
+  var wImg = document.getElementById("workPreviewImg");
+  var wTitle = document.getElementById("workPreviewTitle");
+  var wDesc = document.getElementById("workPreviewDesc");
+  var wTag = document.getElementById("workPreviewTag");
+
+  function setPreview(key) {
+    activeCol = key;
+    var c = COLLECTIONS[key];
+    exRows.forEach(function (r) { r.classList.toggle("active", r.dataset.col === key); });
+    wImg.onerror = function () { this.onerror = null; this.src = c.items[0].fb; };
+    wImg.src = c.items[0].src;
+    wTitle.textContent = c.title;
+    wDesc.textContent = c.desc;
+    wTag.textContent = c.tag;
+  }
+
+  var lbModal = document.getElementById("lbModal");
+  var lbImg = document.getElementById("lbImg");
+  var lbTitle = document.getElementById("lbTitle");
+  var lbDesc = document.getElementById("lbDesc");
+  var lbHead = document.getElementById("lbHead");
+  var lbThumbs = document.getElementById("lbThumbs");
+  var lbLink = document.getElementById("lbLink");
+
+  function openCollection(key) {
+    var c = COLLECTIONS[key];
+    lbHead.textContent = c.tag.toUpperCase() + " // " + c.title.toUpperCase();
+    lbTitle.textContent = c.title;
+    lbDesc.textContent = c.desc;
+    lbLink.href = c.link;
+    lbThumbs.innerHTML = "";
+    function setLbImg(item, btn) {
+      lbImg.onerror = function () { this.onerror = null; this.src = item.fb; };
+      lbImg.src = item.src;
+      lbImg.alt = item.alt;
+      [].forEach.call(lbThumbs.children, function (b) { b.classList.toggle("on", b === btn); });
+    }
+    c.items.forEach(function (item, idx) {
+      var b = document.createElement("button");
+      b.type = "button";
+      var im = document.createElement("img");
+      im.onerror = function () { this.onerror = null; this.src = item.fb; };
+      im.src = item.src;
+      im.alt = item.alt;
+      b.appendChild(im);
+      b.addEventListener("click", function () { setLbImg(item, b); });
+      lbThumbs.appendChild(b);
+      if (idx === 0) setLbImg(item, b);
+    });
+    lbModal.showModal();
+  }
+
+  exRows.forEach(function (r) {
+    r.addEventListener("mouseenter", function () { setPreview(r.dataset.col); });
+    r.addEventListener("click", function () { setPreview(r.dataset.col); openCollection(r.dataset.col); });
+  });
+  document.getElementById("workPreview").addEventListener("click", function () { openCollection(activeCol); });
+  document.getElementById("lbClose").addEventListener("click", function () { lbModal.close(); });
+  lbModal.addEventListener("click", function (e) { if (e.target === lbModal) lbModal.close(); });
+
+  // ---- 4. Systems: Pipeline, Simulator, Tabs & ROI ----
+  var pipeBtns = [].slice.call(document.querySelectorAll("#pipeStrip button"));
+  var pipeNote = document.getElementById("pipeNote");
+  pipeBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      pipeBtns.forEach(function (x) { x.classList.toggle("on", x === b); });
+      pipeNote.textContent = b.dataset.note;
+    });
+  });
+
+  var sysTabs = [].slice.call(document.querySelectorAll(".sys-tabs button"));
+  sysTabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      sysTabs.forEach(function (x) { x.setAttribute("aria-selected", String(x === t)); });
+      ["sim", "rep", "roi"].forEach(function (id) {
+        document.getElementById("sys-" + id).hidden = t.dataset.sys !== id;
+      });
+    });
+  });
+
+  var SIM = {
+    call: [
+      ["+30s · SMS", "Sorry we missed your call! What can we help with? Pick a time here: [booking link]. Reply STOP to opt out."],
+      ["Instant · Pipeline", "Contact created, tagged 'Missed Call', and callback task assigned."]
+    ],
+    lead: [
+      ["+45s · SMS + Email", "Hi [First name], thanks for reaching out! Grab your trial spot here: [booking link]."],
+      ["Instant · Pipeline", "Added to New Lead stage and tagged by ad/form source."]
+    ],
+    booked: [
+      ["Instant · Confirmation", "You’re confirmed for [Day] at [Time]. Calendar invite + reschedule link attached."],
+      ["-24h & -2h · SMS", "Friendly reminder with address & parking info. Reply C to confirm."]
+    ],
+    noshow: [
+      ["Same day · SMS", "We missed you today! Want to grab a new slot? [booking link]"],
+      ["+2 days · Email", "Quick check-in — book whenever you’re ready, then moved to nurture."]
+    ],
+    quiet: [
+      ["+24–48h · SMS", "Hi [First name], still interested in [offer]? Happy to answer questions."],
+      ["+4 days · Pipeline", "Final check-in sent; moved to long-term Nurture so nobody is spammed."]
+    ]
+  };
+  var simLog = document.getElementById("simLog");
+  var simBtns = [].slice.call(document.querySelectorAll("#simTriggers button"));
+  function renderSim(k) {
+    simBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.k === k)); });
+    simLog.innerHTML = "";
+    SIM[k].forEach(function (row) {
+      var li = document.createElement("li");
+      li.innerHTML = "<small>" + row[0] + "</small>" + row[1];
+      simLog.appendChild(li);
+    });
+  }
+  simBtns.forEach(function (b) { b.addEventListener("click", function () { renderSim(b.dataset.k); }); });
+  renderSim("call");
+
+  // ROI Calc
+  var fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  function calcRoi() {
+    var L = Math.max(0, +document.getElementById("r-leads").value || 0);
+    var b = Math.min(100, Math.max(0, +document.getElementById("r-book").value || 0)) / 100;
+    var s = Math.min(100, Math.max(0, +document.getElementById("r-show").value || 0)) / 100;
+    var c = Math.min(100, Math.max(0, +document.getElementById("r-close").value || 0)) / 100;
+    var v = Math.max(0, +document.getElementById("r-ltv").value || 0);
+    var k = (+document.getElementById("r-lift").value || 10) / 100;
+    document.getElementById("r-lift-v").textContent = Math.round(k * 100) + "%";
+    var c0 = L * b * s * c;
+    var c1 = L * Math.min(1, b * (1 + k)) * Math.min(1, s * (1 + k)) * c;
+    var diff = Math.max(0, c1 - c0);
+    document.getElementById("r-cust").textContent = "+" + diff.toFixed(1) + " customers / mo (" + fmt.format(diff * v * 12) + "/yr)";
+    document.getElementById("r-rev").textContent = "+" + fmt.format(diff * v) + " / mo";
+  }
+  ["r-leads", "r-book", "r-show", "r-close", "r-ltv", "r-lift"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", calcRoi);
+  });
+  calcRoi();
+
+  // ---- 5. Live App Modal ----
+  var appModal = document.getElementById("appModal");
+  var appIframe = document.getElementById("appIframe");
+  var appHead = document.getElementById("appHead");
+  var appNewTab = document.getElementById("appNewTab");
+  [].slice.call(document.querySelectorAll(".app-card[data-demo]")).forEach(function (card) {
+    card.addEventListener("click", function () {
+      appHead.textContent = card.dataset.title.toUpperCase() + " // LIVE DEMO";
+      appNewTab.href = card.dataset.demo;
+      appIframe.src = card.dataset.demo;
+      appModal.showModal();
+    });
+  });
+  document.getElementById("appClose").addEventListener("click", function () { appModal.close(); });
+  appModal.addEventListener("close", function () { appIframe.src = ""; });
+  appModal.addEventListener("click", function (e) { if (e.target === appModal) appModal.close(); });
+
+  // ---- 6. Testimonials + Manila Clock ----
+  var QUOTES = [
+    ["“Working with Japhette completely elevated our local marketing and store operations. From designing sharp ad creatives and promotional graphics to streamlining our retail compliance and onboarding forms, he brings a rare mix of creativity and operational discipline.”", "Dom — Store Owner, DHL Express Partner Location"],
+    ["“Japhette was instrumental in keeping our member accounts, billing, and lead funnels running smoothly. He handled everything from CRM automation and social media content to member support with speed, accuracy, and zero drama.”", "Steve — Owner, Fit Body Boot Camp"],
+    ["“Japhette took a massive weight off our shoulders by building out our employee handbooks, attendance policies, and day-to-day compliance tracking across multiple store locations without needing to be micromanaged.”", "Romelle — Assistant, Consulting Company"]
+  ];
+  var qBtns = [].slice.call(document.querySelectorAll("#qDots button"));
+  qBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var i = +b.dataset.q;
+      qBtns.forEach(function (x, k) { x.classList.toggle("on", k === i); });
+      document.getElementById("qText").textContent = QUOTES[i][0];
+      document.getElementById("qAuthor").textContent = QUOTES[i][1];
+    });
+  });
+  try {
+    var t = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Manila" }).format(new Date());
+    document.getElementById("manilaClock").textContent = "Manila, PH · " + t + " local · Works US hours";
+  } catch (e) {}
+
+  // ---- 7. Custom Cursor ----
+  var cursor = document.getElementById("cursor");
+  if (cursor && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.addEventListener("mousemove", function (e) {
+      cursor.classList.add("on");
+      cursor.style.left = e.clientX + "px";
+      cursor.style.top = e.clientY + "px";
+      var target = e.target.closest("[data-cursor]");
+      if (target) {
+        cursor.classList.add("big");
+        cursor.textContent = target.getAttribute("data-cursor");
+      } else {
+        cursor.classList.remove("big");
+        cursor.textContent = "";
+      }
+    });
+    document.addEventListener("mouseleave", function () { cursor.classList.remove("on"); });
+  }
 })();
 </script>
 <script data-goatcounter="https://loomwell-ops.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="spatial.js" defer></script>
 </body>
 </html>

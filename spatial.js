@@ -1,81 +1,57 @@
 /* ==========================================================================
-   LOOMWELL OPS — NEON THEME & INTERACTION ENGINE (Zero Deps, Lightweight)
+   LOOMWELL OPS — 3-THEME ENGINE (Kinetic | Swiss | Liquid)
+   Zero dependencies, persists theme across all portfolio pages.
    ========================================================================== */
 (function () {
   var root = document.documentElement;
-  var themeBtn = document.getElementById("theme");
+  var VALID = ["kinetic", "swiss", "liquid"];
+  var THEME_COLORS = { kinetic: "#0c0e12", swiss: "#f3f0e8", liquid: "#09071a" };
 
-  function getInitialTheme() {
+  function getSavedTheme() {
     try {
-      var saved = localStorage.getItem("theme");
-      if (saved === "dark" || saved === "light") return saved;
+      var s = localStorage.getItem("loomwell-theme");
+      if (VALID.indexOf(s) !== -1) return s;
     } catch (e) {}
-    return "dark";
+    return "kinetic";
   }
 
   function applyTheme(t) {
+    if (VALID.indexOf(t) === -1) t = "kinetic";
     root.setAttribute("data-theme", t);
-    if (themeBtn) {
-      var isDark = t === "dark";
-      themeBtn.textContent = isDark ? "Light" : "Dark";
-      themeBtn.setAttribute("aria-pressed", String(isDark));
-      themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", THEME_COLORS[t]);
+    var btns = document.querySelectorAll(".theme-switch button[data-set-theme]");
+    for (var i = 0; i < btns.length; i++) {
+      var active = btns[i].getAttribute("data-set-theme") === t;
+      btns[i].setAttribute("aria-pressed", String(active));
     }
+    try { localStorage.setItem("loomwell-theme", t); } catch (e) {}
   }
 
-  applyTheme(getInitialTheme());
+  applyTheme(getSavedTheme());
 
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
-      try { localStorage.setItem("theme", next); } catch (e) {}
-    });
-  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".theme-switch button[data-set-theme]");
+    if (b) applyTheme(b.getAttribute("data-set-theme"));
+  });
 
-  // Subtle section reveal (respects prefers-reduced-motion)
+  // Subtle section reveal for subpages
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduced && "IntersectionObserver" in window) {
-    var sections = [].slice.call(document.querySelectorAll("main section"));
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.05, rootMargin: "0px 0px -4% 0px" });
-    sections.forEach(function (sec) {
-      sec.classList.add("rv");
-      io.observe(sec);
-    });
-  }
-
-  // Active nav highlight on scroll
-  if ("IntersectionObserver" in window) {
-    var navLinks = [].slice.call(document.querySelectorAll('nav.site-nav a[href^="#"]'));
-    var map = {};
-    navLinks.forEach(function (a) {
-      var id = a.getAttribute("href").slice(1);
-      if (id) map[id] = a;
-    });
-    var navIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach(function (a) {
-          a.classList.remove("on");
-          a.removeAttribute("aria-current");
+    var sections = [].slice.call(document.querySelectorAll("main section:not(.chapter)"));
+    if (sections.length) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
         });
-        var active = map[entry.target.id];
-        if (active) {
-          active.classList.add("on");
-          active.setAttribute("aria-current", "location");
-        }
+      }, { threshold: 0.05, rootMargin: "0px 0px -4% 0px" });
+      sections.forEach(function (sec) {
+        sec.classList.add("rv");
+        io.observe(sec);
       });
-    }, { rootMargin: "-35% 0px -55% 0px" });
-    Object.keys(map).forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) navIo.observe(el);
-    });
+    }
   }
 })();
