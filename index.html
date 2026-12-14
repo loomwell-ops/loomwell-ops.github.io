@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-light="work">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Japhette Alec Pulido | Loomwell OS // Issue 01</title>
-<meta name="theme-color" content="#0a0b0e">
+<title>Japhette Alec Pulido | Darkroom Wall — Loomwell Ops</title>
+<meta name="theme-color" content="#08090c">
 <meta name="description" content="Creative direction, social campaigns, and GoHighLevel follow-up systems that turn leads into booked calls. Based in Manila, working US hours.">
 <meta property="og:title" content="Japhette Alec Pulido | Loomwell Ops">
 <meta property="og:type" content="website">
@@ -20,23 +20,66 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   LOOMWELL OS // ISSUE 01 (v2 — FULL PHYSICS & 1:1 X-RAY)
+   DARKROOM WALL — LIGHTING STATES (Worklight | Red Safelight | UV Blueprint)
    ========================================================================== */
-:root {
-  --bg: #0a0b0e;
-  --bg-2: #101217;
-  --panel: #14171f;
-  --panel-2: #1b1f2a;
+:root,
+:root[data-light="work"] {
+  --bg: #08090c;
+  --surface: #12151c;
+  --surface-2: #181c26;
   --ink: #eceef2;
-  --muted: #8f97a6;
+  --muted: #939ba9;
   --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.24);
-  --yellow: #f5c518;
-  --yellow-ink: #0a0b0e;
-  --red: #e5392a;
-  --radius: 6px;
-  --font-display: "Oswald", "Space Grotesk", system-ui, sans-serif;
-  --font-grotesk: "Space Grotesk", system-ui, sans-serif;
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --accent: #f5c518;
+  --accent-ink: #08090c;
+  --spot: rgba(255, 244, 214, 0.065);
+  --grid: rgba(255, 255, 255, 0.032);
+  --wire: rgba(255, 255, 255, 0.18);
+  --wire-lit: #f5c518;
+  --uv-opacity: 0;
+  --safelight-opacity: 0;
+}
+
+:root[data-light="safe"] {
+  --bg: #110506;
+  --surface: #1c090b;
+  --surface-2: #280d10;
+  --ink: #ffd8d4;
+  --muted: #c98680;
+  --line: rgba(255, 90, 75, 0.18);
+  --line-strong: rgba(255, 90, 75, 0.36);
+  --accent: #ff4738;
+  --accent-ink: #110506;
+  --spot: rgba(255, 65, 50, 0.14);
+  --grid: rgba(255, 70, 55, 0.05);
+  --wire: rgba(255, 90, 75, 0.28);
+  --wire-lit: #ff6b5e;
+  --uv-opacity: 0;
+  --safelight-opacity: 1;
+}
+
+:root[data-light="uv"] {
+  --bg: #070616;
+  --surface: #100e2a;
+  --surface-2: #17143b;
+  --ink: #eef0ff;
+  --muted: #9b99cc;
+  --line: rgba(145, 130, 255, 0.22);
+  --line-strong: rgba(245, 197, 24, 0.48);
+  --accent: #f5c518;
+  --accent-ink: #070616;
+  --spot: rgba(130, 90, 255, 0.16);
+  --grid: rgba(145, 130, 255, 0.075);
+  --wire: rgba(245, 197, 24, 0.45);
+  --wire-lit: #f5c518;
+  --uv-opacity: 1;
+  --safelight-opacity: 0;
+}
+
+:root {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-condensed: "Oswald", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -51,1592 +94,1100 @@ html, body {
   height: 100%;
   background: var(--bg);
   color: var(--ink);
-  font: 400 15px/1.5 var(--font-body);
-  overflow: hidden;
+  font: 400 15px/1.55 var(--font-body);
   -webkit-font-smoothing: antialiased;
-  user-select: none;
+  transition: background-color 0.45s ease, color 0.45s ease;
 }
 
-/* 35mm analog film grain */
+@media (min-width: 56.01rem) {
+  html, body { overflow: hidden; user-select: none; }
+}
+
+/* 35mm Analog Film Grain */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 9990;
+  z-index: 9000;
   pointer-events: none;
   opacity: 0.032;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-::selection { background: var(--yellow); color: var(--yellow-ink); }
-:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+/* Red Safelight Atmospheric Wash */
+.safelight-wash {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 30%, rgba(255, 42, 28, 0.14), rgba(140, 8, 8, 0.34));
+  mix-blend-mode: color;
+  opacity: var(--safelight-opacity);
+  transition: opacity 0.45s ease;
+}
+
+/* Cursor Overhead Studio Spotlight */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 70%);
+}
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 a { color: inherit; text-decoration: none; }
 
 /* ==========================================================================
-   APP SHELL
+   FIXED STUDIO HUD (TOP LEFT, PULL-CHAIN TOP RIGHT, FLIGHT BAR BOTTOM)
    ========================================================================== */
-.shell {
+.hud-tl {
+  position: fixed;
+  top: 20px; left: 24px;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 16px;
+}
+.hud-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+.hud-tl strong { font-family: var(--font-display); font-size: 14px; letter-spacing: -0.02em; }
+.hud-tl span { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+/* Physical Beaded Pull-Chain (Top Right) */
+.pull-chain-rig {
+  position: fixed;
+  top: 0; right: 32px;
+  z-index: 150;
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  width: 100vw;
-}
-
-header.deck-bar {
-  flex: none;
-  height: 58px;
-  background: #0d0f14;
-  border-bottom: 1px solid var(--line-strong);
-  padding: 0 18px;
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  z-index: 200;
+  cursor: grab;
+  touch-action: none;
 }
-
-.deck-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.pull-chain-rig:active { cursor: grabbing; }
+.chain-mount {
+  width: 34px; height: 10px;
+  background: #272c38;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  border: 1px solid var(--line-strong);
+  border-top: 0;
+}
+.chain-beads {
+  width: 4px;
+  height: 68px;
+  background-image: radial-gradient(circle, #c8cdd8 1.6px, transparent 1.8px);
+  background-size: 4px 7px;
+  transition: height 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.chain-bob {
+  width: 18px; height: 28px;
+  border-radius: 9px 9px 12px 12px;
+  background: linear-gradient(145deg, #e5e8f0, #7c8394);
+  border: 1px solid rgba(255,255,255,0.45);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.65);
+  position: relative;
+}
+.chain-tag {
+  margin-top: 8px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-.led {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--yellow);
-  box-shadow: 0 0 10px rgba(245, 197, 24, 0.7);
-}
-.deck-brand small { color: var(--muted); font-weight: 400; }
-
-.mode-rack {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: #07080b;
-  padding: 4px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-}
-.mode-rack button {
-  appearance: none;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-size: 10px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 7px 12px;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: all 0.16s ease;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border: 1px solid var(--line-strong);
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: var(--accent);
   white-space: nowrap;
+  pointer-events: none;
 }
-.mode-rack button:hover { color: var(--ink); background: rgba(255,255,255,0.05); }
-.mode-rack button[aria-selected="true"] {
-  background: var(--yellow);
-  color: var(--yellow-ink);
-  border-color: var(--yellow);
-}
-.mode-rack button span { opacity: 0.65; margin-right: 4px; }
 
-.deck-actions {
+/* Top-Right Utility Pills (left of pull-chain) */
+.hud-tr {
+  position: fixed;
+  top: 20px; right: 132px;
+  z-index: 120;
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.hw-btn {
+.hud-btn {
   appearance: none;
   border: 1px solid var(--line-strong);
-  background: var(--panel);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(10px);
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
-  padding: 7px 11px;
-  border-radius: 5px;
+  padding: 8px 12px;
+  border-radius: 6px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
 }
-.hw-btn:hover { border-color: var(--yellow); }
-.hw-btn.on { border-color: var(--yellow); color: var(--yellow); }
-.hw-btn.cta {
-  background: var(--yellow);
-  color: var(--yellow-ink);
-  border-color: var(--yellow);
+.hud-btn:hover { border-color: var(--accent); }
+.hud-btn.on { border-color: var(--accent); color: var(--accent); background: rgba(245, 197, 24, 0.12); }
+.hud-btn.cta {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
   font-weight: 700;
 }
-.hw-btn.cta:hover { opacity: 0.9; }
+.hud-btn.cta:hover { opacity: 0.92; }
 
-.viewport {
-  flex: 1;
-  min-height: 0;
-  position: relative;
-  overflow: hidden;
-}
-.mode-view {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-/* ==========================================================================
-   MODE 01: 1:1 ALIGNED SPLIT-BRAIN X-RAY (ART <-> OPS)
-   Both layers share the exact same .xray-grid coordinates.
-   ========================================================================== */
-.xray-stage {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  background: #08090c;
-}
-
-.xray-layer {
-  position: absolute;
-  inset: 0;
-  padding: 32px 52px 110px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.xray-grid {
-  width: 100%;
-  max-width: 1320px;
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 48px;
-  align-items: center;
-}
-
-/* Bottom Layer: OPS BLUEPRINT (1:1 aligned to Art Layer) */
-.xray-ops {
-  background-color: #090b10;
-  background-image:
-    linear-gradient(rgba(245, 197, 24, 0.065) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 197, 24, 0.065) 1px, transparent 1px);
-  background-size: 40px 40px;
-  z-index: 1;
-}
-
-.ops-left {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-.ops-tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--yellow);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.ops-left h2 {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: clamp(1.6rem, 3vw, 2.7rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-.pipe-flow {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-}
-.pipe-node {
-  background: rgba(14, 17, 24, 0.94);
-  border: 1px solid rgba(245, 197, 24, 0.28);
-  border-top: 2px solid var(--yellow);
-  padding: 10px 8px;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-}
-.pipe-node b { display: block; color: var(--ink); font-size: 11px; margin-bottom: 3px; }
-.pipe-node span { color: var(--muted); }
-
-.ops-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-.ops-stat {
-  background: rgba(14, 17, 24, 0.94);
-  border: 1px solid var(--line);
-  padding: 12px 14px;
-  border-radius: 5px;
-}
-.ops-stat b {
-  display: block;
-  font-family: var(--font-grotesk);
-  font-size: 1.55rem;
-  color: var(--yellow);
-  line-height: 1.1;
-}
-.ops-stat span { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
-
-.ops-apps-mini {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.ops-app-chip {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 12px;
-  background: rgba(14, 17, 24, 0.94);
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  transition: border-color 0.15s ease;
-}
-.ops-app-chip:hover { border-color: var(--yellow); color: var(--yellow); }
-
-/* Right Column X-Ray: Exact 1:1 Wireframe Spec matching the Poster Frame */
-.xray-spec-frame {
-  height: min(66vh, 550px);
-  border-radius: 6px;
-  border: 1px dashed var(--yellow);
-  background: rgba(12, 15, 22, 0.92);
-  position: relative;
-  overflow: hidden;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-}
-.xray-spec-frame::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to right, transparent 49.8%, rgba(245,197,24,0.18) 50%, transparent 50.2%),
-    linear-gradient(to bottom, transparent 49.8%, rgba(245,197,24,0.18) 50%, transparent 50.2%);
-  pointer-events: none;
-}
-.spec-ghost {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.14;
-  filter: grayscale(100%) contrast(1.4);
-  pointer-events: none;
-}
-.spec-top, .spec-mid, .spec-bot { position: relative; z-index: 2; }
-.spec-top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 10px;
-  color: var(--yellow);
-  text-transform: uppercase;
-  border-bottom: 1px solid rgba(245,197,24,0.25);
-  padding-bottom: 10px;
-}
-.spec-mid {
-  border: 1px solid rgba(245,197,24,0.35);
-  background: rgba(9, 11, 16, 0.82);
-  padding: 16px;
-  border-radius: 4px;
-}
-.spec-mid b { display: block; font-size: 14px; color: var(--ink); margin-bottom: 8px; }
-.spec-mid ul {
-  margin: 0; padding: 0; list-style: none;
-  display: grid; gap: 6px;
-  font-size: 11px; color: var(--muted);
-}
-.spec-mid li strong { color: var(--yellow); font-weight: 500; }
-.spec-bot {
-  display: flex;
-  justify-content: space-between;
-  font-size: 10px;
-  color: var(--muted);
-  border-top: 1px solid rgba(245,197,24,0.25);
-  padding-top: 10px;
-}
-
-/* Top Layer: ART DIRECTION (Clipped dynamically by slider) */
-.xray-art {
-  background: #090a0d;
-  clip-path: inset(0 0 0 0%);
-  z-index: 2;
-}
-.art-copy h1 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 6.2vw, 6.1rem);
-  line-height: 0.94;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-.art-copy h1 em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  text-transform: none;
-  color: var(--yellow);
-  font-size: 1.08em;
-}
-.art-copy p {
-  margin: 20px 0 28px;
-  max-width: 44ch;
-  font-size: 17px;
-  color: #b4bac6;
-  line-height: 1.55;
-}
-.art-poster-wrap {
-  position: relative;
-  height: min(66vh, 550px);
-  border-radius: 6px;
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  background: #000;
-  cursor: pointer;
-  box-shadow: 0 30px 80px rgba(0,0,0,0.65);
-}
-.art-poster-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.art-poster-label {
-  position: absolute;
-  left: 14px; right: 14px; bottom: 14px;
-  background: rgba(10, 11, 14, 0.88);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  padding: 10px 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 11px;
-}
-
-/* Draggable X-Ray Laser Divider */
-.xray-beam {
-  position: absolute;
-  top: 0; bottom: 0;
-  left: 0%;
-  width: 2px;
-  background: var(--yellow);
-  box-shadow: 0 0 20px var(--yellow);
-  z-index: 10;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.xray-beam.visible { opacity: 1; }
-
-.xray-dock {
-  position: absolute;
+/* Bottom Cinema Rail Flight Bar */
+.flight-bar {
+  position: fixed;
   left: 50%;
   bottom: 20px;
   transform: translateX(-50%);
-  z-index: 25;
-  width: min(680px, 92vw);
-  background: rgba(14, 16, 22, 0.94);
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(14px);
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  padding: 13px 20px;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 16px;
-  box-shadow: 0 16px 40px rgba(0,0,0,0.6);
-}
-.xray-dock span {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.xray-dock span.ops-lbl { color: var(--yellow); min-width: 72px; text-align: right; }
-.xray-range {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 6px;
   border-radius: 999px;
-  background: #232836;
-  outline: none;
-  cursor: ew-resize;
+  padding: 5px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
 }
-.xray-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
+.flight-bar button {
   appearance: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  background: var(--yellow);
-  border: 2px solid #0a0b0e;
-  box-shadow: 0 0 14px rgba(245, 197, 24, 0.55);
-  cursor: ew-resize;
-}
-
-/* ==========================================================================
-   MODE 02: REAL DRAGGABLE "LOOMWELL OS" WORKBENCH
-   ========================================================================== */
-.os-desktop {
-  width: 100%;
-  height: 100%;
-  background-color: #0b0d11;
-  background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-  position: relative;
-  overflow: hidden;
-}
-
-.os-win {
-  position: absolute;
-  background: var(--panel);
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-shadow: 0 18px 48px rgba(0,0,0,0.55);
-  resize: both;
-  min-width: 300px;
-  min-height: 200px;
-}
-.os-win.focused { border-color: var(--yellow); box-shadow: 0 22px 60px rgba(0,0,0,0.72); }
-.os-win.minimized { display: none; }
-
-.os-bar {
-  flex: none;
-  height: 36px;
-  background: var(--panel-2);
-  border-bottom: 1px solid var(--line);
-  padding: 0 10px 0 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-  cursor: grab;
-  touch-action: none;
-}
-.os-bar:active { cursor: grabbing; }
-.os-bar-left { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; }
-.os-dot { width: 8px; height: 8px; border-radius: 2px; background: var(--yellow); }
-.os-win-ctrls { display: flex; align-items: center; gap: 6px; }
-.os-min-btn {
-  appearance: none;
-  border: 1px solid var(--line);
-  background: #0d0f14;
-  color: var(--muted);
-  width: 22px; height: 22px;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1;
-  cursor: pointer;
-}
-.os-min-btn:hover { border-color: var(--yellow); color: var(--yellow); }
-
-.os-body {
-  flex: 1;
-  min-height: 0;
-  padding: 14px;
-  overflow: auto;
-  user-select: text;
-}
-
-.light-table-stage {
-  display: grid;
-  grid-template-columns: 1fr 92px;
-  gap: 10px;
-  height: 100%;
-}
-.lt-main {
-  background: #07080a;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-.lt-main img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.lt-strip { display: grid; gap: 6px; overflow-y: auto; }
-.lt-strip button {
-  padding: 0; border: 1px solid var(--line); border-radius: 4px;
-  overflow: hidden; aspect-ratio: 4/5; background: #000; cursor: pointer;
-}
-.lt-strip button.on { border: 2px solid var(--yellow); }
-.lt-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-.term-tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
-.term-tabs button {
-  appearance: none; border: 1px solid var(--line); background: #0a0c10; color: var(--muted);
-  font-family: var(--font-mono); font-size: 10px; padding: 5px 10px; border-radius: 4px; cursor: pointer;
-}
-.term-tabs button.on { background: var(--yellow); color: var(--yellow-ink); border-color: var(--yellow); font-weight: 700; }
-.term-frame { width: 100%; flex: 1; min-height: 200px; border: 1px solid var(--line); border-radius: 5px; background: #07080b; }
-
-.proof-tape { display: grid; gap: 10px; }
-.tape-card {
-  background: #0b0d12;
-  border: 1px dashed var(--line-strong);
-  border-radius: 5px;
-  padding: 12px;
-  display: flex; flex-direction: column; gap: 8px;
-}
-.tape-card p { margin: 0; font-size: 12.5px; color: var(--ink); line-height: 1.5; }
-.tape-card cite { font-style: normal; font-family: var(--font-mono); font-size: 10.5px; color: var(--yellow); }
-
-.deck-rates { display: grid; gap: 7px; font-size: 12.5px; }
-.deck-row {
-  display: flex; justify-content: space-between; padding: 8px 10px;
-  background: #0b0d12; border: 1px solid var(--line); border-radius: 4px;
-}
-.deck-row span { font-family: var(--font-mono); color: var(--yellow); font-size: 11.5px; }
-
-/* OS Bottom Dock */
-.os-dock {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%);
-  z-index: 120;
-  background: rgba(13, 15, 20, 0.94);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 6px 12px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.os-dock button {
-  appearance: none;
-  border: 1px solid transparent;
+  border: 0;
   background: transparent;
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 11px;
-  padding: 6px 11px;
+  font-weight: 600;
+  padding: 8px 13px;
   border-radius: 999px;
   cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
 }
-.os-dock button:hover, .os-dock button.active {
-  color: var(--ink);
-  background: var(--panel-2);
-  border-color: var(--line);
+.flight-bar button:hover { color: var(--ink); background: rgba(255,255,255,0.06); }
+.flight-bar button.active {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
-.os-dock .sep { width: 1px; height: 18px; background: var(--line); margin: 0 2px; }
+.flight-bar .sep { width: 1px; height: 18px; background: var(--line); margin: 0 4px; }
+
+/* Bottom-Left Zoom Controls */
+.zoom-hud {
+  position: fixed;
+  left: 24px;
+  bottom: 22px;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.zoom-hud button {
+  appearance: none; border: 0; background: var(--surface-2); color: var(--ink);
+  width: 28px; height: 28px; border-radius: 5px; cursor: pointer; font-family: var(--font-mono);
+}
+.zoom-hud button:hover { background: var(--accent); color: var(--accent-ink); }
+.zoom-hud span { min-width: 44px; text-align: center; color: var(--accent); }
+
+/* Bottom-Right Live Radar Minimap */
+.minimap {
+  position: fixed;
+  right: 24px;
+  bottom: 22px;
+  z-index: 120;
+  width: 196px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 8px;
+}
+.radar-screen {
+  position: relative;
+  width: 100%;
+  height: 112px;
+  background: #050608;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.radar-zone {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+}
+.radar-zone.center { background: rgba(245, 197, 24, 0.35); }
+.radar-vp {
+  position: absolute;
+  border: 1.5px solid var(--accent);
+  background: rgba(245, 197, 24, 0.12);
+  pointer-events: none;
+}
 
 /* ==========================================================================
-   MODE 03: INFINITE DARKROOM WALL (INERTIA PHYSICS + ZOOM + LIVE MINIMAP)
+   THE DARKROOM LOUPE (2.5X CIRCULAR GLASS MAGNIFIER)
+   ========================================================================== */
+.loupe {
+  position: fixed;
+  top: 0; left: 0;
+  width: 210px; height: 210px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.78), inset 0 0 22px rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+  z-index: 8500;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  background-color: #050608;
+  background-repeat: no-repeat;
+  display: none;
+}
+.loupe.show { display: block; }
+.loupe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, transparent 49.5%, rgba(245,197,24,0.35) 50%, transparent 50.5%),
+    linear-gradient(to bottom, transparent 49.5%, rgba(245,197,24,0.35) 50%, transparent 50.5%);
+}
+
+/* ==========================================================================
+   INFINITE 2D DARKROOM WALL CANVAS (3200 x 2000 WORLD)
    ========================================================================== */
 .wall-viewport {
-  width: 100%;
-  height: 100%;
   position: relative;
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
-  background-color: #07080a;
+  background-color: var(--bg);
   background-image:
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 64px 64px;
   cursor: grab;
   touch-action: none;
 }
 .wall-viewport:active { cursor: grabbing; }
+.wall-viewport.loupe-active { cursor: crosshair; }
 
 .wall-world {
   position: absolute;
   top: 0; left: 0;
-  width: 2400px;
-  height: 1500px;
+  width: 3200px;
+  height: 2000px;
   transform-origin: 0 0;
   will-change: transform;
 }
 
-.wall-zone {
+/* SVG Tension-String Connections Layer */
+.wires-svg {
   position: absolute;
+  inset: 0;
+  width: 3200px;
+  height: 2000px;
+  pointer-events: none;
+  z-index: 1;
 }
-.zone-header {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
+.wire-path {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+  transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
 }
-.gaffer-tape {
-  background: var(--yellow);
-  color: var(--yellow-ink);
+.wire-path.lit {
+  stroke: var(--wire-lit);
+  stroke-width: 2.8;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+
+/* Hidden UV Blueprint Layer (Only glows when Pull-Chain is in UV mode) */
+.uv-note {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #f5c518;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: var(--uv-opacity);
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  z-index: 2;
+  border: 1px dashed rgba(245, 197, 24, 0.5);
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: rgba(14, 11, 38, 0.72);
+  text-shadow: 0 0 10px rgba(245, 197, 24, 0.65);
+}
+
+/* ==========================================================================
+   STUDIO ZONES & TACTILE ARTIFACTS
+   ========================================================================== */
+.zone {
+  position: absolute;
+  z-index: 5;
+}
+
+.gaffer {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  padding: 4px 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  padding: 4px 12px;
+  margin-bottom: 18px;
   transform: rotate(-1.2deg);
-  box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
-.gaffer-tape.red { background: var(--red); color: #fff; transform: rotate(1deg); }
+.gaffer.red { background: #dc2626; color: #fff; transform: rotate(1deg); }
 
-.wall-posters { display: flex; gap: 24px; }
-.wall-pin {
-  width: 220px;
-  background: #101218;
+/* Zone 01: Center Studio Desk */
+.desk-card {
+  width: 980px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+  padding: 36px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+}
+.desk-card h1 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.desk-card h1 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+  font-size: 1.12em;
+}
+.desk-lead { margin: 0 0 22px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.desk-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 16px 0;
+  margin-bottom: 22px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.desk-stats b { display: block; font-family: var(--font-display); font-size: 1.55rem; color: var(--ink); line-height: 1.1; }
+.desk-stats span { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+
+/* Print-Out Proof Slip Slot */
+.printer-slot-wrap {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-strong);
+}
+.slot-lip {
+  height: 10px;
+  background: #040507;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  position: relative;
+  margin-top: 10px;
+}
+.proof-slip-tray {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.proof-slip-tray.ejected { max-height: 360px; }
+.proof-slip-paper {
+  margin: 0 10px;
+  padding: 18px;
+  background: #f4f1e8;
+  color: #111215;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.55);
+  border-top: 4px solid var(--accent);
+}
+.proof-slip-paper .stamp {
+  display: inline-block;
+  border: 2px solid #b91c1c;
+  color: #b91c1c;
+  padding: 2px 7px;
+  font-weight: 700;
+  font-size: 10px;
+  transform: rotate(-3deg);
+  margin-bottom: 8px;
+}
+.proof-slip-paper ul {
+  margin: 10px 0 12px; padding: 0; list-style: none;
+  border-top: 1px dashed rgba(0,0,0,0.25);
+}
+.proof-slip-paper li {
+  display: flex; justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px dashed rgba(0,0,0,0.2);
+}
+
+/* Chemical Developing Reveal for Posters */
+.pin {
+  background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: 3px;
   overflow: hidden;
-  cursor: zoom-in;
-  box-shadow: 0 18px 40px rgba(0,0,0,0.65);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
   position: relative;
+  cursor: zoom-in;
+  transition: transform 0.25s ease, border-color 0.25s ease;
 }
-.wall-pin::before {
+.pin::before {
   content: "";
   position: absolute;
-  top: -4px; left: 50%;
+  top: -5px; left: 50%;
   transform: translateX(-50%) rotate(-2deg);
-  width: 48px; height: 14px;
-  background: rgba(245, 197, 24, 0.72);
-  z-index: 3;
+  width: 52px; height: 15px;
+  background: rgba(245, 197, 24, 0.78);
+  z-index: 4;
 }
-.wall-pin:hover { transform: translateY(-5px) scale(1.02); border-color: var(--yellow); }
-.wall-pin img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; pointer-events: none; }
-.wall-pin small {
+.pin:hover { border-color: var(--accent); z-index: 20; }
+.pin img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
   display: block;
-  padding: 9px 10px;
+  filter: grayscale(100%) contrast(1.6) brightness(0.45);
+  opacity: 0.35;
+  transition: filter 0.65s ease, opacity 0.65s ease;
+}
+.pin.developed img {
+  filter: grayscale(0%) contrast(1) brightness(1);
+  opacity: 1;
+}
+.pin figcaption {
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 10.5px;
   color: var(--muted);
 }
+.pin figcaption strong { color: var(--ink); font-family: var(--font-display); font-size: 13px; }
 
-/* Wall HUD: Zoom Controls + Live Minimap */
-.wall-hud-left {
-  position: absolute;
-  left: 20px;
-  bottom: 20px;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.tilt-l { transform: rotate(-1.6deg); }
+.tilt-r { transform: rotate(1.4deg); }
+.tilt-l:hover, .tilt-r:hover { transform: rotate(0deg) translateY(-4px); }
+
+/* Stamped Proof Slips (Verbatim Client Quotes) */
+.quote-slip {
+  width: 360px;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 20px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.55);
 }
-.zoom-rack {
-  display: inline-flex;
-  align-items: center;
-  background: rgba(12, 14, 19, 0.94);
+.quote-slip p { margin: 0 0 12px; font-size: 13.5px; color: var(--ink); line-height: 1.55; }
+.quote-slip cite { font-style: normal; font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
+
+/* Systems Blueprint Mat */
+.blueprint-mat {
+  width: 880px;
+  background-color: color-mix(in srgb, var(--surface) 94%, transparent);
+  background-image:
+    linear-gradient(rgba(245, 197, 24, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 197, 24, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
   border: 1px solid var(--line-strong);
   border-radius: 6px;
-  padding: 4px;
-  gap: 4px;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  padding: 26px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.65);
 }
-.zoom-rack button {
-  appearance: none; border: 0; background: #181c26; color: var(--ink);
-  width: 28px; height: 28px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono);
-}
-.zoom-rack button:hover { background: var(--yellow); color: var(--yellow-ink); }
-.zoom-rack span { padding: 0 8px; color: var(--yellow); min-width: 48px; text-align: center; }
-
-.minimap {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  z-index: 30;
-  background: rgba(12, 14, 19, 0.94);
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  padding: 12px;
-  width: 250px;
-}
-.minimap-radar {
-  position: relative;
-  width: 100%;
-  height: 92px;
-  background: #07080b;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  margin-bottom: 10px;
-  overflow: hidden;
-}
-.radar-dot {
-  position: absolute;
-  background: rgba(255,255,255,0.22);
-  border-radius: 2px;
-}
-.radar-vp {
-  position: absolute;
-  border: 1.5px solid var(--yellow);
-  background: rgba(245, 197, 24, 0.12);
-  pointer-events: none;
-}
-.minimap-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.minimap-btns button {
-  appearance: none; border: 1px solid var(--line); background: #141821; color: var(--ink);
-  font-family: var(--font-mono); font-size: 10px; padding: 6px 8px; border-radius: 4px; cursor: pointer; text-align: left;
-}
-.minimap-btns button:hover { border-color: var(--yellow); color: var(--yellow); }
-
-/* ==========================================================================
-   MODE 04: KINETIC STREET ZINE (CLIP-PATH TRANSITIONS + TEAR-OFF TICKET)
-   ========================================================================== */
-.zine-stage {
-  width: 100%;
-  height: 100%;
-  background-color: #0c0d10;
-  background-image: radial-gradient(rgba(255,255,255,0.065) 1px, transparent 1px);
-  background-size: 10px 10px;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-}
-
-.zine-viewport {
-  flex: 1;
-  min-height: 0;
-  position: relative;
-  overflow: hidden;
-}
-
-.zine-spread {
-  position: absolute;
-  inset: 0;
-  padding: 28px 52px;
+.apps-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: center;
-  overflow-y: auto;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(40px) scale(0.98);
-  clip-path: inset(0 0 0 100%);
-  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-              clip-path 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.28s ease;
+  gap: 14px;
+  margin-top: 16px;
 }
-.zine-spread.active {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateX(0) scale(1);
-  clip-path: inset(0 0 0 0%);
+.app-tile {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
+.app-tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+.app-tile b { display: block; font-family: var(--font-display); font-size: 16px; margin-bottom: 4px; }
+.app-tile p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+.app-tile span { font-family: var(--font-mono); font-size: 10.5px; color: var(--accent); }
 
-.zine-big {
-  font-family: var(--font-display);
-  font-size: clamp(3.4rem, 7.2vw, 7.2rem);
-  line-height: 0.9;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  margin: 0;
-}
-.zine-big span { color: var(--yellow); }
-.zine-sticker {
-  display: inline-block;
-  background: var(--yellow);
-  color: var(--yellow-ink);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  text-transform: uppercase;
-  transform: rotate(-2deg);
-  margin-bottom: 14px;
-}
-.zine-photo {
-  border: 3px solid var(--ink);
-  background: #000;
-  height: min(64vh, 520px);
+/* Brand Boards */
+.brand-pin { width: 320px; }
+.brand-pin img { aspect-ratio: 16 / 10; object-fit: contain; background: #0a0b0e; }
+
+/* Modals (Lightbox & Live App Iframe) */
+dialog.modal {
+  width: min(1060px, 94vw);
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
   overflow: hidden;
-  position: relative;
-  box-shadow: 10px 10px 0 var(--yellow);
 }
-.zine-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-.ticket-wrap {
-  grid-column: 1 / -1;
-  max-width: 780px;
-  width: 100%;
-  margin: 0 auto;
-}
-.ticket {
-  display: grid;
-  grid-template-columns: 1fr 220px;
-  background: var(--yellow);
-  color: var(--yellow-ink);
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 12px 12px 0 rgba(255,255,255,0.12);
-}
-.ticket-left { padding: 32px; border-right: 3px dashed #0a0b0e; }
-.ticket-left h2 {
-  margin: 0 0 10px;
-  font-family: var(--font-display);
-  font-size: 2.8rem;
-  line-height: 0.95;
-  text-transform: uppercase;
-}
-.ticket-left p { margin: 0 0 18px; font-weight: 500; }
-.ticket-stub {
-  padding: 28px 20px;
-  display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
-  background: #e8b812;
-  transition: transform 0.5s cubic-bezier(0.22,1,0.36,1), opacity 0.45s ease;
-}
-.ticket-stub.torn { transform: translate(48px, 34px) rotate(14deg); opacity: 0.2; }
-.tear-btn {
-  appearance: none; border: 2px solid #0a0b0e; background: #0a0b0e; color: var(--yellow);
-  font-family: var(--font-mono); font-size: 12px; font-weight: 700; padding: 12px 16px; text-transform: uppercase; cursor: pointer; width: 100%;
-}
-.ticket-unlocked {
-  margin-top: 16px; padding: 14px; background: #0a0b0e; color: var(--ink); border-radius: 6px;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-}
-
-.zine-footer {
-  flex: none;
-  height: 56px;
-  border-top: 2px solid var(--line-strong);
-  background: #090a0d;
-  padding: 0 28px;
-  display: flex; align-items: center; justify-content: space-between;
+dialog.modal::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(8px); }
+.modal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 18px; border-bottom: 1px solid var(--line);
   font-family: var(--font-mono); font-size: 12px;
 }
+.modal-img-wrap { padding: 16px; display: grid; place-items: center; background: #050608; }
+.modal-img-wrap img { max-width: 86vw; max-height: 78vh; object-fit: contain; display: block; }
+.modal-iframe-wrap { height: min(76vh, 640px); width: 100%; background: #0a0b0e; }
+.modal-iframe-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-/* Lightbox Modal */
-dialog.lb {
-  max-width: 92vw; max-height: 92vh; padding: 0;
-  border: 1px solid var(--line-strong); border-radius: 8px; background: #0a0b0e; color: var(--ink);
+/* ==========================================================================
+   MOBILE STACK MODE (<= 56rem): Clean Vertical Darkroom Stack
+   ========================================================================== */
+@media (max-width: 56rem) {
+  .spotlight, .flight-bar, .zoom-hud, .minimap, .wires-svg, .loupe, .uv-note, .hud-tr .hide-sm { display: none !important; }
+  .hud-tl { position: fixed; top: 12px; left: 12px; padding: 6px 12px; }
+  .hud-tl span { display: none; }
+  .hud-tr { top: 12px; right: 78px; }
+  .pull-chain-rig { right: 14px; }
+  .chain-beads { height: 34px; }
+  .chain-tag { display: none; }
+
+  .wall-viewport {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    cursor: auto;
+    padding: 74px 16px 64px;
+  }
+  .wall-world {
+    position: relative;
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .zone { position: relative !important; left: auto !important; top: auto !important; width: 100% !important; }
+  .desk-card, .blueprint-mat, .quote-slip, .brand-pin { width: 100% !important; }
+  .desk-card { grid-template-columns: 1fr; padding: 20px; }
+  .desk-card h1 { font-size: 2.15rem; }
+  .desk-stats, .apps-grid { grid-template-columns: 1fr; }
+  .wall-row { flex-direction: column !important; align-items: stretch !important; }
+  .pin { width: 100% !important; transform: none !important; }
 }
-dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); }
-.lb-box { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-.lb-box img { max-width: 86vw; max-height: 78vh; object-fit: contain; display: block; }
-.lb-bar { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-
-@media (max-width: 60rem) {
-  html, body { overflow: auto; }
-  .shell { height: auto; min-height: 100vh; }
-  header.deck-bar { height: auto; padding: 10px 12px; flex-wrap: wrap; }
-  .viewport { min-height: 82vh; overflow: visible; }
-  .mode-view { position: relative; min-height: 82vh; }
-  .xray-grid, .zine-spread, .ticket { grid-template-columns: 1fr; }
-  .xray-layer { padding: 20px 16px 110px; position: relative; }
-  .xray-art { position: absolute; inset: 0; }
-  .pipe-flow, .ops-apps-mini { grid-template-columns: 1fr 1fr; }
-  .os-desktop { overflow: auto; padding: 14px; }
-  .os-win { position: relative !important; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; margin-bottom: 14px; resize: none; }
-  .os-dock { display: none; }
-  .ticket-left { border-right: 0; border-bottom: 3px dashed #0a0b0e; }
-  .deck-actions .hide-sm { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pin img { filter: none !important; opacity: 1 !important; transition: none !important; }
 }
 </style>
 </head>
 <body>
-<div class="shell">
+<div class="safelight-wash" aria-hidden="true"></div>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
+<div class="loupe" id="loupe" aria-hidden="true"></div>
 
-  <!-- TOP HARDWARE DECK BAR -->
-  <header class="deck-bar">
-    <div class="deck-brand">
-      <span class="led" aria-hidden="true"></span>
-      <span>JAPHETTE PULIDO</span>
-      <small class="hide-sm">// LOOMWELL OS</small>
-    </div>
-
-    <nav class="mode-rack" role="tablist" aria-label="Experience modes">
-      <button type="button" role="tab" aria-selected="true" data-mode="xray"><span>01</span>X-Ray</button>
-      <button type="button" role="tab" aria-selected="false" data-mode="os"><span>02</span>Workbench OS</button>
-      <button type="button" role="tab" aria-selected="false" data-mode="wall"><span>03</span>Darkroom Wall</button>
-      <button type="button" role="tab" aria-selected="false" data-mode="zine"><span>04</span>Street Zine</button>
-    </nav>
-
-    <div class="deck-actions">
-      <button type="button" class="hw-btn" id="sfxToggle" aria-pressed="false" title="Toggle mechanical sound effects">SFX: OFF</button>
-      <a class="hw-btn hide-sm" href="social.html" target="_blank" rel="noopener">Social ↗</a>
-      <a class="hw-btn hide-sm" href="lookbook.html" target="_blank" rel="noopener">Lookbook ↗</a>
-      <a class="hw-btn cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="nav-book">Book a call</a>
-    </div>
-  </header>
-
-  <main class="viewport">
-
-    <!-- ====================================================================
-         MODE 01: 1:1 ALIGNED SPLIT-BRAIN X-RAY (ART <-> OPS)
-         ==================================================================== -->
-    <section class="mode-view" id="view-xray">
-      <div class="xray-stage">
-        <!-- LAYER A (BOTTOM): OPS BLUEPRINT — EXACT 1:1 COORDINATES -->
-        <div class="xray-layer xray-ops">
-          <div class="xray-grid">
-            <div class="ops-left">
-              <span class="ops-tag">X-Ray Blueprint // GoHighLevel &amp; Custom Software</span>
-              <h2>Lead-to-booking pipeline &amp; operational telemetry.</h2>
-              <div class="pipe-flow">
-                <div class="pipe-node"><b>01 Lead</b><span>60s SMS/Email</span></div>
-                <div class="pipe-node"><b>02 Call</b><span>~100 calls/day</span></div>
-                <div class="pipe-node"><b>03 Book</b><span>24h &amp; 2h ping</span></div>
-                <div class="pipe-node"><b>04 Show</b><span>No-show flow</span></div>
-                <div class="pipe-node"><b>05 Close</b><span>~90% quota</span></div>
-              </div>
-              <div class="ops-metrics">
-                <div class="ops-stat"><b>~50/mo</b><span>Appointments booked (FBBC)</span></div>
-                <div class="ops-stat"><b>&lt;24h</b><span>Approvals (from 3-4 days)</span></div>
-                <div class="ops-stat"><b>5 Stores</b><span>DHL hubs in 4 US states</span></div>
-              </div>
-              <div class="ops-apps-mini">
-                <a class="ops-app-chip" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener"><span>Content Calendar</span><span>↗</span></a>
-                <a class="ops-app-chip" href="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" target="_blank" rel="noopener"><span>Pipeline CRM</span><span>↗</span></a>
-                <a class="ops-app-chip" href="https://loomwell-ops.github.io/tracker/demo.html" target="_blank" rel="noopener"><span>Job Tracker</span><span>↗</span></a>
-                <a class="ops-app-chip" href="https://loomwell-ops.github.io/budget/" target="_blank" rel="noopener"><span>USD/PHP Budget</span><span>↗</span></a>
-              </div>
-            </div>
-
-            <!-- 1:1 Wireframe Spec directly underneath the Poster -->
-            <div class="xray-spec-frame">
-              <img class="spec-ghost" id="specGhost" src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" alt="">
-              <div class="spec-top">
-                <span id="specCode">SPEC // PLATE 01 OF 06</span>
-                <span>4:5 RATIO · SAFE CROP</span>
-              </div>
-              <div class="spec-mid">
-                <b id="specTitle">Borders Are Just Lines on Paper.</b>
-                <ul id="specList">
-                  <li><strong>CLIENT:</strong> DHL Express (5 U.S. Hubs)</li>
-                  <li><strong>TECHNIQUE:</strong> Editorial Occlusion + 35mm Grain</li>
-                  <li><strong>MEDIA SPEC:</strong> Sized for $1/day Meta Hook Tests</li>
-                  <li><strong>WORKFLOW:</strong> Approved in &lt;24h via Custom Calendar</li>
-                </ul>
-              </div>
-              <div class="spec-bot">
-                <span>X-RAY ACTIVE</span>
-                <span>CLICK POSTER TO CYCLE SPEC</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- LAYER B (TOP): ART DIRECTION — EXACT 1:1 COORDINATES -->
-        <div class="xray-layer xray-art" id="xrayArt">
-          <div class="xray-grid">
-            <div class="art-copy">
-              <h1>Social campaigns &amp; <em>automated systems</em> that book calls.</h1>
-              <p>I direct high-contrast social campaigns and build the follow-up systems that turn leads into booked calls. Based in Manila, working US business hours.</p>
-              <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-                <a class="hw-btn cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" style="padding:12px 22px;font-size:13px">Book a 30-min call ↗</a>
-                <a class="hw-btn" href="resume.pdf" target="_blank" rel="noopener" style="padding:12px 18px;font-size:13px">Resume (PDF)</a>
-                <button type="button" class="hw-btn" id="jumpToOps" style="padding:12px 18px;font-size:13px">Peel to X-Ray →</button>
-              </div>
-            </div>
-
-            <div class="art-poster-wrap" id="xrayPoster">
-              <img id="xrayPosterImg" src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" alt="DHL Express campaign cover">
-              <div class="art-poster-label">
-                <strong id="xrayPosterTitle">Borders Are Just Lines on Paper.</strong>
-                <span id="xrayPosterIdx" style="color:var(--yellow)">Click plate · 01/06</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="xray-beam" id="xrayBeam"></div>
-
-        <div class="xray-dock">
-          <span>0% ART</span>
-          <input type="range" class="xray-range" id="xraySlider" min="0" max="100" value="0" aria-label="Drag to peel between Art Direction and Operations X-Ray">
-          <span class="ops-lbl" id="xrayPct">OPS 0%</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         MODE 02: REAL DRAGGABLE "LOOMWELL OS" WORKBENCH
-         ==================================================================== -->
-    <section class="mode-view" id="view-os" hidden>
-      <div class="os-desktop" id="osDesktop">
-        <!-- Window 1: Light Table -->
-        <div class="os-win focused" id="win-lt" data-win style="left:24px; top:20px; width:46%; height:52%;">
-          <div class="os-bar" data-drag="win-lt">
-            <div class="os-bar-left"><span class="os-dot"></span>01 // LIGHT TABLE</div>
-            <div class="os-win-ctrls">
-              <span>DRAG BAR</span>
-              <button type="button" class="os-min-btn" data-min="win-lt" title="Minimize">−</button>
-            </div>
-          </div>
-          <div class="os-body">
-            <div class="light-table-stage">
-              <div class="lt-main"><img id="ltMainImg" src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" alt="Selected poster"></div>
-              <div class="lt-strip" id="ltStrip"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Window 2: Live Software Terminal -->
-        <div class="os-win" id="win-term" data-win style="left:50%; top:20px; width:48%; height:56%;">
-          <div class="os-bar" data-drag="win-term">
-            <div class="os-bar-left"><span class="os-dot"></span>02 // LIVE SOFTWARE TERMINAL</div>
-            <div class="os-win-ctrls">
-              <a id="termExtLink" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener" style="color:var(--yellow)">TAB ↗</a>
-              <button type="button" class="os-min-btn" data-min="win-term" title="Minimize">−</button>
-            </div>
-          </div>
-          <div class="os-body" style="display:flex;flex-direction:column">
-            <div class="term-tabs" id="termTabs">
-              <button type="button" class="on" data-url="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html">Content Calendar</button>
-              <button type="button" data-url="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html">Pipeline CRM</button>
-              <button type="button" data-url="https://loomwell-ops.github.io/tracker/demo.html">Job Tracker</button>
-              <button type="button" data-url="https://loomwell-ops.github.io/budget/">USD/PHP Budget</button>
-            </div>
-            <iframe class="term-frame" id="termFrame" src="" title="Live web app terminal"></iframe>
-          </div>
-        </div>
-
-        <!-- Window 3: Proof Tape -->
-        <div class="os-win" id="win-proof" data-win style="left:24px; top:56%; width:46%; height:34%;">
-          <div class="os-bar" data-drag="win-proof">
-            <div class="os-bar-left"><span class="os-dot"></span>03 // PROOF TAPE</div>
-            <div class="os-win-ctrls">
-              <span>VERBATIM</span>
-              <button type="button" class="os-min-btn" data-min="win-proof" title="Minimize">−</button>
-            </div>
-          </div>
-          <div class="os-body">
-            <div class="proof-tape">
-              <blockquote class="tape-card" style="margin:0">
-                <p>“Working with Japhette completely elevated our local marketing and store operations. From designing sharp ad creatives and promotional graphics to streamlining our retail compliance and onboarding forms, he brings a rare mix of creativity and operational discipline.”</p>
-                <cite>Dom, Store Owner, DHL Express Partner Location</cite>
-              </blockquote>
-              <blockquote class="tape-card" style="margin:0">
-                <p>“Japhette was instrumental in keeping our member accounts, billing, and lead funnels running smoothly. He handled everything from CRM automation and social media content to member support with speed, accuracy, and zero drama.”</p>
-                <cite>Steve, Owner, Fit Body Boot Camp</cite>
-              </blockquote>
-            </div>
-          </div>
-        </div>
-
-        <!-- Window 4: Booking Deck -->
-        <div class="os-win" id="win-book" data-win style="left:50%; top:60%; width:48%; height:30%;">
-          <div class="os-bar" data-drag="win-book">
-            <div class="os-bar-left"><span class="os-dot"></span>04 // BOOKING DECK</div>
-            <div class="os-win-ctrls">
-              <span id="osClock">MANILA, PH</span>
-              <button type="button" class="os-min-btn" data-min="win-book" title="Minimize">−</button>
-            </div>
-          </div>
-          <div class="os-body" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px">
-            <div class="deck-rates">
-              <div class="deck-row"><b>Free Mini Audit / Lead-to-Booking Setup</b><span>FREE · FROM $300</span></div>
-              <div class="deck-row"><b>Social Media · GHL Automation · EA Ops</b><span>$350/MO · $12/HR · $8/HR</span></div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <a class="hw-btn cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call ↗</a>
-              <a class="hw-btn" href="mailto:loomwellops@gmail.com">Email</a>
-              <a class="hw-btn" href="resume.pdf" target="_blank" rel="noopener">Resume.pdf</a>
-              <a class="hw-btn" href="design.html">Design</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- OS Dock -->
-        <div class="os-dock">
-          <button type="button" class="active" data-restore="win-lt">01 Light Table</button>
-          <button type="button" class="active" data-restore="win-term">02 Terminal</button>
-          <button type="button" class="active" data-restore="win-proof">03 Proof</button>
-          <button type="button" class="active" data-restore="win-book">04 Booking</button>
-          <span class="sep"></span>
-          <button type="button" id="resetOsBtn" style="color:var(--yellow)">Reset Grid</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         MODE 03: INFINITE DARKROOM WALL (INERTIA + ZOOM + LIVE MINIMAP)
-         ==================================================================== -->
-    <section class="mode-view" id="view-wall" hidden>
-      <div class="wall-viewport" id="wallViewport">
-        <div class="wall-world" id="wallWorld">
-
-          <!-- Zone 1: DHL Express -->
-          <div class="wall-zone" style="left:120px; top:110px;">
-            <div class="zone-header"><span class="gaffer-tape">01 // DHL Express (5 US Hubs · Jan - Oct 2026)</span></div>
-            <div class="wall-posters">
-              <div class="wall-pin" data-lb="work/lb/borders.jpg" data-fb="borders.jpg" data-cap="Borders Are Just Lines on Paper — DHL Express">
-                <img src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" loading="lazy" alt="Borders">
-                <small>Borders Are Just Lines.</small>
-              </div>
-              <div class="wall-pin" data-lb="work/lb/dont-blend-in.jpg" data-fb="dont-blend-in.jpg" data-cap="Don't Blend In — DHL Express">
-                <img src="work/lb/dont-blend-in.jpg" onerror="this.onerror=null;this.src='dont-blend-in.jpg'" loading="lazy" alt="Don't Blend In">
-                <small>Don’t Blend In.</small>
-              </div>
-              <div class="wall-pin" data-lb="work/lb/stop-reading-ads.jpg" data-fb="stop-reading-ads.jpg" data-cap="Stop Reading Ads. Send the Box. — DHL Express">
-                <img src="work/lb/stop-reading-ads.jpg" onerror="this.onerror=null;this.src='stop-reading-ads.jpg'" loading="lazy" alt="Stop Reading Ads">
-                <small>Stop Reading Ads.</small>
-              </div>
-              <div class="wall-pin" data-lb="work/lb/one-roll.jpg" data-fb="one-roll.jpg" data-cap="One Roll. 220+ Countries. — DHL Express">
-                <img src="work/lb/one-roll.jpg" onerror="this.onerror=null;this.src='one-roll.jpg'" loading="lazy" alt="One Roll">
-                <small>One Roll. 220+ Countries.</small>
-              </div>
-            </div>
-          </div>
-
-          <!-- Zone 2: Zapatos Culture -->
-          <div class="wall-zone" style="left:1260px; top:140px;">
-            <div class="zone-header"><span class="gaffer-tape red">02 // Zapatos Sneaker Culture (Concept)</span></div>
-            <div class="wall-posters">
-              <div class="wall-pin" data-lb="work/lb/4am-delivery.jpg" data-fb="4am-delivery.jpg" data-cap="4:00 AM Delivery — Zapatos Initial D Study">
-                <img src="work/lb/4am-delivery.jpg" onerror="this.onerror=null;this.src='4am-delivery.jpg'" loading="lazy" alt="4AM Delivery">
-                <small>4:00 AM Delivery.</small>
-              </div>
-              <div class="wall-pin" data-lb="work/lb/snip-it.jpg" data-fb="snip-it.jpg" data-cap="Snip It. I Dare You. — Zapatos Off-White Study">
-                <img src="work/lb/snip-it.jpg" onerror="this.onerror=null;this.src='snip-it.jpg'" loading="lazy" alt="Snip It">
-                <small>Snip It. I Dare You.</small>
-              </div>
-              <div class="wall-pin" data-lb="work/lb/carousel-hook.jpg" data-fb="carousel-hook.jpg" data-cap="Storefront Conversion Carousel — DHL Express">
-                <img src="work/lb/carousel-hook.jpg" onerror="this.onerror=null;this.src='carousel-hook.jpg'" loading="lazy" alt="Carousel Hook">
-                <small>Conversion Carousel.</small>
-              </div>
-            </div>
-          </div>
-
-          <!-- Zone 3: Systems & 4 Web Apps -->
-          <div class="wall-zone" style="left:140px; top:760px; width:820px;">
-            <div class="zone-header"><span class="gaffer-tape">03 // Systems &amp; 4 Live Web Apps</span></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-              <a class="ops-app-chip" style="padding:18px" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener">
-                <div><b style="display:block;font-size:14px">Content Calendar</b><small style="color:var(--muted)">3-4 days to &lt;24h approval</small></div><span style="color:var(--yellow)">OPEN ↗</span>
-              </a>
-              <a class="ops-app-chip" style="padding:18px" href="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" target="_blank" rel="noopener">
-                <div><b style="display:block;font-size:14px">Pipeline CRM</b><small style="color:var(--muted)">6-stage lead board</small></div><span style="color:var(--yellow)">OPEN ↗</span>
-              </a>
-              <a class="ops-app-chip" style="padding:18px" href="https://loomwell-ops.github.io/tracker/demo.html" target="_blank" rel="noopener">
-                <div><b style="display:block;font-size:14px">Job Tracker</b><small style="color:var(--muted)">Outreach &amp; follow-ups</small></div><span style="color:var(--yellow)">OPEN ↗</span>
-              </a>
-              <a class="ops-app-chip" style="padding:18px" href="https://loomwell-ops.github.io/budget/" target="_blank" rel="noopener">
-                <div><b style="display:block;font-size:14px">USD/PHP Budget</b><small style="color:var(--muted)">Dual-currency forecast</small></div><span style="color:var(--yellow)">OPEN ↗</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Zone 4: Brand Concepts -->
-          <div class="wall-zone" style="left:1220px; top:760px;">
-            <div class="zone-header"><span class="gaffer-tape red">04 // DR.PPF &amp; Elusive Wraps (Concept)</span></div>
-            <div class="wall-posters">
-              <div class="wall-pin" data-lb="work/drppf-15.jpg" data-fb="work/t/drppf-15.jpg" data-cap="DR.PPF Brand Board Concept">
-                <img src="work/t/drppf-15.jpg" onerror="this.onerror=null;this.src='og-image.jpg'" loading="lazy" alt="DR.PPF Brand Board">
-                <small>DR.PPF Brand Board.</small>
-              </div>
-              <div class="wall-pin" data-lb="work/elusive-68.jpg" data-fb="work/t/elusive-68.jpg" data-cap="Elusive Wraps Brand Board Concept">
-                <img src="work/t/elusive-68.jpg" onerror="this.onerror=null;this.src='og-image.jpg'" loading="lazy" alt="Elusive Wraps Board">
-                <small>Elusive Wraps Board.</small>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Zoom HUD -->
-        <div class="wall-hud-left">
-          <div class="zoom-rack">
-            <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
-            <span id="zoomReadout">100%</span>
-            <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
-            <button type="button" id="zoomReset" style="width:auto;padding:0 8px">1:1</button>
-          </div>
-          <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);background:rgba(12,14,19,0.88);padding:7px 10px;border-radius:5px;border:1px solid var(--line)">Flick to glide · Wheel to zoom</span>
-        </div>
-
-        <!-- Live Minimap -->
-        <div class="minimap">
-          <div class="minimap-radar" id="radar">
-            <div class="radar-dot" style="left:5%;top:7%;width:40%;height:30%"></div>
-            <div class="radar-dot" style="left:52%;top:9%;width:32%;height:30%"></div>
-            <div class="radar-dot" style="left:6%;top:50%;width:34%;height:26%"></div>
-            <div class="radar-dot" style="left:50%;top:50%;width:24%;height:26%"></div>
-            <div class="radar-vp" id="radarVp"></div>
-          </div>
-          <div class="minimap-btns">
-            <button type="button" data-fly="60,40">01 DHL Hubs</button>
-            <button type="button" data-fly="1180,60">02 Zapatos</button>
-            <button type="button" data-fly="80,680">03 Web Apps</button>
-            <button type="button" data-fly="1140,680">04 Brands</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         MODE 04: KINETIC STREET ZINE (CLIP-PATH TRANSITIONS + TEAR TICKET)
-         ==================================================================== -->
-    <section class="mode-view" id="view-zine" hidden>
-      <div class="zine-stage">
-        <div class="zine-viewport">
-          <!-- Spread 1 -->
-          <div class="zine-spread active" data-zine="0">
-            <div>
-              <span class="zine-sticker">Issue 01 // Manila to US Hours</span>
-              <h2 class="zine-big">Don’t<br><span>Blend In.</span></h2>
-              <p style="margin:20px 0 24px;max-width:42ch;color:#b4bac6;font-size:17px">Creative direction for 5 US DHL Express stores (Jan - Oct 2026) and GoHighLevel automation that booked ~50 appointments a month at Fit Body Boot Camp.</p>
-              <div style="display:flex;gap:10px;flex-wrap:wrap">
-                <a class="hw-btn cta" href="social.html" target="_blank" rel="noopener">Open Social Page ↗</a>
-                <a class="hw-btn" href="lookbook.html" target="_blank" rel="noopener">Open 17-Page Lookbook ↗</a>
-              </div>
-            </div>
-            <div class="zine-photo">
-              <img src="work/lb/dont-blend-in.jpg" onerror="this.onerror=null;this.src='dont-blend-in.jpg'" alt="Don't Blend In">
-            </div>
-          </div>
-
-          <!-- Spread 2 -->
-          <div class="zine-spread" data-zine="1">
-            <div class="zine-photo">
-              <img src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" alt="Borders Are Just Lines on Paper">
-            </div>
-            <div>
-              <span class="zine-sticker">Spread 02 // DHL Express</span>
-              <h2 class="zine-big">5 Hubs.<br><span>4 States.</span></h2>
-              <p style="margin:20px 0 24px;max-width:42ch;color:#b4bac6;font-size:17px">Replaced stock franchise templates with one-subject editorial covers across Utah, Colorado, California, and Washington. Cut approval time from 3-4 days to under 24 hours with my custom Content Calendar.</p>
-              <p style="font-family:var(--font-mono);font-size:12px;color:var(--yellow)">“He brings a rare mix of creativity and operational discipline.” — Dom, Store Owner</p>
-            </div>
-          </div>
-
-          <!-- Spread 3 -->
-          <div class="zine-spread" data-zine="2">
-            <div>
-              <span class="zine-sticker">Spread 03 // Zapatos Concept</span>
-              <h2 class="zine-big">4:00 AM<br><span>Delivery.</span></h2>
-              <p style="margin:20px 0 24px;max-width:42ch;color:#b4bac6;font-size:17px">Sneaker culture and street style studies built for organic shares, comments, and saves. Editorial occlusion, Kodak film grain, and zero stock templates.</p>
-              <a class="hw-btn" href="lookbook.html" target="_blank" rel="noopener">See full Lookbook ↗</a>
-            </div>
-            <div class="zine-photo">
-              <img src="work/lb/4am-delivery.jpg" onerror="this.onerror=null;this.src='4am-delivery.jpg'" alt="4:00 AM Delivery">
-            </div>
-          </div>
-
-          <!-- Spread 4: Tear-Off Booking Ticket -->
-          <div class="zine-spread" data-zine="3">
-            <div class="ticket-wrap">
-              <div class="ticket">
-                <div class="ticket-left">
-                  <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;text-transform:uppercase">Admit One // Free 30-Min Audit Call</span>
-                  <h2>Fix your feed &amp; lead follow-up.</h2>
-                  <p>Tell me how leads or content move today. I will tell you honestly what I would fix first. Replies within one business day.</p>
-                  <div style="font-family:var(--font-mono);font-size:12px;font-weight:700">SMM $350/MO · GHL SETUP FROM $300 · EA $8/HR</div>
-                  <div class="ticket-unlocked" id="ticketUnlocked" hidden>
-                    <a class="hw-btn cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Open Calendly ↗</a>
-                    <a class="hw-btn" href="mailto:loomwellops@gmail.com">loomwellops@gmail.com</a>
-                    <a class="hw-btn" href="resume.pdf" target="_blank" rel="noopener">Resume.pdf</a>
-                  </div>
-                </div>
-                <div class="ticket-stub" id="ticketStub">
-                  <div style="font-family:var(--font-mono);font-size:11px;font-weight:700">ISSUE 01<br>NO. 0042</div>
-                  <button type="button" class="tear-btn" id="tearTicketBtn">Tear Ticket ✂</button>
-                  <div style="font-family:var(--font-mono);font-size:10px">MANILA · US HOURS</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="zine-footer">
-          <span id="zineCounter">ISSUE 01 // SPREAD 01 OF 04 · KEYS ← →</span>
-          <div style="display:flex;gap:8px">
-            <button type="button" class="hw-btn" id="zinePrev">← Prev Cut</button>
-            <button type="button" class="hw-btn cta" id="zineNext">Next Cut →</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
+<!-- TOP LEFT IDENTITY -->
+<div class="hud-tl">
+  <span class="hud-dot" aria-hidden="true"></span>
+  <strong>Japhette Alec Pulido</strong>
+  <span id="manilaClock">Manila, PH</span>
 </div>
 
-<!-- Lightbox Modal -->
-<dialog class="lb" id="lbModal" aria-label="Enlarged artwork">
-  <div class="lb-box">
-    <img id="lbImg" src="" alt="">
-    <div class="lb-bar">
-      <span id="lbCap"></span>
-      <button type="button" class="hw-btn" id="lbClose">Close ×</button>
+<!-- TOP RIGHT UTILITIES -->
+<div class="hud-tr">
+  <button type="button" class="hud-btn hide-sm" id="loupeBtn" aria-pressed="false" title="Toggle 2.5x Loupe (or hold Shift)">Loupe (Shift)</button>
+  <button type="button" class="hud-btn hide-sm" id="sfxBtn" aria-pressed="false">SFX: Off</button>
+  <a class="hud-btn hide-sm" href="social.html" target="_blank" rel="noopener">Social ↗</a>
+  <a class="hud-btn hide-sm" href="lookbook.html" target="_blank" rel="noopener">Lookbook ↗</a>
+  <a class="hud-btn cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="nav-book">Book a call</a>
+</div>
+
+<!-- PHYSICAL BEADED PULL-CHAIN (Worklight -> Red Safelight -> UV Blueprint) -->
+<div class="pull-chain-rig" id="pullChain" role="button" tabindex="0" aria-label="Pull chain to switch darkroom lighting between Worklight, Red Safelight, and UV Blueprint">
+  <div class="chain-mount"></div>
+  <div class="chain-beads" id="chainBeads"></div>
+  <div class="chain-bob"></div>
+  <div class="chain-tag" id="lightLabel">Worklight</div>
+</div>
+
+<!-- INFINITE 2D DARKROOM WALL -->
+<main class="wall-viewport" id="wallViewport">
+  <div class="wall-world" id="wallWorld">
+
+    <!-- SVG TENSION-STRING CONNECTIONS -->
+    <svg class="wires-svg" viewBox="0 0 3200 2000" aria-hidden="true">
+      <!-- DHL Covers -> Content Calendar -> Dom's Quote -->
+      <path class="wire-path" data-chain="dhl" d="M 780 560 C 980 680, 1180 1120, 1420 1320" />
+      <path class="wire-path" data-chain="dhl" d="M 540 580 C 660 720, 740 780, 820 820" />
+      <!-- Fit Body Boot Camp Telemetry -> Pipeline CRM -> Steve's Quote -->
+      <path class="wire-path" data-chain="fbbc" d="M 1920 1440 C 2060 1440, 2120 1460, 2210 1480" />
+      <!-- Center Desk -> DHL & Systems -->
+      <path class="wire-path" data-chain="center" d="M 1180 960 C 1020 960, 960 660, 860 540" />
+      <path class="wire-path" data-chain="center" d="M 1640 1160 C 1640 1220, 1640 1240, 1640 1270" />
+    </svg>
+
+    <!-- HIDDEN UV BLUEPRINT ANNOTATIONS (Visible when Pull-Chain is in UV Mode) -->
+    <div class="uv-note" style="left: 160px; top: 96px;">UV // 5 US DHL HUBS · $1/DAY META HOOK TESTS</div>
+    <div class="uv-note" style="left: 2140px; top: 110px;">UV // ORGANIC SHARE ENGINE · 35MM KODAK GRAIN</div>
+    <div class="uv-note" style="left: 1190px; top: 1235px;">UV // GHL 5-STAGE PIPELINE · 60S MISSED-CALL TEXT-BACK · ~90% QUOTA</div>
+    <div class="uv-note" style="left: 2240px; top: 1090px;">UV // CONCEPT IDENTITY STUDIES · SYDNEY AUTOMOTIVE</div>
+
+    <!-- ==================================================================
+         ZONE 01: CENTER STUDIO DESK (DEFAULT CAMERA FOCUS)
+         ================================================================== -->
+    <section class="zone" id="zone-center" data-chain-group="center" style="left: 1110px; top: 690px;">
+      <span class="gaffer">01 // Center Studio Desk — Start Here</span>
+      <div class="desk-card">
+        <div>
+          <h1>Social campaigns &amp; <em>automated systems</em> that turn leads into booked calls.</h1>
+          <p class="desk-lead">I direct high-contrast social campaigns and build the GoHighLevel follow-up pipelines and custom web apps that convert them. Based in Manila, working US hours.</p>
+          <div class="desk-stats">
+            <div><b>~50/mo</b><span>Appointments booked</span></div>
+            <div><b>5 stores</b><span>DHL hubs in 4 states</span></div>
+            <div><b>4 apps</b><span>Custom web apps</span></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <a class="hud-btn cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" style="padding:11px 20px;font-size:12px" data-goatcounter-click="hero-book">Book a 30-min call ↗</a>
+            <a class="hud-btn" href="resume.pdf" target="_blank" rel="noopener" style="padding:11px 16px;font-size:12px" data-goatcounter-click="resume-download">Resume (PDF)</a>
+            <button type="button" class="hud-btn" id="printSlipBtn" style="padding:11px 16px;font-size:12px">Print Proof Slip ↓</button>
+          </div>
+
+          <!-- Print-Out Proof Slip Paper Slot -->
+          <div class="printer-slot-wrap">
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);display:flex;justify-content:space-between">
+              <span>DARKROOM PROOF SLOT</span>
+              <span>RATES &amp; MINI AUDIT</span>
+            </div>
+            <div class="slot-lip"></div>
+            <div class="proof-slip-tray" id="proofSlipTray">
+              <div class="proof-slip-paper">
+                <span class="stamp">LOOMWELL OPS // VERIFIED</span>
+                <div style="font-weight:700">JAPHETTE ALEC PULIDO — MANILA (US HOURS)</div>
+                <ul>
+                  <li><span>Free Mini Audit (3 priority fixes)</span><strong>FREE</strong></li>
+                  <li><span>Lead-to-Booking GHL Setup (2 wks)</span><strong>FROM $300</strong></li>
+                  <li><span>Social Media Management</span><strong>$350 / MO</strong></li>
+                  <li><span>GoHighLevel / EA Operations</span><strong>$12 · $8 / HR</strong></li>
+                </ul>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;font-weight:700">
+                  <a href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" style="text-decoration:underline">Book 30-min call ↗</a>
+                  <a href="mailto:loomwellops@gmail.com" style="text-decoration:underline">loomwellops@gmail.com</a>
+                  <a href="services-and-rates.pdf" target="_blank" rel="noopener" style="text-decoration:underline">Rates.pdf</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="pin tilt-r developed" style="margin:0;width:100%" data-lb="work/lb/borders.jpg" data-fb="borders.jpg" data-cap="Borders Are Just Lines on Paper. — DHL Express Client Work">
+          <img src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" width="720" height="894" fetchpriority="high" alt="DHL Express campaign cover: Borders Are Just Lines on Paper">
+          <figcaption><strong>Borders Are Just Lines.</strong><span>DHL Express · Client</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ZONE 02: DHL EXPRESS (5 US HUBS · JAN - OCT 2026)
+         ================================================================== -->
+    <section class="zone" id="zone-dhl" data-chain-group="dhl" style="left: 140px; top: 140px;">
+      <span class="gaffer">02 // DHL Express — 5 U.S. Hubs (Jan – Oct 2026)</span>
+      <div class="wall-row" style="display:flex;gap:24px;align-items:flex-start">
+        <figure class="pin tilt-l" style="margin:0;width:230px" data-lb="work/lb/dont-blend-in.jpg" data-fb="dont-blend-in.jpg" data-cap="Don't Blend In. — DHL Express Awareness Cover">
+          <img src="work/lb/dont-blend-in.jpg" onerror="this.onerror=null;this.src='dont-blend-in.jpg'" loading="lazy" alt="Don't Blend In">
+          <figcaption><strong>Don’t Blend In.</strong><span>Awareness</span></figcaption>
+        </figure>
+        <figure class="pin tilt-r" style="margin:0;width:230px" data-lb="work/lb/stop-reading-ads.jpg" data-fb="stop-reading-ads.jpg" data-cap="Stop Reading Ads. Send the Box. — DHL Express Pattern Interrupt">
+          <img src="work/lb/stop-reading-ads.jpg" onerror="this.onerror=null;this.src='stop-reading-ads.jpg'" loading="lazy" alt="Stop Reading Ads">
+          <figcaption><strong>Stop Reading Ads.</strong><span>Pattern Interrupt</span></figcaption>
+        </figure>
+        <figure class="pin tilt-l" style="margin:0;width:230px" data-lb="work/lb/one-roll.jpg" data-fb="one-roll.jpg" data-cap="One Roll. 220+ Countries. — DHL Express Global Shipping">
+          <img src="work/lb/one-roll.jpg" onerror="this.onerror=null;this.src='one-roll.jpg'" loading="lazy" alt="One Roll">
+          <figcaption><strong>One Roll. 220+.</strong><span>Global</span></figcaption>
+        </figure>
+        <figure class="pin tilt-r" style="margin:0;width:230px" data-lb="work/lb/carousel-hook.jpg" data-fb="carousel-hook.jpg" data-cap="Storefront Conversion Carousel — Real Counter Staff & Vans">
+          <img src="work/lb/carousel-hook.jpg" onerror="this.onerror=null;this.src='carousel-hook.jpg'" loading="lazy" alt="Conversion Carousel">
+          <figcaption><strong>Storefront Hook.</strong><span>Carousel</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="wall-row" style="display:flex;gap:24px;margin-top:28px;align-items:center">
+        <blockquote class="quote-slip" style="margin:0;width:440px">
+          <p>“Working with Japhette completely elevated our local marketing and store operations. From designing sharp ad creatives and promotional graphics to streamlining our retail compliance and onboarding forms, he brings a rare mix of creativity and operational discipline.”</p>
+          <cite>Dom, Store Owner, DHL Express Partner Location</cite>
+        </blockquote>
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:340px">
+          <div style="font-family:var(--font-mono);font-size:12px;color:var(--accent)">APPROVAL TIME: 3–4 DAYS → UNDER 24 HOURS</div>
+          <p style="margin:0;color:var(--muted);font-size:13.5px">Created localized social campaigns for 5 DHL Express partner stores across Utah, Colorado, California, and Washington.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="hud-btn" href="social.html" target="_blank" rel="noopener">Open Social Page ↗</a>
+            <a class="hud-btn" href="lookbook.html" target="_blank" rel="noopener">Open 17-Page Lookbook ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ZONE 03: ZAPATOS SNEAKER CULTURE (CONCEPT CHANNEL)
+         ================================================================== -->
+    <section class="zone" id="zone-zapatos" style="left: 2140px; top: 150px;">
+      <span class="gaffer red">03 // Zapatos — Sneaker Culture (Concept)</span>
+      <div class="wall-row" style="display:flex;gap:24px;align-items:flex-start">
+        <figure class="pin tilt-r" style="margin:0;width:270px" data-lb="work/lb/4am-delivery.jpg" data-fb="4am-delivery.jpg" data-cap="4:00 AM Delivery. — Zapatos Initial D Concept Study">
+          <img src="work/lb/4am-delivery.jpg" onerror="this.onerror=null;this.src='4am-delivery.jpg'" loading="lazy" alt="4:00 AM Delivery">
+          <figcaption><strong>4:00 AM Delivery.</strong><span>Initial D Study</span></figcaption>
+        </figure>
+        <figure class="pin tilt-l" style="margin:0;width:270px" data-lb="work/lb/snip-it.jpg" data-fb="snip-it.jpg" data-cap="Snip It. I Dare You. — Zapatos Off-White Debate Study">
+          <img src="work/lb/snip-it.jpg" onerror="this.onerror=null;this.src='snip-it.jpg'" loading="lazy" alt="Snip It">
+          <figcaption><strong>Snip It. I Dare You.</strong><span>Debate Trigger</span></figcaption>
+        </figure>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <a class="hud-btn" href="lookbook.html" target="_blank" rel="noopener">See full Zapatos studies in Lookbook ↗</a>
+        <a class="hud-btn" href="social.html" target="_blank" rel="noopener">Social Page ↗</a>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ZONE 04: SYSTEMS, GOHIGHLEVEL & 4 LIVE WEB APPS
+         ================================================================== -->
+    <section class="zone" id="zone-systems" data-chain-group="fbbc" style="left: 1180px; top: 1270px;">
+      <span class="gaffer">04 // Systems, GoHighLevel &amp; 4 Live Web Apps</span>
+      <div class="wall-row" style="display:flex;gap:28px;align-items:flex-start">
+        <div class="blueprint-mat">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px">
+            <h2 style="margin:0;font-family:var(--font-display);font-size:1.8rem">Fit Body Boot Camp &amp; Custom Software</h2>
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--accent)">~50 BOOKED/MO · ~90% QUOTA · &lt;24H APPROVALS</span>
+          </div>
+          <p style="margin:8px 0 0;color:var(--muted);font-size:14px">Built GoHighLevel lead pipelines, missed-call text-back, and no-show rebooking flows (Sep 2023 – Dec 2025), plus 4 custom web apps. Click any app to launch a live demo.</p>
+
+          <div class="apps-grid">
+            <article class="app-tile" data-chain-group="dhl" data-demo="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" data-title="Content Calendar">
+              <b>Content Calendar</b>
+              <p>Replaced spreadsheet approvals—cutting client sign-off from 3–4 days to under 24 hours.</p>
+              <span>LAUNCH LIVE DEMO ↗</span>
+            </article>
+            <article class="app-tile" data-chain-group="fbbc" data-demo="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" data-title="Contacts &amp; Pipeline CRM">
+              <b>Contacts &amp; Pipeline CRM</b>
+              <p>Drag-and-drop 6-stage lead board with searchable contacts and dated notes timeline.</p>
+              <span>LAUNCH LIVE DEMO ↗</span>
+            </article>
+            <article class="app-tile" data-demo="https://loomwell-ops.github.io/tracker/demo.html" data-title="Job Application Tracker">
+              <b>Job Application Tracker</b>
+              <p>Board &amp; calendar views, follow-up reminders, and resume tailoring workflows.</p>
+              <span>LAUNCH LIVE DEMO ↗</span>
+            </article>
+            <article class="app-tile" data-demo="https://loomwell-ops.github.io/budget/" data-title="USD / PHP Budget Tracker">
+              <b>USD / PHP Budget Tracker</b>
+              <p>Dual-currency cash flow for remote workers paid in USD and spending in PHP.</p>
+              <span>LAUNCH LIVE APP ↗</span>
+            </article>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <blockquote class="quote-slip" style="margin:0">
+            <p>“Japhette was instrumental in keeping our member accounts, billing, and lead funnels running smoothly. He handled everything from CRM automation and social media content to member support with speed, accuracy, and zero drama.”</p>
+            <cite>Steve, Owner, Fit Body Boot Camp</cite>
+          </blockquote>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="hud-btn" href="sample-weekly-report.pdf" target="_blank" rel="noopener">Sample Weekly Report (PDF)</a>
+            <a class="hud-btn" href="projects.html">All Web Apps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ZONE 05: BRAND CONCEPTS (DR.PPF & ELUSIVE WRAPS)
+         ================================================================== -->
+    <section class="zone" id="zone-brands" style="left: 2240px; top: 1130px;">
+      <span class="gaffer red">05 // Brand Concepts — DR.PPF &amp; Elusive Wraps</span>
+      <div class="wall-row" style="display:flex;gap:22px;align-items:flex-start">
+        <figure class="pin brand-pin tilt-l" style="margin:0" data-lb="work/drppf-15.jpg" data-fb="work/t/drppf-15.jpg" data-cap="DR.PPF — Brand Board Concept (Sydney PPF &amp; Tint)">
+          <img src="work/t/drppf-15.jpg" onerror="this.onerror=null;this.src='og-image.jpg'" loading="lazy" alt="DR.PPF Brand Board Concept">
+          <figcaption><strong>DR.PPF Board</strong><span>Concept</span></figcaption>
+        </figure>
+        <figure class="pin brand-pin tilt-r" style="margin:0" data-lb="work/elusive-68.jpg" data-fb="work/t/elusive-68.jpg" data-cap="Elusive Wraps — Brand Board Concept (Sydney Wraps)">
+          <img src="work/t/elusive-68.jpg" onerror="this.onerror=null;this.src='og-image.jpg'" loading="lazy" alt="Elusive Wraps Brand Board Concept">
+          <figcaption><strong>Elusive Wraps</strong><span>Concept</span></figcaption>
+        </figure>
+      </div>
+      <div style="margin-top:16px">
+        <a class="hud-btn" href="design.html">View curated Brand Concepts →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- BOTTOM CINEMA RAIL FLIGHT BAR -->
+<nav class="flight-bar" aria-label="Studio wall camera navigation">
+  <button type="button" class="active" data-fly="center">Start</button>
+  <button type="button" data-fly="dhl">DHL</button>
+  <button type="button" data-fly="zapatos">Zapatos</button>
+  <button type="button" data-fly="systems">Systems</button>
+  <button type="button" data-fly="brands">Brands</button>
+  <span class="sep"></span>
+  <button type="button" data-fly="overview">Overview</button>
+</nav>
+
+<!-- ZOOM HUD -->
+<div class="zoom-hud">
+  <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+  <span id="zoomReadout">100%</span>
+  <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+</div>
+
+<!-- LIVE RADAR MINIMAP -->
+<div class="minimap" aria-hidden="true">
+  <div class="radar-screen" id="radarScreen">
+    <div class="radar-zone" style="left:4%;top:7%;width:30%;height:26%"></div>
+    <div class="radar-zone" style="left:66%;top:7%;width:22%;height:24%"></div>
+    <div class="radar-zone center" style="left:34%;top:34%;width:32%;height:24%"></div>
+    <div class="radar-zone" style="left:36%;top:64%;width:38%;height:26%"></div>
+    <div class="radar-zone" style="left:70%;top:56%;width:22%;height:20%"></div>
+    <div class="radar-vp" id="radarVp"></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX MODAL -->
+<dialog class="modal" id="lbModal" aria-label="Enlarged print">
+  <div class="modal-head">
+    <span id="lbCap">Print</span>
+    <button type="button" class="hud-btn" id="lbClose">Close ×</button>
+  </div>
+  <div class="modal-img-wrap"><img id="lbImg" src="" alt=""></div>
+</dialog>
+
+<!-- LIVE APP MODAL -->
+<dialog class="modal" id="appModal" aria-label="Live application demo">
+  <div class="modal-head">
+    <span id="appTitle">Live Demo</span>
+    <div style="display:flex;gap:12px;align-items:center">
+      <a id="appNewTab" href="#" target="_blank" rel="noopener" style="color:var(--accent)">Open in new tab ↗</a>
+      <button type="button" class="hud-btn" id="appClose">Close ×</button>
     </div>
   </div>
+  <div class="modal-iframe-wrap"><iframe id="appIframe" src="" title="Live web app demo"></iframe></div>
 </dialog>
 
 <script>
 (function () {
-  // ---- 0. Synthesized Mechanical Audio (OFF by default) ----
+  var isDesktop = function () { return window.matchMedia("(min-width: 56.01rem)").matches; };
+  var WORLD_W = 3200, WORLD_H = 2000;
+
+  // ---- 0. Optional Mechanical SFX (Web Audio API, OFF by default) ----
   var sfxOn = false, audioCtx = null;
-  var sfxBtn = document.getElementById("sfxToggle");
-  function playClick(freq, dur) {
+  var sfxBtn = document.getElementById("sfxBtn");
+  function clickSound(freq, dur) {
     if (!sfxOn) return;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       var o = audioCtx.createOscillator(), g = audioCtx.createGain();
       o.type = "triangle";
-      o.frequency.setValueAtTime(freq || 440, audioCtx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(85, audioCtx.currentTime + (dur || 0.04));
-      g.gain.setValueAtTime(0.13, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.04));
+      o.frequency.setValueAtTime(freq || 420, audioCtx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + (dur || 0.045));
+      g.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.045));
       o.connect(g); g.connect(audioCtx.destination);
-      o.start(); o.stop(audioCtx.currentTime + (dur || 0.04));
+      o.start(); o.stop(audioCtx.currentTime + (dur || 0.045));
     } catch (e) {}
   }
   sfxBtn.addEventListener("click", function () {
     sfxOn = !sfxOn;
     sfxBtn.setAttribute("aria-pressed", String(sfxOn));
     sfxBtn.classList.toggle("on", sfxOn);
-    sfxBtn.textContent = sfxOn ? "SFX: ON" : "SFX: OFF";
-    if (sfxOn) playClick(620, 0.05);
+    sfxBtn.textContent = sfxOn ? "SFX: On" : "SFX: Off";
+    if (sfxOn) clickSound(620, 0.05);
   });
 
-  // ---- 1. 4-Mode Switcher ----
-  var modeBtns = [].slice.call(document.querySelectorAll(".mode-rack button"));
-  var views = {
-    xray: document.getElementById("view-xray"),
-    os: document.getElementById("view-os"),
-    wall: document.getElementById("view-wall"),
-    zine: document.getElementById("view-zine")
-  };
-  var currentMode = "xray", osLoaded = false;
-
-  function setMode(m) {
-    currentMode = m;
-    playClick(520, 0.04);
-    modeBtns.forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.mode === m)); });
-    Object.keys(views).forEach(function (k) { views[k].hidden = k !== m; });
-    if (m === "os" && !osLoaded) {
-      osLoaded = true;
-      document.getElementById("termFrame").src = "https://loomwell-ops.github.io/smm-calendar/calendar-demo.html";
-    }
-    if (m === "wall") updateRadar();
-  }
-  modeBtns.forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
-
-  // ---- 2. MODE 01: 1:1 X-RAY SLIDER + SYNCED POSTER/WIREFRAME SPEC ----
-  var PLATES = [
-    { src: "work/lb/borders.jpg", fb: "borders.jpg", title: "Borders Are Just Lines on Paper.", client: "DHL Express (5 U.S. Hubs)", tech: "Editorial Occlusion + 35mm Grain", spec: "Sized for $1/day Meta Hook Tests" },
-    { src: "work/lb/dont-blend-in.jpg", fb: "dont-blend-in.jpg", title: "Don’t Blend In.", client: "DHL Express (Awareness)", tech: "High-Contrast Yellow Focal Lock", spec: "Zero promo codes · Pure recall" },
-    { src: "work/lb/4am-delivery.jpg", fb: "4am-delivery.jpg", title: "4:00 AM Delivery.", client: "Zapatos Sneaker Culture", tech: "Initial D Night Film Emulation", spec: "Organic share & save study" },
-    { src: "work/lb/stop-reading-ads.jpg", fb: "stop-reading-ads.jpg", title: "Stop Reading Ads. Send the Box.", client: "DHL Express (Pattern Interrupt)", tech: "Stark Swiss Typographic Cut", spec: "Local reach test hook" },
-    { src: "work/lb/snip-it.jpg", fb: "snip-it.jpg", title: "Snip It. I Dare You.", client: "Zapatos Sneaker Culture", tech: "Macro Studio + Debate Copy", spec: "Comment-trigger engagement study" },
-    { src: "work/lb/one-roll.jpg", fb: "one-roll.jpg", title: "One Roll. 220+ Countries.", client: "DHL Express (International)", tech: "City-Code Typographic Label", spec: "Visual global reach proof" }
+  // ---- 1. Physical Beaded Pull-Chain (Worklight -> Red Safelight -> UV Blueprint) ----
+  var LIGHTS = [
+    { key: "work", label: "Worklight", color: "#08090c" },
+    { key: "safe", label: "Red Safelight", color: "#110506" },
+    { key: "uv", label: "UV Blueprint", color: "#070616" }
   ];
+  var lightIdx = 0;
+  var pullChain = document.getElementById("pullChain");
+  var chainBeads = document.getElementById("chainBeads");
+  var lightLabel = document.getElementById("lightLabel");
 
-  var slider = document.getElementById("xraySlider");
-  var artLayer = document.getElementById("xrayArt");
-  var beam = document.getElementById("xrayBeam");
-  var pctLbl = document.getElementById("xrayPct");
-
-  function updateXray(val) {
-    val = Math.max(0, Math.min(100, +val));
-    slider.value = val;
-    artLayer.style.clipPath = "inset(0 0 0 " + val + "%)";
-    artLayer.style.pointerEvents = val > 85 ? "none" : "auto";
-    beam.style.left = val + "%";
-    beam.classList.toggle("visible", val > 0 && val < 100);
-    pctLbl.textContent = "OPS " + Math.round(val) + "%";
-  }
-  slider.addEventListener("input", function () { updateXray(slider.value); });
-  document.getElementById("jumpToOps").addEventListener("click", function () {
-    playClick(340, 0.06);
-    var cur = +slider.value, target = cur < 50 ? 100 : 0, step = (target - cur) / 14, i = 0;
-    var t = setInterval(function () { i++; updateXray(cur + step * i); if (i >= 14) { clearInterval(t); updateXray(target); } }, 16);
-  });
-
-  var xpIdx = 0;
-  function renderPlate(i) {
-    xpIdx = (i + PLATES.length) % PLATES.length;
-    var p = PLATES[xpIdx];
-    var img = document.getElementById("xrayPosterImg");
-    var ghost = document.getElementById("specGhost");
-    img.onerror = function () { this.onerror = null; this.src = p.fb; };
-    ghost.onerror = function () { this.onerror = null; this.src = p.fb; };
-    img.src = p.src;
-    ghost.src = p.src;
-    document.getElementById("xrayPosterTitle").textContent = p.title;
-    document.getElementById("xrayPosterIdx").textContent = "Click plate · 0" + (xpIdx + 1) + "/06";
-    document.getElementById("specCode").textContent = "SPEC // PLATE 0" + (xpIdx + 1) + " OF 06";
-    document.getElementById("specTitle").textContent = p.title;
-    document.getElementById("specList").innerHTML =
-      "<li><strong>CLIENT:</strong> " + p.client + "</li>" +
-      "<li><strong>TECHNIQUE:</strong> " + p.tech + "</li>" +
-      "<li><strong>MEDIA SPEC:</strong> " + p.spec + "</li>" +
-      "<li><strong>WORKFLOW:</strong> Approved in &lt;24h via Custom Calendar</li>";
-  }
-  document.getElementById("xrayPoster").addEventListener("click", function () {
-    playClick(760, 0.035);
-    renderPlate(xpIdx + 1);
-  });
-
-  // ---- 3. MODE 02: REAL DRAGGABLE & STACKABLE LOOMWELL OS WINDOWS ----
-  var ltStrip = document.getElementById("ltStrip");
-  var ltMain = document.getElementById("ltMainImg");
-  PLATES.forEach(function (p, i) {
-    var b = document.createElement("button");
-    b.type = "button";
-    if (i === 0) b.className = "on";
-    var im = document.createElement("img");
-    im.onerror = function () { this.onerror = null; this.src = p.fb; };
-    im.src = p.src; im.alt = p.title;
-    b.appendChild(im);
-    b.addEventListener("click", function () {
-      playClick(680, 0.03);
-      [].forEach.call(ltStrip.children, function (x) { x.classList.toggle("on", x === b); });
-      ltMain.onerror = function () { this.onerror = null; this.src = p.fb; };
-      ltMain.src = p.src;
-    });
-    ltStrip.appendChild(b);
-  });
-
-  var termBtns = [].slice.call(document.querySelectorAll("#termTabs button"));
-  var termFrame = document.getElementById("termFrame");
-  var termExt = document.getElementById("termExtLink");
-  termBtns.forEach(function (b) {
-    b.addEventListener("click", function () {
-      playClick(480, 0.04);
-      termBtns.forEach(function (x) { x.classList.toggle("on", x === b); });
-      termFrame.src = b.dataset.url;
-      termExt.href = b.dataset.url;
-    });
-  });
-
-  var topZ = 20;
-  var osDesktop = document.getElementById("osDesktop");
-  var DEFAULTS = {
-    "win-lt": { left: "24px", top: "20px", width: "46%", height: "52%" },
-    "win-term": { left: "50%", top: "20px", width: "48%", height: "56%" },
-    "win-proof": { left: "24px", top: "56%", width: "46%", height: "34%" },
-    "win-book": { left: "50%", top: "60%", width: "48%", height: "30%" }
-  };
-
-  function focusWin(win) {
-    topZ++;
-    document.querySelectorAll("[data-win]").forEach(function (w) { w.classList.remove("focused"); });
-    win.classList.add("focused");
-    win.style.zIndex = topZ;
+  function cycleLight() {
+    lightIdx = (lightIdx + 1) % LIGHTS.length;
+    var L = LIGHTS[lightIdx];
+    document.documentElement.setAttribute("data-light", L.key);
+    lightLabel.textContent = L.label;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", L.color);
+    clickSound(lightIdx === 2 ? 780 : 320, 0.06);
   }
 
-  document.querySelectorAll("[data-win]").forEach(function (win) {
-    win.addEventListener("pointerdown", function () { focusWin(win); });
+  var chainDragging = false, chainStartY = 0, chainTriggered = false;
+  pullChain.addEventListener("pointerdown", function (e) {
+    e.stopPropagation();
+    chainDragging = true;
+    chainTriggered = false;
+    chainStartY = e.clientY;
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!chainDragging) return;
+    var pull = Math.max(0, Math.min(48, e.clientY - chainStartY));
+    chainBeads.style.height = (68 + pull) + "px";
+    if (pull > 24 && !chainTriggered) {
+      chainTriggered = true;
+      cycleLight();
+    }
+  });
+  window.addEventListener("pointerup", function () {
+    if (!chainDragging) return;
+    chainDragging = false;
+    if (!chainTriggered) cycleLight(); // Also supports simple click
+    chainBeads.style.height = "";
+  });
+  pullChain.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cycleLight(); }
   });
 
-  document.querySelectorAll("[data-drag]").forEach(function (bar) {
-    bar.addEventListener("pointerdown", function (e) {
-      if (e.target.closest("button, a")) return;
-      var win = document.getElementById(bar.dataset.drag);
-      focusWin(win);
-      var rect = win.getBoundingClientRect();
-      var desk = osDesktop.getBoundingClientRect();
-      var ox = e.clientX - rect.left;
-      var oy = e.clientY - rect.top;
-      win.style.width = rect.width + "px";
-      win.style.height = rect.height + "px";
-
-      function onMove(ev) {
-        var nx = Math.max(0, Math.min(desk.width - 120, ev.clientX - desk.left - ox));
-        var ny = Math.max(0, Math.min(desk.height - 60, ev.clientY - desk.top - oy));
-        win.style.left = nx + "px";
-        win.style.top = ny + "px";
-      }
-      function onUp() {
-        window.removeEventListener("pointermove", onMove);
-        window.removeEventListener("pointerup", onUp);
-      }
-      window.addEventListener("pointermove", onMove);
-      window.addEventListener("pointerup", onUp);
-    });
+  // ---- 2. Cursor Spotlight ----
+  var spot = document.getElementById("spotlight");
+  document.addEventListener("pointermove", function (e) {
+    if (!isDesktop()) return;
+    spot.style.setProperty("--mx", e.clientX + "px");
+    spot.style.setProperty("--my", e.clientY + "px");
   });
 
-  document.querySelectorAll("[data-min]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      playClick(300, 0.03);
-      var id = btn.dataset.min;
-      document.getElementById(id).classList.add("minimized");
-      var dockBtn = document.querySelector('[data-restore="' + id + '"]');
-      if (dockBtn) dockBtn.classList.remove("active");
-    });
-  });
-
-  document.querySelectorAll("[data-restore]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      playClick(540, 0.035);
-      var win = document.getElementById(btn.dataset.restore);
-      win.classList.remove("minimized");
-      focusWin(win);
-      btn.classList.add("active");
-    });
-  });
-
-  document.getElementById("resetOsBtn").addEventListener("click", function () {
-    playClick(620, 0.05);
-    Object.keys(DEFAULTS).forEach(function (id) {
-      var win = document.getElementById(id), d = DEFAULTS[id];
-      win.classList.remove("minimized");
-      win.style.left = d.left; win.style.top = d.top;
-      win.style.width = d.width; win.style.height = d.height;
-      var dockBtn = document.querySelector('[data-restore="' + id + '"]');
-      if (dockBtn) dockBtn.classList.add("active");
-    });
-  });
-
-  // ---- 4. MODE 03: DARKROOM WALL (INERTIA PHYSICS + ZOOM + LIVE RADAR) ----
+  // ---- 3. Infinite 2D Wall Camera (Inertia Physics + Wheel Zoom + Flight Bar + Minimap) ----
   var vp = document.getElementById("wallViewport");
   var world = document.getElementById("wallWorld");
   var radarVp = document.getElementById("radarVp");
   var zoomReadout = document.getElementById("zoomReadout");
+  var flightBtns = [].slice.call(document.querySelectorAll(".flight-bar button[data-fly]"));
 
-  var wx = -60, wy = -40, scale = 1;
+  var wx = 0, wy = 0, scale = 1;
   var vx = 0, vy = 0, dragging = false, lastX = 0, lastY = 0;
 
-  function clampWall() {
-    var minX = Math.min(80, vp.clientWidth - 2400 * scale - 80);
-    var minY = Math.min(80, vp.clientHeight - 1500 * scale - 80);
-    wx = Math.max(minX, Math.min(120, wx));
-    wy = Math.max(minY, Math.min(120, wy));
+  var ZONES = {
+    center:   { cx: 1600, cy: 960, s: 0.96 },
+    dhl:      { cx: 640,  cy: 420, s: 0.96 },
+    zapatos:  { cx: 2440, cy: 400, s: 1.0 },
+    systems:  { cx: 1760, cy: 1520, s: 0.92 },
+    brands:   { cx: 2560, cy: 1320, s: 1.0 },
+    overview: { cx: 1600, cy: 1000, s: 0.42 }
+  };
+
+  function developVisiblePrints() {
+    var pins = document.querySelectorAll(".pin:not(.developed)");
+    pins.forEach(function (p) {
+      var r = p.getBoundingClientRect();
+      if (r.right > -80 && r.left < window.innerWidth + 80 && r.bottom > -80 && r.top < window.innerHeight + 80) {
+        p.classList.add("developed");
+      }
+    });
+  }
+
+  function clampCamera() {
+    var minX = Math.min(120, vp.clientWidth - WORLD_W * scale - 120);
+    var minY = Math.min(120, vp.clientHeight - WORLD_H * scale - 120);
+    wx = Math.max(minX, Math.min(160, wx));
+    wy = Math.max(minY, Math.min(160, wy));
   }
 
   function updateRadar() {
-    if (!radarVp || !vp.clientWidth) return;
-    var rx = (-wx / (2400 * scale)) * 100;
-    var ry = (-wy / (1500 * scale)) * 100;
-    var rw = (vp.clientWidth / (2400 * scale)) * 100;
-    var rh = (vp.clientHeight / (1500 * scale)) * 100;
-    radarVp.style.left = Math.max(0, Math.min(95, rx)) + "%";
-    radarVp.style.top = Math.max(0, Math.min(95, ry)) + "%";
+    if (!radarVp || !isDesktop()) return;
+    var rx = (-wx / (WORLD_W * scale)) * 100;
+    var ry = (-wy / (WORLD_H * scale)) * 100;
+    var rw = (vp.clientWidth / (WORLD_W * scale)) * 100;
+    var rh = (vp.clientHeight / (WORLD_H * scale)) * 100;
+    radarVp.style.left = Math.max(0, Math.min(92, rx)) + "%";
+    radarVp.style.top = Math.max(0, Math.min(92, ry)) + "%";
     radarVp.style.width = Math.min(100, rw) + "%";
     radarVp.style.height = Math.min(100, rh) + "%";
   }
 
-  function renderWall() {
-    clampWall();
+  function renderCamera() {
+    if (!isDesktop()) return;
+    clampCamera();
     world.style.transform = "translate3d(" + wx + "px," + wy + "px,0) scale(" + scale + ")";
     zoomReadout.textContent = Math.round(scale * 100) + "%";
     updateRadar();
+    developVisiblePrints();
   }
 
-  // Physics loop for smooth flick inertia
-  (function wallLoop() {
-    if (!dragging && (Math.abs(vx) > 0.2 || Math.abs(vy) > 0.2)) {
+  function flyTo(key, animate) {
+    if (!isDesktop()) {
+      var target = document.getElementById("zone-" + key);
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    var z = ZONES[key] || ZONES.center;
+    vx = 0; vy = 0;
+    scale = z.s;
+    if (key === "overview") {
+      scale = Math.min(vp.clientWidth / (WORLD_W + 160), vp.clientHeight / (WORLD_H + 160));
+      scale = Math.max(0.36, Math.min(0.6, scale));
+    }
+    wx = vp.clientWidth / 2 - z.cx * scale;
+    wy = vp.clientHeight / 2 - z.cy * scale;
+    world.style.transition = animate ? "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+    renderCamera();
+    flightBtns.forEach(function (b) { b.classList.toggle("active", b.dataset.fly === key); });
+    if (animate) setTimeout(function () { world.style.transition = "none"; developVisiblePrints(); }, 680);
+  }
+
+  // Smooth inertia physics loop
+  (function loop() {
+    if (isDesktop() && !dragging && (Math.abs(vx) > 0.18 || Math.abs(vy) > 0.18)) {
       wx += vx; wy += vy;
       vx *= 0.91; vy *= 0.91;
-      renderWall();
+      renderCamera();
     }
-    requestAnimationFrame(wallLoop);
+    requestAnimationFrame(loop);
   })();
 
   vp.addEventListener("pointerdown", function (e) {
-    if (e.target.closest(".minimap, .wall-hud-left, .wall-pin, a")) return;
+    if (!isDesktop() || e.target.closest("a, button, .pin, .app-tile, .proof-slip-paper")) return;
     dragging = true;
     vx = 0; vy = 0;
     lastX = e.clientX; lastY = e.clientY;
@@ -1647,88 +1198,160 @@ dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); 
     var dx = e.clientX - lastX, dy = e.clientY - lastY;
     lastX = e.clientX; lastY = e.clientY;
     wx += dx; wy += dy;
-    vx = dx * 0.85; vy = dy * 0.85;
-    renderWall();
+    vx = dx * 0.86; vy = dy * 0.86;
+    renderCamera();
   });
   window.addEventListener("pointerup", function () { dragging = false; });
 
-  function setZoom(nextScale) {
-    scale = Math.max(0.45, Math.min(1.6, nextScale));
-    world.style.transition = "transform 0.22s ease";
-    renderWall();
-    setTimeout(function () { world.style.transition = "none"; }, 230);
-  }
   vp.addEventListener("wheel", function (e) {
+    if (!isDesktop()) return;
     e.preventDefault();
-    var delta = e.deltaY > 0 ? -0.08 : 0.08;
-    scale = Math.max(0.45, Math.min(1.6, scale + delta));
+    var prev = scale;
+    scale = Math.max(0.38, Math.min(1.5, scale + (e.deltaY > 0 ? -0.07 : 0.07)));
+    var ratio = scale / prev;
+    wx = e.clientX - (e.clientX - wx) * ratio;
+    wy = e.clientY - (e.clientY - wy) * ratio;
     world.style.transition = "none";
-    renderWall();
+    renderCamera();
   }, { passive: false });
 
-  document.getElementById("zoomIn").addEventListener("click", function () { playClick(600, 0.03); setZoom(scale + 0.15); });
-  document.getElementById("zoomOut").addEventListener("click", function () { playClick(420, 0.03); setZoom(scale - 0.15); });
-  document.getElementById("zoomReset").addEventListener("click", function () { playClick(520, 0.03); setZoom(1); });
+  function stepZoom(delta) {
+    var prev = scale;
+    scale = Math.max(0.38, Math.min(1.5, scale + delta));
+    var ratio = scale / prev;
+    wx = vp.clientWidth / 2 - (vp.clientWidth / 2 - wx) * ratio;
+    wy = vp.clientHeight / 2 - (vp.clientHeight / 2 - wy) * ratio;
+    world.style.transition = "transform 0.25s ease";
+    renderCamera();
+    setTimeout(function () { world.style.transition = "none"; }, 260);
+  }
+  document.getElementById("zoomIn").addEventListener("click", function () { clickSound(580, 0.03); stepZoom(0.16); });
+  document.getElementById("zoomOut").addEventListener("click", function () { clickSound(420, 0.03); stepZoom(-0.16); });
 
-  document.querySelectorAll("[data-fly]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      playClick(540, 0.04);
-      vx = 0; vy = 0;
-      var c = b.dataset.fly.split(",");
-      wx = -(+c[0]) * scale;
-      wy = -(+c[1]) * scale;
-      world.style.transition = "transform 0.55s cubic-bezier(0.22,1,0.36,1)";
-      renderWall();
-      setTimeout(function () { world.style.transition = "none"; }, 560);
+  flightBtns.forEach(function (b) {
+    b.addEventListener("click", function () { clickSound(500, 0.04); flyTo(b.dataset.fly, true); });
+  });
+
+  // Minimap click-to-jump
+  document.getElementById("radarScreen").addEventListener("click", function (e) {
+    var r = this.getBoundingClientRect();
+    var fx = (e.clientX - r.left) / r.width;
+    var fy = (e.clientY - r.top) / r.height;
+    vx = 0; vy = 0;
+    wx = vp.clientWidth / 2 - (fx * WORLD_W) * scale;
+    wy = vp.clientHeight / 2 - (fy * WORLD_H) * scale;
+    world.style.transition = "transform 0.45s cubic-bezier(0.22,1,0.36,1)";
+    renderCamera();
+    setTimeout(function () { world.style.transition = "none"; }, 460);
+  });
+
+  // Start locked on Center Studio Desk
+  window.addEventListener("load", function () { flyTo("center", false); });
+  window.addEventListener("resize", function () { if (isDesktop()) renderCamera(); });
+
+  // ---- 4. Tension-String Hover Highlighting ----
+  document.querySelectorAll("[data-chain-group]").forEach(function (el) {
+    var chain = el.getAttribute("data-chain-group");
+    el.addEventListener("mouseenter", function () {
+      document.querySelectorAll('.wire-path[data-chain="' + chain + '"]').forEach(function (w) { w.classList.add("lit"); });
+    });
+    el.addEventListener("mouseleave", function () {
+      document.querySelectorAll('.wire-path[data-chain="' + chain + '"]').forEach(function (w) { w.classList.remove("lit"); });
     });
   });
-  renderWall();
 
-  // ---- 5. MODE 04: KINETIC STREET ZINE (CLIP-PATH CUTS + KEYBOARD) ----
-  var spreads = [].slice.call(document.querySelectorAll("[data-zine]"));
-  var zCounter = document.getElementById("zineCounter");
-  var zIdx = 0;
-  function showZine(n) {
-    playClick(700, 0.03);
-    zIdx = (n + spreads.length) % spreads.length;
-    spreads.forEach(function (s, i) { s.classList.toggle("active", i === zIdx); });
-    zCounter.textContent = "ISSUE 01 // SPREAD 0" + (zIdx + 1) + " OF 0" + spreads.length + " · KEYS ← →";
+  // ---- 5. Darkroom Loupe (2.5x Circular Magnifier via Toggle or Hold Shift) ----
+  var loupe = document.getElementById("loupe");
+  var loupeBtn = document.getElementById("loupeBtn");
+  var loupeToggled = false, shiftHeld = false;
+
+  function isLoupeOn() { return (loupeToggled || shiftHeld) && isDesktop(); }
+  function syncLoupeState() {
+    var on = isLoupeOn();
+    vp.classList.toggle("loupe-active", on);
+    loupeBtn.classList.toggle("on", loupeToggled);
+    loupeBtn.setAttribute("aria-pressed", String(loupeToggled));
+    if (!on) loupe.classList.remove("show");
   }
-  document.getElementById("zinePrev").addEventListener("click", function () { showZine(zIdx - 1); });
-  document.getElementById("zineNext").addEventListener("click", function () { showZine(zIdx + 1); });
-  document.addEventListener("keydown", function (e) {
-    if (currentMode !== "zine" || document.querySelector("dialog[open]")) return;
-    if (e.key === "ArrowRight") showZine(zIdx + 1);
-    else if (e.key === "ArrowLeft") showZine(zIdx - 1);
+  loupeBtn.addEventListener("click", function () {
+    loupeToggled = !loupeToggled;
+    clickSound(660, 0.035);
+    syncLoupeState();
+  });
+  window.addEventListener("keydown", function (e) { if (e.key === "Shift") { shiftHeld = true; syncLoupeState(); } });
+  window.addEventListener("keyup", function (e) { if (e.key === "Shift") { shiftHeld = false; syncLoupeState(); } });
+
+  document.addEventListener("pointermove", function (e) {
+    if (!isLoupeOn()) return;
+    var pin = e.target.closest(".pin");
+    if (!pin) { loupe.classList.remove("show"); return; }
+    var img = pin.querySelector("img");
+    if (!img) return;
+    var r = img.getBoundingClientRect();
+    var px = (e.clientX - r.left) / r.width;
+    var py = (e.clientY - r.top) / r.height;
+    var zoom = 2.5;
+    loupe.style.left = e.clientX + "px";
+    loupe.style.top = e.clientY + "px";
+    loupe.style.backgroundImage = 'url("' + img.currentSrc + '")';
+    loupe.style.backgroundSize = (r.width * zoom) + "px " + (r.height * zoom) + "px";
+    loupe.style.backgroundPosition = (-(px * r.width * zoom - 105)) + "px " + (-(py * r.height * zoom - 105)) + "px";
+    loupe.classList.add("show");
   });
 
-  document.getElementById("tearTicketBtn").addEventListener("click", function () {
-    playClick(240, 0.09);
-    document.getElementById("ticketStub").classList.add("torn");
-    document.getElementById("ticketUnlocked").hidden = false;
+  // ---- 6. Print-Out Proof Slip ----
+  var slipTray = document.getElementById("proofSlipTray");
+  var slipBtn = document.getElementById("printSlipBtn");
+  slipBtn.addEventListener("click", function () {
+    var open = slipTray.classList.toggle("ejected");
+    slipBtn.textContent = open ? "Retract Slip ↑" : "Print Proof Slip ↓";
+    clickSound(open ? 280 : 480, 0.07);
   });
 
-  // ---- 6. Lightbox & Manila Clock ----
-  var lb = document.getElementById("lbModal");
+  // ---- 7. Lightbox & Live App Modals ----
+  var lbModal = document.getElementById("lbModal");
   var lbImg = document.getElementById("lbImg");
   var lbCap = document.getElementById("lbCap");
-  document.querySelectorAll("[data-lb]").forEach(function (el) {
-    el.addEventListener("click", function () {
-      playClick(600, 0.035);
-      var fb = el.dataset.fb;
+  document.querySelectorAll(".pin[data-lb]").forEach(function (pin) {
+    pin.addEventListener("click", function () {
+      if (isLoupeOn()) return;
+      clickSound(620, 0.035);
+      var fb = pin.dataset.fb;
       lbImg.onerror = function () { this.onerror = null; this.src = fb; };
-      lbImg.src = el.dataset.lb;
-      lbCap.textContent = el.dataset.cap;
-      lb.showModal();
+      lbImg.src = pin.dataset.lb;
+      lbCap.textContent = pin.dataset.cap;
+      lbModal.showModal();
     });
   });
-  document.getElementById("lbClose").addEventListener("click", function () { lb.close(); });
-  lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+  document.getElementById("lbClose").addEventListener("click", function () { lbModal.close(); });
+  lbModal.addEventListener("click", function (e) { if (e.target === lbModal) lbModal.close(); });
 
-  try {
-    var t = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Manila" }).format(new Date());
-    document.getElementById("osClock").textContent = "MANILA, PH · " + t;
-  } catch (e) {}
+  var appModal = document.getElementById("appModal");
+  var appIframe = document.getElementById("appIframe");
+  var appTitle = document.getElementById("appTitle");
+  var appNewTab = document.getElementById("appNewTab");
+  document.querySelectorAll(".app-tile[data-demo]").forEach(function (tile) {
+    tile.addEventListener("click", function () {
+      clickSound(520, 0.04);
+      appTitle.textContent = tile.dataset.title;
+      appNewTab.href = tile.dataset.demo;
+      appIframe.src = tile.dataset.demo;
+      appModal.showModal();
+    });
+  });
+  document.getElementById("appClose").addEventListener("click", function () { appModal.close(); });
+  appModal.addEventListener("close", function () { appIframe.src = ""; });
+  appModal.addEventListener("click", function (e) { if (e.target === appModal) appModal.close(); });
+
+  // ---- 8. Live Manila Clock ----
+  function tick() {
+    try {
+      var t = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Manila" }).format(new Date());
+      document.getElementById("manilaClock").textContent = "Manila, PH · " + t;
+    } catch (e) {}
+  }
+  tick();
+  setInterval(tick, 30000);
 })();
 </script>
 <script data-goatcounter="https://loomwell-ops.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
