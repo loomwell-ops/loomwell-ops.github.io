@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="kinetic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web Apps | Japhette Alec Pulido</title>
 <meta name="theme-color" content="#0c0e12">
+<script>(function(){var r=document.documentElement;var s=null;try{s=localStorage.getItem("loomwell-theme")}catch(e){}if(s!=="kinetic"&&s!=="swiss"&&s!=="liquid"){s="kinetic"}r.setAttribute("data-theme",s)})();</script>
 <meta name="description" content="Four custom web apps built by Japhette Alec Pulido: Content Calendar, Contacts & Pipeline CRM, Job Application Tracker, and USD/PHP Budget Tracker.">
 <link rel="canonical" href="https://loomwell-ops.github.io/projects.html">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <link rel="stylesheet" href="spatial.css">
 <style>
@@ -24,6 +25,8 @@
 }
 .app-card {
   background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: var(--s4);
@@ -40,6 +43,7 @@
 </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -47,28 +51,35 @@
   <div class="nav-inner">
     <a class="brand" href="index.html">Japhette Alec Pulido</a>
     <nav class="nav-tabs" aria-label="Primary">
-      <a href="social.html">Social</a>
+      <a href="social.html" target="_blank" rel="noopener">Social</a>
       <a href="design.html">Design</a>
       <a href="projects.html" aria-current="page">Web apps</a>
-      <a href="lookbook.html">Lookbook</a>
+      <a href="lookbook.html" target="_blank" rel="noopener">Lookbook</a>
     </nav>
-    <a class="btn-primary" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call</a>
+    <div class="nav-right">
+      <div class="theme-switch" role="group" aria-label="Switch visual theme">
+        <button type="button" data-set-theme="kinetic" aria-pressed="true">Kinetic</button>
+        <button type="button" data-set-theme="swiss" aria-pressed="false">Swiss</button>
+        <button type="button" data-set-theme="liquid" aria-pressed="false">Liquid</button>
+      </div>
+      <a class="btn-primary magnetic" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call</a>
+    </div>
   </div>
 </header>
 
 <main id="main" class="wrap">
-  <section class="page-hero fade">
-    <h1>Custom <span class="key">web apps</span> built for real workflows.</h1>
-    <p class="lead">Four tools I built and use myself to replace messy spreadsheets and keep client work moving.</p>
+  <section class="page-hero">
+    <h1><span class="reveal-mask"><span class="reveal-line">Custom <span class="key">web apps</span> built</span></span><span class="reveal-mask"><span class="reveal-line">for real workflows.</span></span></h1>
+    <p class="lead fade">Four tools I built and use myself to replace messy spreadsheets and keep client work moving.</p>
 
-    <div class="apps-grid">
+    <div class="apps-grid fade">
       <article class="app-card">
         <div>
           <h2>Content Calendar</h2>
           <p>Replaces scattered spreadsheets and email approvals with one shared calendar—cutting client sign-off from 3–4 days to under 24 hours.</p>
         </div>
         <div>
-          <a class="btn-primary" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-calendar-demo">Open live demo</a>
+          <a class="btn-primary magnetic" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-calendar-demo">Open live demo</a>
         </div>
       </article>
 
@@ -78,7 +89,7 @@
           <p>Stops warm leads from slipping through the cracks with a drag-and-drop 6-stage board and a dated notes timeline per contact.</p>
         </div>
         <div>
-          <a class="btn-primary" href="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-crm-demo">Open live demo</a>
+          <a class="btn-primary magnetic" href="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-crm-demo">Open live demo</a>
         </div>
       </article>
 
@@ -88,7 +99,7 @@
           <p>Keeps high-volume outreach organized with board and calendar views, follow-up reminders, and resume tailoring notes in one place.</p>
         </div>
         <div>
-          <a class="btn-primary" href="https://loomwell-ops.github.io/tracker/demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-tracker-demo">Open live demo</a>
+          <a class="btn-primary magnetic" href="https://loomwell-ops.github.io/tracker/demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-tracker-demo">Open live demo</a>
         </div>
       </article>
 
@@ -98,7 +109,7 @@
           <p>Solves dual-currency cash-flow tracking for remote workers paid in US dollars and spending in Philippine pesos, with 30-day forecasts and CSV export.</p>
         </div>
         <div>
-          <a class="btn-primary" href="https://loomwell-ops.github.io/budget/" target="_blank" rel="noopener" data-goatcounter-click="project-budget">Open live demo</a>
+          <a class="btn-primary magnetic" href="https://loomwell-ops.github.io/budget/" target="_blank" rel="noopener" data-goatcounter-click="project-budget">Open live demo</a>
         </div>
       </article>
     </div>
@@ -110,9 +121,9 @@
     <span>Japhette Alec Pulido · Manila, Philippines</span>
     <div class="footer-links">
       <a href="index.html">Home</a>
-      <a href="social.html">Social</a>
+      <a href="social.html" target="_blank" rel="noopener">Social</a>
       <a href="design.html">Design</a>
-      <a href="lookbook.html">Lookbook</a>
+      <a href="lookbook.html" target="_blank" rel="noopener">Lookbook</a>
     </div>
   </div>
 </footer>

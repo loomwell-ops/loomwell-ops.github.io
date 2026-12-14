@@ -1,63 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="kinetic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Social Media Work | Japhette Alec Pulido</title>
 <meta name="theme-color" content="#0c0e12">
+<script>(function(){var r=document.documentElement;var s=null;try{s=localStorage.getItem("loomwell-theme")}catch(e){}if(s!=="kinetic"&&s!=="swiss"&&s!=="liquid"){s="kinetic"}r.setAttribute("data-theme",s)})();</script>
 <meta name="description" content="Six strongest social campaigns, carousels, and art-directed covers by Japhette Alec Pulido, plus the content calendar that cut approval time to under 24 hours.">
 <link rel="canonical" href="https://loomwell-ops.github.io/social.html">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <link rel="stylesheet" href="spatial.css">
 <style>
 .page-hero { padding: var(--s8) 0 var(--s4); }
-
-/* Exhibition rhythm: 1 large feature, then a pair of 2 smaller pieces, repeat */
 .exhibition {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s8) var(--s4);
   margin-top: var(--s8);
 }
-.piece {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--s2);
-}
-.piece.large {
-  grid-column: 1 / -1;
-}
-.piece button {
-  all: unset;
-  cursor: zoom-in;
-  display: block;
-}
-.piece .img-frame {
-  aspect-ratio: 4 / 5;
-}
-.piece.large .img-frame {
-  aspect-ratio: 16 / 10;
-}
-.piece figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.piece figcaption strong {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  color: var(--ink);
-}
-.piece figcaption span {
-  font-size: 0.95rem;
-  color: var(--muted);
-}
+.piece { margin: 0; display: flex; flex-direction: column; gap: var(--s2); }
+.piece.large { grid-column: 1 / -1; }
+.piece button { all: unset; cursor: zoom-in; display: block; }
+.piece .img-frame { aspect-ratio: 4 / 5; }
+.piece.large .img-frame { aspect-ratio: 16 / 10; }
+.piece figcaption { display: flex; flex-direction: column; gap: 4px; }
+.piece figcaption strong { font-family: var(--font-display); font-size: 1.15rem; color: var(--ink); }
+.piece figcaption span { font-size: 0.95rem; color: var(--muted); }
 
 .impact-bar {
   display: grid;
@@ -67,6 +40,8 @@
 }
 .impact-item {
   background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: var(--s4);
@@ -75,7 +50,7 @@
   display: block;
   font-family: var(--font-display);
   font-size: 1.75rem;
-  color: var(--yellow);
+  color: var(--accent);
   margin-bottom: var(--s1);
 }
 .impact-item p { font-size: 0.95rem; }
@@ -104,6 +79,7 @@
 </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -114,19 +90,25 @@
       <a href="social.html" aria-current="page">Social</a>
       <a href="design.html">Design</a>
       <a href="projects.html">Web apps</a>
-      <a href="lookbook.html">Lookbook</a>
+      <a href="lookbook.html" target="_blank" rel="noopener">Lookbook</a>
     </nav>
-    <a class="btn-primary" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call</a>
+    <div class="nav-right">
+      <div class="theme-switch" role="group" aria-label="Switch visual theme">
+        <button type="button" data-set-theme="kinetic" aria-pressed="true">Kinetic</button>
+        <button type="button" data-set-theme="swiss" aria-pressed="false">Swiss</button>
+        <button type="button" data-set-theme="liquid" aria-pressed="false">Liquid</button>
+      </div>
+      <a class="btn-primary magnetic" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call</a>
+    </div>
   </div>
 </header>
 
 <main id="main" class="wrap">
-  <section class="page-hero fade">
-    <h1>Social campaigns built to <span class="key">stop the scroll</span> and drive action.</h1>
-    <p class="lead">Six strongest pieces from my work for 5 U.S. DHL Express partner stores (Jan – Oct 2026) and my sneaker-culture concept channel, Zapatos. Tap any image to enlarge.</p>
+  <section class="page-hero">
+    <h1><span class="reveal-mask"><span class="reveal-line">Social campaigns built to <span class="key">stop the scroll</span></span></span><span class="reveal-mask"><span class="reveal-line">and drive action.</span></span></h1>
+    <p class="lead fade">Six strongest pieces from my work for 5 U.S. DHL Express partner stores (Jan – Oct 2026) and my sneaker-culture concept channel, Zapatos. Tap any image to enlarge.</p>
 
-    <div class="exhibition">
-      <!-- 1. LARGE FEATURE -->
+    <div class="exhibition fade">
       <figure class="piece large">
         <button type="button" data-cursor="View" data-lightbox="work/lb/borders.jpg" data-fallback="borders.jpg" data-caption="Borders Are Just Lines on Paper — DHL Express client cover">
           <span class="img-frame">
@@ -139,7 +121,6 @@
         </figcaption>
       </figure>
 
-      <!-- 2 & 3. PAIR -->
       <figure class="piece">
         <button type="button" data-cursor="View" data-lightbox="work/lb/dont-blend-in.jpg" data-fallback="dont-blend-in.jpg" data-caption="Don't Blend In — DHL Express awareness cover">
           <span class="img-frame">
@@ -164,7 +145,6 @@
         </figcaption>
       </figure>
 
-      <!-- 4. LARGE FEATURE -->
       <figure class="piece large">
         <button type="button" data-cursor="View" data-lightbox="work/lb/one-roll.jpg" data-fallback="one-roll.jpg" data-caption="One Roll. 220+ Countries. — DHL Express shipping label cover">
           <span class="img-frame">
@@ -177,7 +157,6 @@
         </figcaption>
       </figure>
 
-      <!-- 5 & 6. PAIR -->
       <figure class="piece">
         <button type="button" data-cursor="View" data-lightbox="work/lb/carousel-hook.jpg" data-fallback="carousel-hook.jpg" data-caption="Storefront Conversion Carousel — DHL Express real store photos">
           <span class="img-frame">
@@ -246,7 +225,7 @@
       <a href="index.html">Home</a>
       <a href="design.html">Design</a>
       <a href="projects.html">Web apps</a>
-      <a href="lookbook.html">Lookbook</a>
+      <a href="lookbook.html" target="_blank" rel="noopener">Lookbook</a>
     </div>
   </div>
 </footer>

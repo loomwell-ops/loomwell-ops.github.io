@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="kinetic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design &amp; Brand Concepts | Japhette Alec Pulido</title>
 <meta name="theme-color" content="#0c0e12">
+<script>(function(){var r=document.documentElement;var s=null;try{s=localStorage.getItem("loomwell-theme")}catch(e){}if(s!=="kinetic"&&s!=="swiss"&&s!=="liquid"){s="kinetic"}r.setAttribute("data-theme",s)})();</script>
 <meta name="description" content="Curated logo, brand board, and application concepts for DR.PPF and Elusive Wraps by Japhette Alec Pulido.">
 <link rel="canonical" href="https://loomwell-ops.github.io/design.html">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <link rel="stylesheet" href="spatial.css">
 <style>
@@ -37,18 +38,9 @@
   margin-top: var(--s4);
 }
 .tile { margin: 0; display: flex; flex-direction: column; gap: var(--s1); }
-.tile button {
-  all: unset;
-  cursor: zoom-in;
-  display: block;
-}
-.tile .img-frame {
-  aspect-ratio: 16 / 10;
-  padding: var(--s1);
-}
-.tile .img-frame img {
-  object-fit: contain;
-}
+.tile button { all: unset; cursor: zoom-in; display: block; }
+.tile .img-frame { aspect-ratio: 16 / 10; padding: var(--s1); }
+.tile .img-frame img { object-fit: contain; }
 .tile figcaption { font-size: 0.9375rem; color: var(--muted); }
 .tile figcaption strong { color: var(--ink); font-weight: 600; }
 
@@ -58,6 +50,7 @@
 </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -65,22 +58,28 @@
   <div class="nav-inner">
     <a class="brand" href="index.html">Japhette Alec Pulido</a>
     <nav class="nav-tabs" aria-label="Primary">
-      <a href="social.html">Social</a>
+      <a href="social.html" target="_blank" rel="noopener">Social</a>
       <a href="design.html" aria-current="page">Design</a>
       <a href="projects.html">Web apps</a>
-      <a href="lookbook.html">Lookbook</a>
+      <a href="lookbook.html" target="_blank" rel="noopener">Lookbook</a>
     </nav>
-    <a class="btn-primary" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call</a>
+    <div class="nav-right">
+      <div class="theme-switch" role="group" aria-label="Switch visual theme">
+        <button type="button" data-set-theme="kinetic" aria-pressed="true">Kinetic</button>
+        <button type="button" data-set-theme="swiss" aria-pressed="false">Swiss</button>
+        <button type="button" data-set-theme="liquid" aria-pressed="false">Liquid</button>
+      </div>
+      <a class="btn-primary magnetic" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call</a>
+    </div>
   </div>
 </header>
 
 <main id="main" class="wrap">
-  <section class="page-hero fade">
-    <h1>Brand &amp; logo <span class="key">concepts</span> built from a brief.</h1>
-    <p class="lead">One primary logo, one brand board, and three applications per brand. All pieces below are AI-assisted concept studies for automotive wrap and PPF shops. Tap any image to enlarge.</p>
+  <section class="page-hero">
+    <h1><span class="reveal-mask"><span class="reveal-line">Brand &amp; logo <span class="key">concepts</span></span></span><span class="reveal-mask"><span class="reveal-line">built from a brief.</span></span></h1>
+    <p class="lead fade">One primary logo, one brand board, and three applications per brand. All pieces below are AI-assisted concept studies for automotive wrap and PPF shops. Tap any image to enlarge.</p>
   </section>
 
-  <!-- BRAND 1: DR.PPF -->
   <section class="section fade" id="drppf" aria-labelledby="h-drppf">
     <div class="brand-head">
       <h2 id="h-drppf" style="margin:0">DR.PPF</h2>
@@ -138,7 +137,6 @@
     </div>
   </section>
 
-  <!-- BRAND 2: ELUSIVE WRAPS -->
   <section class="section fade" id="elusive" aria-labelledby="h-elusive">
     <div class="brand-head">
       <h2 id="h-elusive" style="margin:0">Elusive Wraps</h2>
@@ -202,9 +200,9 @@
     <span>Japhette Alec Pulido · Manila, Philippines</span>
     <div class="footer-links">
       <a href="index.html">Home</a>
-      <a href="social.html">Social</a>
+      <a href="social.html" target="_blank" rel="noopener">Social</a>
       <a href="projects.html">Web apps</a>
-      <a href="lookbook.html">Lookbook</a>
+      <a href="lookbook.html" target="_blank" rel="noopener">Lookbook</a>
     </div>
   </div>
 </footer>

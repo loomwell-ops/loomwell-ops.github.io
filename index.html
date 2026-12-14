@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="kinetic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Japhette Alec Pulido — Social Campaigns &amp; Automated Systems</title>
 <meta name="theme-color" content="#0c0e12">
+<script>(function(){var r=document.documentElement;var s=null;try{s=localStorage.getItem("loomwell-theme")}catch(e){}if(s!=="kinetic"&&s!=="swiss"&&s!=="liquid"){s="kinetic"}r.setAttribute("data-theme",s)})();</script>
 <meta name="description" content="I create social campaigns and build follow-up systems that turn leads into booked calls. Based in Manila, working US hours.">
 <meta property="og:title" content="Japhette Alec Pulido — Loomwell Ops">
 <meta property="og:type" content="website">
@@ -17,29 +18,33 @@
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <link rel="stylesheet" href="spatial.css">
 <style>
+/* Monumental Editorial Hero */
 .hero { padding: var(--s8) 0; }
+.hero-headline {
+  margin-bottom: var(--s4);
+  max-width: 19ch;
+}
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
   gap: var(--s8);
-  align-items: stretch;
+  align-items: start;
 }
 .hero-copy {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: var(--s4);
+  padding-top: var(--s2);
 }
 .hero-intro {
   font-size: 1.2rem;
   line-height: 1.6;
   color: var(--muted);
-  max-width: 44ch;
-  margin-top: var(--s2);
+  max-width: 42ch;
 }
 .stats {
   display: grid;
@@ -64,11 +69,12 @@
   line-height: 1.4;
 }
 
-/* Quiet depth behind poster */
+/* Quiet chiaroscuro depth + subtle editorial overlap on desktop */
 .poster-wrap {
   position: relative;
   display: flex;
   flex-direction: column;
+  margin-top: -24px;
 }
 .poster-wrap::before {
   content: "";
@@ -76,8 +82,8 @@
   inset: -32px;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 45%, rgba(245, 197, 24, 0.09), rgba(255, 255, 255, 0.02) 48%, transparent 72%);
-  filter: blur(28px);
+  background: radial-gradient(circle at 50% 45%, var(--glow), transparent 72%);
+  filter: blur(32px);
 }
 .poster-frame {
   position: relative;
@@ -88,12 +94,10 @@
   background: var(--surface);
   display: flex;
   flex-direction: column;
-  flex: 1;
   cursor: pointer;
 }
 .poster-media {
-  flex: 1;
-  min-height: 440px;
+  aspect-ratio: 4 / 5;
   max-height: 580px;
   overflow: hidden;
 }
@@ -102,11 +106,9 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.poster-frame:hover .poster-media img {
-  transform: scale(1.03);
-}
+.poster-frame:hover .poster-media img { transform: scale(1.03); }
 .poster-bar {
   display: flex;
   align-items: center;
@@ -121,19 +123,19 @@
 .poster-nav { display: flex; gap: var(--s1); }
 .poster-nav button {
   appearance: none;
-  border: 0;
-  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--line);
+  background: transparent;
   color: var(--ink);
   width: 36px;
   height: 36px;
   border-radius: var(--radius);
   font-size: 1rem;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: border-color 0.2s ease;
 }
-.poster-nav button:hover { background: rgba(255, 255, 255, 0.14); }
+.poster-nav button:hover { border-color: var(--accent); }
 
-/* Large open editorial testimonials — NO card boxes */
+/* Large Open Editorial Testimonials (No Card Boxes) */
 .testimonials-section {
   padding: var(--s8) 0;
   border-top: 1px solid var(--line);
@@ -146,7 +148,6 @@
 }
 .quote-editorial {
   margin: 0;
-  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -166,29 +167,48 @@
   color: var(--muted);
 }
 
-/* Selected Client Work — uniform 4:3 image frames */
-.work-split {
+/* Asymmetrical 65/35 Editorial Spreads with Oversized Faint Numerals */
+.spreads {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s8);
+  margin-top: var(--s8);
+}
+.spread {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s4);
-  margin-top: var(--s4);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--s8);
+  align-items: center;
 }
-.work-card {
+.spread.reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+}
+.spread.reverse .spread-media { order: 2; }
+.spread-media .img-frame {
+  aspect-ratio: 16 / 11;
+}
+.spread-copy {
   display: flex;
   flex-direction: column;
   gap: var(--s2);
+  position: relative;
 }
-.work-card .img-frame {
-  aspect-ratio: 4 / 3;
+.spread-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 4.5rem;
+  line-height: 0.85;
+  color: var(--line-strong);
+  margin-bottom: var(--s1);
+  user-select: none;
 }
-.work-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s2);
-  flex: 1;
-  padding-top: var(--s1);
+.spread-copy h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
 }
-.work-card-body p { font-size: 1rem; }
+.spread-copy p {
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
 
 /* Services */
 .tiers {
@@ -199,6 +219,8 @@
 }
 .tier {
   background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: var(--s4);
@@ -233,18 +255,21 @@
 @media (max-width: 58rem) {
   .hero-grid,
   .quotes-open,
-  .work-split,
+  .spread,
+  .spread.reverse,
   .tiers,
   .contact-box {
     grid-template-columns: 1fr;
     gap: var(--s4);
   }
+  .spread.reverse .spread-media { order: 0; }
+  .poster-wrap { margin-top: 0; }
   .stats { grid-template-columns: 1fr; gap: var(--s2); }
-  .poster-media { max-height: 460px; min-height: 360px; }
 }
 </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -252,25 +277,35 @@
   <div class="nav-inner">
     <a class="brand" href="index.html">Japhette Alec Pulido</a>
     <nav class="nav-tabs" aria-label="Primary">
-      <a href="social.html">Social</a>
+      <a href="social.html" target="_blank" rel="noopener">Social</a>
       <a href="design.html">Design</a>
       <a href="projects.html">Web apps</a>
-      <a href="lookbook.html">Lookbook</a>
+      <a href="lookbook.html" target="_blank" rel="noopener">Lookbook</a>
     </nav>
-    <a class="btn-primary" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="nav-book">Book a call</a>
+    <div class="nav-right">
+      <div class="theme-switch" role="group" aria-label="Switch visual theme">
+        <button type="button" data-set-theme="kinetic" aria-pressed="true">Kinetic</button>
+        <button type="button" data-set-theme="swiss" aria-pressed="false">Swiss</button>
+        <button type="button" data-set-theme="liquid" aria-pressed="false">Liquid</button>
+      </div>
+      <a class="btn-primary magnetic" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="nav-book">Book a call</a>
+    </div>
   </div>
 </header>
 
 <main id="main" class="wrap">
 
-  <!-- 1. FIRST SCREEN -->
-  <section class="hero fade">
-    <div class="hero-grid">
+  <!-- 1. MONUMENTAL EDITORIAL HERO -->
+  <section class="hero">
+    <h1 class="hero-headline">
+      <span class="reveal-mask"><span class="reveal-line">Social campaigns and</span></span>
+      <span class="reveal-mask"><span class="reveal-line"><span class="key">automated systems</span> that</span></span>
+      <span class="reveal-mask"><span class="reveal-line">turn leads into booked calls.</span></span>
+    </h1>
+
+    <div class="hero-grid fade">
       <div class="hero-copy">
-        <div>
-          <h1>Social campaigns and <span class="key">automated systems</span> that turn leads into booked calls.</h1>
-          <p class="hero-intro">I create social campaigns and build follow-up systems that turn leads into booked calls. Based in Manila, working US business hours.</p>
-        </div>
+        <p class="hero-intro">I create social campaigns and build follow-up systems that turn leads into booked calls. Based in Manila, working US business hours.</p>
 
         <div class="stats" aria-label="Key results">
           <div>
@@ -288,7 +323,7 @@
         </div>
 
         <div class="actions">
-          <a class="btn-primary" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="hero-book">Book a call</a>
+          <a class="btn-primary magnetic" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="hero-book">Book a call</a>
           <a class="plain-link" href="resume.pdf" target="_blank" rel="noopener" data-goatcounter-click="resume-download">Resume (PDF)</a>
         </div>
       </div>
@@ -325,34 +360,40 @@
     </div>
   </section>
 
-  <!-- 3. SELECTED CLIENT WORK -->
+  <!-- 3. ASYMMETRICAL 65/35 EDITORIAL SPREADS -->
   <section class="section fade" aria-labelledby="h-work">
     <h2 id="h-work">Selected client work</h2>
     <p class="lead">Creative direction paired with the operational systems that keep campaigns and follow-up running on time.</p>
 
-    <div class="work-split">
-      <article class="work-card">
-        <a href="social.html" class="img-frame" data-cursor="View">
-          <img src="work/lb/dont-blend-in.jpg" onerror="this.onerror=null;this.src='dont-blend-in.jpg'" width="720" height="893" loading="lazy" alt="DHL Express campaign cover: Don't Blend In">
-        </a>
-        <div class="work-card-body">
+    <div class="spreads">
+      <article class="spread">
+        <div class="spread-media">
+          <a href="social.html" target="_blank" rel="noopener" class="img-frame" data-cursor="View">
+            <img src="work/lb/dont-blend-in.jpg" onerror="this.onerror=null;this.src='dont-blend-in.jpg'" width="720" height="893" loading="lazy" alt="DHL Express campaign cover: Don't Blend In">
+          </a>
+        </div>
+        <div class="spread-copy">
+          <span class="spread-num" aria-hidden="true">01</span>
           <h3>DHL Express Partner Stores (Jan – Oct 2026)</h3>
           <p>Created local social campaigns, ad covers, and store operations checklists for 5 U.S. DHL Express partner stores across Utah, Colorado, California, and Washington. Replaced generic templates with one-subject editorial covers and built a custom content calendar that cut approval time from 3–4 days to under 24 hours.</p>
-          <div class="actions" style="margin-top:auto">
-            <a class="plain-link" href="social.html">See social campaigns</a>
-            <a class="plain-link" href="lookbook.html">Open lookbook</a>
+          <div class="actions">
+            <a class="plain-link" href="social.html" target="_blank" rel="noopener">See social campaigns</a>
+            <a class="plain-link" href="lookbook.html" target="_blank" rel="noopener">Open lookbook</a>
           </div>
         </div>
       </article>
 
-      <article class="work-card">
-        <a href="sample-weekly-report.pdf" target="_blank" rel="noopener" class="img-frame" data-cursor="PDF">
-          <img src="report.jpg" width="512" height="663" loading="lazy" alt="Weekly Performance Report sample for a fitness studio">
-        </a>
-        <div class="work-card-body">
+      <article class="spread reverse">
+        <div class="spread-media">
+          <a href="sample-weekly-report.pdf" target="_blank" rel="noopener" class="img-frame" data-cursor="PDF">
+            <img src="report.jpg" width="512" height="663" loading="lazy" alt="Weekly Performance Report sample for a fitness studio">
+          </a>
+        </div>
+        <div class="spread-copy">
+          <span class="spread-num" aria-hidden="true">02</span>
           <h3>Fit Body Boot Camp (Sep 2023 – Dec 2025)</h3>
           <p>Built GoHighLevel lead pipelines, instant SMS/email replies, missed-call text-back, and no-show rebooking flows. Managed roughly 100 calls a day, booked about 50 gym appointments a month (~90% of quota), and delivered weekly conversion reports.</p>
-          <div class="actions" style="margin-top:auto">
+          <div class="actions">
             <a class="plain-link" href="sample-weekly-report.pdf" target="_blank" rel="noopener">Sample weekly report (PDF)</a>
             <a class="plain-link" href="5-follow-up-automations.pdf" target="_blank" rel="noopener">5 follow-up automations (PDF)</a>
           </div>
@@ -393,7 +434,7 @@
         <h2 id="h-contact">Ready to fix your follow-up or social feed?</h2>
         <p style="margin-bottom:var(--s4);max-width:54ch">Tell me how leads reach you today and I will tell you what I would fix first. Calls available Monday to Friday, 4–8 pm Pacific. Replies within one business day.</p>
         <div class="actions">
-          <a class="btn-primary" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="footer-book">Book a call</a>
+          <a class="btn-primary magnetic" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="footer-book">Book a call</a>
           <a class="plain-link" href="mailto:loomwellops@gmail.com">loomwellops@gmail.com</a>
           <a class="plain-link" href="https://www.linkedin.com/in/japhette-alec-pulido/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="plain-link" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
@@ -408,10 +449,10 @@
   <div class="wrap footer-inner">
     <span>Japhette Alec Pulido · Manila, Philippines</span>
     <div class="footer-links">
-      <a href="social.html">Social</a>
+      <a href="social.html" target="_blank" rel="noopener">Social</a>
       <a href="design.html">Design</a>
       <a href="projects.html">Web apps</a>
-      <a href="lookbook.html">Lookbook</a>
+      <a href="lookbook.html" target="_blank" rel="noopener">Lookbook</a>
       <a href="services-and-rates.pdf" target="_blank" rel="noopener">Services sheet</a>
     </div>
   </div>
