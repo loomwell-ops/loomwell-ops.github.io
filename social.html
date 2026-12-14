@@ -1,201 +1,267 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="kinetic">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Social Media Manager | Japhette Alec Pulido — Loomwell Ops</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Media Work | Japhette Alec Pulido</title>
 <meta name="theme-color" content="#0c0e12">
-<script>(function(){var r=document.documentElement;r.className+=" js";var s=null;try{s=localStorage.getItem("loomwell-theme")}catch(e){}if(s!=="kinetic"&&s!=="swiss"&&s!=="liquid"){s="kinetic"}r.setAttribute("data-theme",s)})();</script>
-<meta name="description" content="Social media manager for local businesses. Carousels, short video, art-directed covers and the content calendar behind them. Philippines-based, US hours.">
+<meta name="description" content="Six strongest social campaigns, carousels, and art-directed covers by Japhette Alec Pulido, plus the content calendar that cut approval time to under 24 hours.">
 <link rel="canonical" href="https://loomwell-ops.github.io/social.html">
-<meta property="og:title" content="Social Media Manager | Japhette Alec Pulido">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://loomwell-ops.github.io/social.html">
-<meta property="og:description" content="Carousels, short video, art-directed covers and the content calendar behind them. Philippines-based, US hours.">
-<meta property="og:image" content="https://loomwell-ops.github.io/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <link rel="stylesheet" href="spatial.css">
 <style>
-.social-hero { padding: 2.5rem 0 1.5rem; }
-.hero-p { max-width: 54ch; margin: 1.1rem 0 1.5rem; color: var(--muted); }
-.stats { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem; }
-.stats li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); padding: 1rem; }
-.stats b { display: block; font-family: var(--font-display); font-size: 1.8rem; line-height: 1.1; color: var(--accent); }
-.stats span { font-size: 0.9rem; color: var(--muted); }
-.covers { columns: 4 15rem; column-gap: 1rem; }
-.covers figure { margin: 0 0 1.25rem; break-inside: avoid; }
-.covers a { display: block; border-radius: var(--r2); overflow: hidden; border: 1px solid var(--line); transition: transform 0.2s ease, border-color 0.2s ease; }
-.covers a:hover { transform: translateY(-3px); border-color: var(--accent); }
-.covers img { display: block; width: 100%; height: auto; }
-.covers figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.45; }
-.covers figcaption b { color: var(--ink); font-weight: 600; display: block; }
-.feeds { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
-.card { padding: 1.4rem; }
-.card p { color: var(--muted); margin: 0.5rem 0 1rem; font-size: 0.95rem; }
-.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-.thumbs img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r2); border: 1px solid var(--line); display: block; }
-.vids { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 18rem)); justify-content: start; }
+.page-hero { padding: var(--s8) 0 var(--s4); }
+
+/* Exhibition rhythm: 1 large feature, then a pair of 2 smaller pieces, repeat */
+.exhibition {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s8) var(--s4);
+  margin-top: var(--s8);
+}
+.piece {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.piece.large {
+  grid-column: 1 / -1;
+}
+.piece button {
+  all: unset;
+  cursor: zoom-in;
+  display: block;
+}
+.piece .img-frame {
+  aspect-ratio: 4 / 5;
+}
+.piece.large .img-frame {
+  aspect-ratio: 16 / 10;
+}
+.piece figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.piece figcaption strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.piece figcaption span {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.impact-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4);
+  margin-top: var(--s4);
+}
+.impact-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--s4);
+}
+.impact-item b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--yellow);
+  margin-bottom: var(--s1);
+}
+.impact-item p { font-size: 0.95rem; }
+
+.vids {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 320px));
+  gap: var(--s4);
+  margin-top: var(--s4);
+}
 .vids figure { margin: 0; }
-.vids video { width: 100%; aspect-ratio: 9 / 16; object-fit: contain; background: #000; border-radius: var(--r2); display: block; border: 1px solid var(--line); }
-.vids figcaption { font-size: 0.84rem; color: var(--muted); margin-top: 0.4rem; font-family: var(--font-mono); }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); counter-reset: s; }
-.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); padding: 1.15rem; }
-.steps li::before { content: "0" counter(s); display: inline-block; font-family: var(--font-mono); font-weight: 700; font-size: 0.8rem; color: var(--accent); margin-bottom: 0.45rem; }
-.steps b { display: block; font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 0.25rem; }
-.steps span { font-size: 0.92rem; color: var(--muted); }
-.quotes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
-.quotes blockquote { margin: 0; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--r2); padding: 1.25rem; }
-.quotes p { margin: 0 0 0.75rem; color: var(--ink); }
-.quotes cite { font-style: normal; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
-.job { display: grid; grid-template-columns: 11rem 1fr; gap: 0.4rem 2rem; padding: 1.15rem 0; border-top: 1px solid var(--line); }
-.job time { color: var(--accent); font-size: 0.82rem; }
-.job p { margin: 0.2rem 0 0; color: var(--muted); }
-.band { margin-top: 3.5rem; padding: 2.25rem 1.5rem; border-radius: var(--r1); background: var(--surface); border: 1px solid var(--line-strong); text-align: center; }
-.band p { color: var(--muted); margin: 0.5rem auto 1.25rem; max-width: 48ch; }
-.band .btns { justify-content: center; }
-footer.wrap { margin-top: 2.5rem; padding: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
-@media (max-width: 40rem) {
-  .job { grid-template-columns: 1fr; }
-  .covers { columns: 2 9rem; column-gap: 0.75rem; }
+.vids video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: #000;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  display: block;
+}
+.vids figcaption { margin-top: var(--s1); font-size: 0.9375rem; color: var(--muted); }
+
+@media (max-width: 48rem) {
+  .exhibition, .impact-bar, .vids { grid-template-columns: 1fr; gap: var(--s4); }
+  .piece.large .img-frame { aspect-ratio: 4 / 5; }
 }
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav class="site-nav" aria-label="Primary">
+<header class="site-nav">
   <div class="nav-inner">
-    <a class="brand" href="index.html"><span class="brand-mark">JP</span><span>Japhette Alec Pulido</span></a>
-    <div class="nav-links">
-      <a href="index.html">Portfolio</a>
-      <a href="lookbook.html">Lookbook</a>
-      <a href="design.html">Design work</a>
+    <a class="brand" href="index.html">Japhette Alec Pulido</a>
+    <nav class="nav-tabs" aria-label="Primary">
+      <a href="social.html" aria-current="page">Social</a>
+      <a href="design.html">Design</a>
       <a href="projects.html">Web apps</a>
-      <div class="theme-switch" role="group" aria-label="Switch visual theme">
-        <button type="button" data-set-theme="kinetic" aria-pressed="true">Kinetic</button>
-        <button type="button" data-set-theme="swiss" aria-pressed="false">Swiss</button>
-        <button type="button" data-set-theme="liquid" aria-pressed="false">Liquid</button>
-      </div>
-      <a class="cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="social-nav-book">Book a call</a>
-    </div>
+      <a href="lookbook.html">Lookbook</a>
+    </nav>
+    <a class="btn-primary" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call</a>
   </div>
-</nav>
-
-<header class="wrap social-hero">
-  <span class="eyebrow">Open to Social Media Manager roles · Manila (PHT) · works US hours</span>
-  <h1>Social media that <span class="grad">gets people to act.</span></h1>
-  <p class="hero-p">I plan, design and publish social content for local businesses: carousels, short video and art-directed covers, plus the content calendar and approvals that keep it on schedule.</p>
-  <div class="btns">
-    <a class="btn main" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="social-hero-book">Book a call ↗</a>
-    <a class="btn alt" href="lookbook.html" data-goatcounter-click="social-hero-lookbook">View the lookbook</a>
-    <a class="btn" href="lookbook.pdf" target="_blank" rel="noopener" data-goatcounter-click="social-hero-pdf">Lookbook (PDF)</a>
-  </div>
-  <ul class="stats" aria-label="Scope at a glance">
-    <li><b>5 stores</b><span>social content made for each store’s market, across 4 states</span></li>
-    <li><b>5 platforms</b><span>Instagram, Facebook, LinkedIn, TikTok, Google Business, in one calendar I built</span></li>
-    <li><b>3 years</b><span>supporting US-based clients remotely</span></li>
-    <li><b>$1/day</b><span>the test budget I size creative for before spending more</span></li>
-  </ul>
 </header>
 
-<main id="main" class="wrap" tabindex="-1">
-  <section id="campaigns" aria-labelledby="h-campaigns">
-    <h2 id="h-campaigns">Campaign work</h2>
-    <p class="lead">One object, one short line, a lot of empty space. These covers and carousels were made for DHL Express Service Points, plus concept studies. Tap any image to see it in the lookbook.</p>
-    <div class="covers">
-      <figure><a href="lookbook.html#p03" data-goatcounter-click="social-cover-borders"><img src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" width="720" height="894" alt="Borders Are Just Lines on Paper" loading="lazy"></a><figcaption><b>Borders Are Just Lines on Paper.</b>Art cover for five DHL hubs.<br><span class="tag">Client work · AI-assisted</span></figcaption></figure>
-      <figure><a href="lookbook.html#p04" data-goatcounter-click="social-cover-blend"><img src="work/lb/dont-blend-in.jpg" onerror="this.onerror=null;this.src='dont-blend-in.jpg'" width="720" height="893" alt="Don’t Blend In" loading="lazy"></a><figcaption><b>Don’t Blend In.</b>Awareness post, no promo code.<br><span class="tag">Client work · AI-assisted</span></figcaption></figure>
-      <figure><a href="lookbook.html#p06" data-goatcounter-click="social-cover-ads"><img src="work/lb/stop-reading-ads.jpg" onerror="this.onerror=null;this.src='stop-reading-ads.jpg'" width="720" height="893" alt="Stop Reading Ads. Send the Box." loading="lazy"></a><figcaption><b>Stop Reading Ads. Send the Box.</b>A pattern-interrupt for people who tune out ads.<br><span class="tag">Client work · AI-assisted</span></figcaption></figure>
-      <figure><a href="lookbook.html#p06" data-goatcounter-click="social-cover-roll"><img src="work/lb/one-roll.jpg" onerror="this.onerror=null;this.src='one-roll.jpg'" width="720" height="893" alt="One Roll. 220+ Countries." loading="lazy"></a><figcaption><b>One Roll. 220+ Countries.</b>City codes say “worldwide” without a headline.<br><span class="tag">Client work · AI-assisted</span></figcaption></figure>
-      <figure><a href="lookbook.html#p07" data-goatcounter-click="social-carousel-hook"><img src="work/lb/carousel-hook.jpg" onerror="this.onerror=null;this.src='carousel-hook.jpg'" width="720" height="895" alt="Fast and Furious swipe hook" loading="lazy"></a><figcaption><b>Storefront carousel hook.</b>Slide 1 of a conversion carousel.<br><span class="tag">Client work · real store photos</span></figcaption></figure>
-      <figure><a href="lookbook.html#p08" data-goatcounter-click="social-carousel-holiday"><img src="work/lb/holiday-payoff.jpg" onerror="this.onerror=null;this.src='holiday-payoff.jpg'" width="720" height="720" alt="Q4 holiday tear reveal" loading="lazy"></a><figcaption><b>Q4 holiday tear reveal.</b>Seven slides, each tearing the paper open a little more.<br><span class="tag">Client work · AI-assisted</span></figcaption></figure>
-      <figure><a href="lookbook.html#p11" data-goatcounter-click="social-spec-snip"><img src="work/lb/snip-it.jpg" onerror="this.onerror=null;this.src='snip-it.jpg'" width="720" height="894" alt="Snip It. I Dare You." loading="lazy"></a><figcaption><b>Snip It. I Dare You.</b>A comment trigger built on a sneaker debate.<br><span class="tag spec">Spec concept · AI-assisted</span></figcaption></figure>
-      <figure><a href="lookbook.html#p14" data-goatcounter-click="social-spec-4am"><img src="work/lb/4am-delivery.jpg" onerror="this.onerror=null;this.src='4am-delivery.jpg'" width="720" height="893" alt="4:00 AM Delivery." loading="lazy"></a><figcaption><b>4:00 AM Delivery.</b>Streetwear meets JDM car culture.<br><span class="tag spec">Spec concept · AI-assisted</span></figcaption></figure>
-    </div>
-    <div class="btns" style="margin-top:1.25rem">
-      <a class="btn main" href="lookbook.html" data-goatcounter-click="social-more-lookbook">Open the full lookbook</a>
-      <a class="btn" href="index.html">Back to portfolio</a>
+<main id="main" class="wrap">
+  <section class="page-hero fade">
+    <h1>Social campaigns built to <span class="key">stop the scroll</span> and drive action.</h1>
+    <p class="lead">Six strongest pieces from my work for 5 U.S. DHL Express partner stores (Jan – Oct 2026) and my sneaker-culture concept channel, Zapatos. Tap any image to enlarge.</p>
+
+    <div class="exhibition">
+      <!-- 1. LARGE FEATURE -->
+      <figure class="piece large">
+        <button type="button" data-cursor="View" data-lightbox="work/lb/borders.jpg" data-fallback="borders.jpg" data-caption="Borders Are Just Lines on Paper — DHL Express client cover">
+          <span class="img-frame">
+            <img src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" width="720" height="894" fetchpriority="high" alt="Borders Are Just Lines on Paper">
+          </span>
+        </button>
+        <figcaption>
+          <strong>Borders Are Just Lines on Paper.</strong>
+          <span>Client work · Editorial cover for 5 U.S. DHL Express hubs.</span>
+        </figcaption>
+      </figure>
+
+      <!-- 2 & 3. PAIR -->
+      <figure class="piece">
+        <button type="button" data-cursor="View" data-lightbox="work/lb/dont-blend-in.jpg" data-fallback="dont-blend-in.jpg" data-caption="Don't Blend In — DHL Express awareness cover">
+          <span class="img-frame">
+            <img src="work/lb/dont-blend-in.jpg" onerror="this.onerror=null;this.src='dont-blend-in.jpg'" width="720" height="893" loading="lazy" alt="Don't Blend In">
+          </span>
+        </button>
+        <figcaption>
+          <strong>Don’t Blend In.</strong>
+          <span>Client work · High-contrast awareness cover, no promo codes.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="piece">
+        <button type="button" data-cursor="View" data-lightbox="work/lb/stop-reading-ads.jpg" data-fallback="stop-reading-ads.jpg" data-caption="Stop Reading Ads. Send the Box. — DHL Express pattern interrupt">
+          <span class="img-frame">
+            <img src="work/lb/stop-reading-ads.jpg" onerror="this.onerror=null;this.src='stop-reading-ads.jpg'" width="720" height="893" loading="lazy" alt="Stop Reading Ads. Send the Box.">
+          </span>
+        </button>
+        <figcaption>
+          <strong>Stop Reading Ads. Send the Box.</strong>
+          <span>Client work · Pattern-interrupt poster for local reach tests.</span>
+        </figcaption>
+      </figure>
+
+      <!-- 4. LARGE FEATURE -->
+      <figure class="piece large">
+        <button type="button" data-cursor="View" data-lightbox="work/lb/one-roll.jpg" data-fallback="one-roll.jpg" data-caption="One Roll. 220+ Countries. — DHL Express shipping label cover">
+          <span class="img-frame">
+            <img src="work/lb/one-roll.jpg" onerror="this.onerror=null;this.src='one-roll.jpg'" width="720" height="893" loading="lazy" alt="One Roll. 220+ Countries.">
+          </span>
+        </button>
+        <figcaption>
+          <strong>One Roll. 220+ Countries.</strong>
+          <span>Client work · City codes tell the international story visually.</span>
+        </figcaption>
+      </figure>
+
+      <!-- 5 & 6. PAIR -->
+      <figure class="piece">
+        <button type="button" data-cursor="View" data-lightbox="work/lb/carousel-hook.jpg" data-fallback="carousel-hook.jpg" data-caption="Storefront Conversion Carousel — DHL Express real store photos">
+          <span class="img-frame">
+            <img src="work/lb/carousel-hook.jpg" onerror="this.onerror=null;this.src='carousel-hook.jpg'" width="720" height="895" loading="lazy" alt="Fast and Furious swipe hook">
+          </span>
+        </button>
+        <figcaption>
+          <strong>Storefront conversion carousel.</strong>
+          <span>Client work · Real counter staff and vans answering shipping objections.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="piece">
+        <button type="button" data-cursor="View" data-lightbox="work/lb/4am-delivery.jpg" data-fallback="4am-delivery.jpg" data-caption="4:00 AM Delivery — Zapatos concept study">
+          <span class="img-frame">
+            <img src="work/lb/4am-delivery.jpg" onerror="this.onerror=null;this.src='4am-delivery.jpg'" width="720" height="893" loading="lazy" alt="4:00 AM Delivery">
+          </span>
+        </button>
+        <figcaption>
+          <strong>4:00 AM Delivery.</strong>
+          <span>Concept · Streetwear meets JDM car culture for Zapatos.</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="feeds" aria-labelledby="h-feeds">
-    <h2 id="h-feeds">Client feeds</h2>
-    <p class="lead">Day-to-day posts for four different kinds of account: a local shipping store, a B2B consulting brand, a gym and my own sneaker culture channel.</p>
-    <div class="feeds">
-      <article class="card"><h3>DHL Express Partner Shop</h3><p>Facebook and Instagram posts, carousels and short videos for locations in four states.</p><div class="thumbs"><img src="work/t/dhl-05.jpg" alt="DHL carousel" loading="lazy"><img src="work/t/dhl-07.jpg" alt="DHL Express department" loading="lazy"><img src="work/t/dhl-14.jpg" alt="DHL Ready when you are" loading="lazy"></div></article>
-      <article class="card"><h3>Ship Utah Consulting</h3><p>Instagram posts and carousels for a B2B consulting brand, including the “Signs of Chaos” series.</p><div class="thumbs"><img src="work/t/shiputah-36.jpg" alt="Client testimonial" loading="lazy"><img src="work/t/shiputah-37.jpg" alt="Signs of Chaos" loading="lazy"><img src="work/t/shiputah-38.jpg" alt="Sign 1" loading="lazy"></div></article>
-      <article class="card"><h3>Fit Body Boot Camp</h3><p>Ads and posts for a gym: offers, community posts and a weekly “Bring a Friend Friday.”</p><div class="thumbs"><img src="work/t/fbbc-40.jpg" alt="30 minutes real results" loading="lazy"><img src="work/t/fbbc-41.jpg" alt="Join Fit Body" loading="lazy"><img src="work/t/fbbc-42.jpg" alt="Bring a Friend Friday" loading="lazy"></div></article>
-      <article class="card"><h3>Zapatos</h3><p>Sneaker-culture &amp; street-style editorial channel I direct to showcase Loomwell Ops creative direction.</p><div class="thumbs"><img src="work/t/zap-51.jpg" alt="AE86 Tofu Shop Edition" loading="lazy"><img src="work/t/zap-52.jpg" alt="Patchwork Low" loading="lazy"><img src="work/t/zap-55.jpg" alt="New arrivals" loading="lazy"></div></article>
+  <section class="section fade" aria-labelledby="h-impact">
+    <h2 id="h-impact">Workflow &amp; approval impact</h2>
+    <p class="lead">Good creative stalls when approvals live in scattered spreadsheets and email threads. I built my own publishing calendar to fix it.</p>
+    <div class="impact-bar">
+      <div class="impact-item">
+        <b>3–4 days → &lt;24h</b>
+        <p>Client post approval time after moving from Google Sheets and email to my custom Content Calendar.</p>
+      </div>
+      <div class="impact-item">
+        <b>5 U.S. hubs</b>
+        <p>Created localized campaigns for DHL Express partner stores in Utah, Colorado, California, and Washington.</p>
+      </div>
+      <div class="impact-item">
+        <b>5 platforms</b>
+        <p>Instagram, Facebook, LinkedIn, TikTok, and Google Business scheduled from one place.</p>
+      </div>
     </div>
   </section>
 
-  <section id="video" aria-labelledby="h-video">
+  <section class="section fade" aria-labelledby="h-video">
     <h2 id="h-video">Short video</h2>
-    <p class="lead">Vertical video for Reels and TikTok, shot and edited for a store account.</p>
+    <p class="lead">Vertical 9:16 Reels edited for the DHL Express partner stores.</p>
     <div class="vids">
-      <figure><video controls playsinline preload="none" poster="work/t/dhl-31.jpg"><source src="work/dhl-31.mp4" type="video/mp4"></video><figcaption>DHL partner shop · 9:16</figcaption></figure>
-      <figure><video controls playsinline preload="none" poster="work/t/dhl-32.jpg"><source src="work/dhl-32.mp4" type="video/mp4"></video><figcaption>DHL partner shop · 9:16</figcaption></figure>
+      <figure>
+        <video controls playsinline preload="none" poster="work/t/dhl-31.jpg"><source src="work/dhl-31.mp4" type="video/mp4"></video>
+        <figcaption>Packing peanuts slow motion · 9:16</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="none" poster="work/t/dhl-32.jpg"><source src="work/dhl-32.mp4" type="video/mp4"></video>
+        <figcaption>Store montage · 9:16</figcaption>
+      </figure>
     </div>
   </section>
-
-  <section id="process" aria-labelledby="h-process">
-    <h2 id="h-process">How I run an account</h2>
-    <p class="lead">A simple loop so nothing gets lost between an idea and a published post.</p>
-    <ol class="steps">
-      <li><b>Brief</b><span>Who needs to walk in, buy or book, and what stops them today.</span></li>
-      <li><b>Concept</b><span>One idea, one short line. AI for scene exploration, type and layout set by hand.</span></li>
-      <li><b>Plan</b><span>Posts go on my content calendar, with previews and client approval in one place.</span></li>
-      <li><b>Test</b><span>Covers are sized for small $1/day Meta tests to find the hook before real spend.</span></li>
-      <li><b>Report</b><span>Weekly and monthly reports on what worked, so the next month is better.</span></li>
-    </ol>
-    <details class="fold"><summary>Try the content calendar I built</summary><iframe class="demo" src="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" title="Content calendar live demo" loading="lazy"></iframe><p class="note">Sample data only. <a href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener">Open in a new tab</a>.</p></details>
-  </section>
-
-  <section id="proof" aria-labelledby="h-proof">
-    <h2 id="h-proof">What clients say</h2>
-    <div class="quotes">
-      <blockquote><p>“Working with Japhette completely elevated our local marketing and store operations. From designing sharp ad creatives and promotional graphics to streamlining our retail compliance and onboarding forms, he brings a rare mix of creativity and operational discipline.”</p><cite>Dom, Store Owner, DHL Express Partner Location</cite></blockquote>
-      <blockquote><p>“Japhette was instrumental in keeping our member accounts, billing, and lead funnels running smoothly. He handled everything from CRM automation and social media content to member support with speed, accuracy, and zero drama.”</p><cite>Steve, Owner, Fit Body Boot Camp</cite></blockquote>
-    </div>
-  </section>
-
-  <section id="experience" aria-labelledby="h-exp">
-    <h2 id="h-exp">Social media experience</h2>
-    <article class="job"><time>Jan 2026 – Oct 2026</time><div><h3>Executive Assistant &amp; Social Media Manager</h3><p>DHL Express Partner Shop. Created social media content for each store’s market across 5 stores in 4 states (Utah, Colorado, California and Washington).</p></div></article>
-    <article class="job"><time>Mar 2024 – Jan 2026</time><div><h3>Social Media Creative</h3><p>Chicken Chingu (project-based). Created and delivered social media content on a project basis.</p></div></article>
-    <article class="job"><time>Oct 2022 – present</time><div><h3>Founder &amp; Creative Director</h3><p>Zapatos (@wearzapatos). Runs the sneaker-culture &amp; street-style editorial channel: drops, fit checks, and concept studies.</p></div></article>
-    <article class="job"><time>Mar 2020 – Apr 2023</time><div><h3>Content Moderator</h3><p>TikTok. Three years on the platform’s moderation side, so I know what it allows and what gets flagged.</p></div></article>
-  </section>
-
-  <section id="tools" aria-labelledby="h-tools">
-    <h2 id="h-tools">Tools</h2>
-    <ul class="chips">
-      <li>Canva</li><li>CapCut</li><li>Meta Business Suite</li><li>Instagram · Facebook · LinkedIn · TikTok · Google Business</li><li>Gemini (visual concepting)</li><li>Google Sheets reporting</li><li>GoHighLevel</li><li>Custom Content Calendar</li>
-    </ul>
-  </section>
-
-  <div class="band">
-    <h2>Need someone to run your social?</h2>
-    <p>Tell me what you post today and where it gets stuck. I’ll tell you what I’d change first.</p>
-    <div class="btns">
-      <a class="btn main" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="social-band-book">Book a call ↗</a>
-      <a class="btn" href="mailto:loomwellops@gmail.com?subject=Social%20media%20manager%20role" data-goatcounter-click="social-band-email">Email me</a>
-      <a class="btn" href="resume.pdf" target="_blank" rel="noopener" data-goatcounter-click="social-band-resume">Resume (PDF)</a>
-    </div>
-  </div>
 </main>
 
-<footer class="wrap">
-  <p>Japhette Alec Pulido · <a href="mailto:loomwellops@gmail.com">loomwellops@gmail.com</a> · <a href="https://www.linkedin.com/in/japhette-alec-pulido/" target="_blank" rel="noopener">LinkedIn</a> · <a href="index.html">Back to portfolio</a></p>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Japhette Alec Pulido · Manila, Philippines</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="design.html">Design</a>
+      <a href="projects.html">Web apps</a>
+      <a href="lookbook.html">Lookbook</a>
+    </div>
+  </div>
 </footer>
 
-<script data-goatcounter="https://loomwell-ops.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<dialog class="lb" id="lb" aria-label="Enlarged image">
+  <div class="lb-inner">
+    <img src="" alt="">
+    <div class="lb-bar">
+      <span class="lb-cap"></span>
+      <button type="button" class="lb-close" aria-label="Close">×</button>
+    </div>
+  </div>
+</dialog>
+
 <script src="spatial.js" defer></script>
+<script data-goatcounter="https://loomwell-ops.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -1,107 +1,123 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="kinetic">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Projects | Japhette Alec Pulido — Loomwell Ops</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Apps | Japhette Alec Pulido</title>
 <meta name="theme-color" content="#0c0e12">
-<script>(function(){var r=document.documentElement;r.className+=" js";var s=null;try{s=localStorage.getItem("loomwell-theme")}catch(e){}if(s!=="kinetic"&&s!=="swiss"&&s!=="liquid"){s="kinetic"}r.setAttribute("data-theme",s)})();</script>
-<meta name="description" content="Four web apps built by Japhette Alec Pulido: Content Calendar, Job Application Tracker, Budget Tracker, and Contacts and Pipeline CRM.">
+<meta name="description" content="Four custom web apps built by Japhette Alec Pulido: Content Calendar, Contacts & Pipeline CRM, Job Application Tracker, and USD/PHP Budget Tracker.">
 <link rel="canonical" href="https://loomwell-ops.github.io/projects.html">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <link rel="stylesheet" href="spatial.css">
 <style>
-.proj-hero { padding: 2.5rem 0 1.25rem; }
-.proj-hero p { color: var(--muted); max-width: 54ch; margin: 1rem 0 0; }
-.proj-main { padding: 1.25rem 1.5rem 3.5rem; display: grid; gap: 1.5rem; }
-@media (min-width: 56rem) { .proj-main { grid-template-columns: 1fr 1fr; align-items: start; } }
+.page-hero { padding: var(--s8) 0 var(--s4); }
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s4);
+  margin-top: var(--s4);
+}
+.app-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--s4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+.app-card h2 { font-size: 1.5rem; margin-bottom: var(--s1); }
+.app-card p { font-size: 1.0625rem; color: var(--muted); }
+@media (max-width: 48rem) {
+  .apps-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav class="site-nav" aria-label="Primary">
+<header class="site-nav">
   <div class="nav-inner">
-    <a class="brand" href="index.html"><span class="brand-mark">JP</span><span>Japhette Alec Pulido</span></a>
-    <div class="nav-links">
-      <a href="index.html">← Portfolio</a>
-      <a href="social.html">Social work</a>
-      <a href="design.html">Design work</a>
-      <div class="theme-switch" role="group" aria-label="Switch visual theme">
-        <button type="button" data-set-theme="kinetic" aria-pressed="true">Kinetic</button>
-        <button type="button" data-set-theme="swiss" aria-pressed="false">Swiss</button>
-        <button type="button" data-set-theme="liquid" aria-pressed="false">Liquid</button>
-      </div>
-      <a class="cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call</a>
-    </div>
+    <a class="brand" href="index.html">Japhette Alec Pulido</a>
+    <nav class="nav-tabs" aria-label="Primary">
+      <a href="social.html">Social</a>
+      <a href="design.html">Design</a>
+      <a href="projects.html" aria-current="page">Web apps</a>
+      <a href="lookbook.html">Lookbook</a>
+    </nav>
+    <a class="btn-primary" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call</a>
   </div>
-</nav>
-
-<header class="wrap proj-hero">
-  <span class="pill">Live Web Applications</span>
-  <h1>Web apps &amp; <span class="grad">live demos</span></h1>
-  <p>Four web apps I built and use myself: a client content calendar, a job application tracker, a USD/PHP budget tracker, and a contacts &amp; pipeline CRM.</p>
 </header>
 
-<main id="main" class="wrap proj-main" tabindex="-1">
-  <article class="browser-card" id="proj-calendar">
-    <div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><span class="browser-url">loomwell-ops.github.io/smm-calendar/</span></div>
-    <div class="browser-body">
-      <h2>Content Calendar</h2>
-      <p>A web app I built to replace my Excel social media content calendar. Posts are planned in one place, stored in a database, and sent to the client for approval.</p>
-      <div class="btns">
-        <a class="btn main" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-calendar-demo">Open live demo ↗</a>
-        <a class="btn alt" href="https://loomwell-ops.github.io/smm-calendar/" target="_blank" rel="noopener" data-goatcounter-click="project-calendar">Open app</a>
-      </div>
-      <details class="fold"><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" title="Content Calendar live demo" loading="lazy"></iframe></details>
-    </div>
-  </article>
+<main id="main" class="wrap">
+  <section class="page-hero fade">
+    <h1>Custom <span class="key">web apps</span> built for real workflows.</h1>
+    <p class="lead">Four tools I built and use myself to replace messy spreadsheets and keep client work moving.</p>
 
-  <article class="browser-card" id="proj-tracker">
-    <div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><span class="browser-url">loomwell-ops.github.io/tracker/</span></div>
-    <div class="browser-body">
-      <h2>Job Application Tracker</h2>
-      <p>A web app I built to run my own job search: applications, follow-up reminders, board and calendar views, and tools that tailor a resume to each job.</p>
-      <div class="btns">
-        <a class="btn main" href="https://loomwell-ops.github.io/tracker/demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-tracker-demo">Open live demo ↗</a>
-        <a class="btn alt" href="https://loomwell-ops.github.io/tracker/" target="_blank" rel="noopener" data-goatcounter-click="project-tracker">Open tracker</a>
-      </div>
-      <details class="fold"><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/tracker/demo.html" title="Job Application Tracker live demo" loading="lazy"></iframe></details>
-    </div>
-  </article>
+    <div class="apps-grid">
+      <article class="app-card">
+        <div>
+          <h2>Content Calendar</h2>
+          <p>Replaces scattered spreadsheets and email approvals with one shared calendar—cutting client sign-off from 3–4 days to under 24 hours.</p>
+        </div>
+        <div>
+          <a class="btn-primary" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-calendar-demo">Open live demo</a>
+        </div>
+      </article>
 
-  <article class="browser-card" id="proj-budget">
-    <div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><span class="browser-url">loomwell-ops.github.io/budget/</span></div>
-    <div class="browser-body">
-      <h2>Budget Tracker</h2>
-      <p>A web app I built to track my own money as a remote worker paid in US dollars and spending in pesos. Logs income and expenses in USD or PHP with saved exchange rates, charts, recurring bills, and CSV export.</p>
-      <div class="btns">
-        <a class="btn main" href="https://loomwell-ops.github.io/budget/" target="_blank" rel="noopener" data-goatcounter-click="project-budget">Open budget tracker ↗</a>
-      </div>
-      <details class="fold"><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/budget/" title="Budget Tracker live demo" loading="lazy"></iframe></details>
-    </div>
-  </article>
+      <article class="app-card">
+        <div>
+          <h2>Contacts &amp; Pipeline CRM</h2>
+          <p>Stops warm leads from slipping through the cracks with a drag-and-drop 6-stage board and a dated notes timeline per contact.</p>
+        </div>
+        <div>
+          <a class="btn-primary" href="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-crm-demo">Open live demo</a>
+        </div>
+      </article>
 
-  <article class="browser-card" id="proj-crm">
-    <div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><span class="browser-url">loomwell-ops.github.io/contact-pipeline-lead/</span></div>
-    <div class="browser-body">
-      <h2>Contacts and Pipeline CRM</h2>
-      <p>A lightweight CRM I built from what I learned running pipelines in GoHighLevel. Drag-and-drop pipeline board, searchable contacts list with a dated notes timeline, and customizable stages.</p>
-      <div class="btns">
-        <a class="btn main" href="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-crm-demo">Open live demo ↗</a>
-        <a class="btn alt" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="project-crm-book">Book a call for a walkthrough</a>
-      </div>
-      <details class="fold"><summary>Try the live demo here</summary><iframe class="demo" src="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" title="CRM live demo" loading="lazy"></iframe></details>
+      <article class="app-card">
+        <div>
+          <h2>Job Application Tracker</h2>
+          <p>Keeps high-volume outreach organized with board and calendar views, follow-up reminders, and resume tailoring notes in one place.</p>
+        </div>
+        <div>
+          <a class="btn-primary" href="https://loomwell-ops.github.io/tracker/demo.html" target="_blank" rel="noopener" data-goatcounter-click="project-tracker-demo">Open live demo</a>
+        </div>
+      </article>
+
+      <article class="app-card">
+        <div>
+          <h2>USD / PHP Budget Tracker</h2>
+          <p>Solves dual-currency cash-flow tracking for remote workers paid in US dollars and spending in Philippine pesos, with 30-day forecasts and CSV export.</p>
+        </div>
+        <div>
+          <a class="btn-primary" href="https://loomwell-ops.github.io/budget/" target="_blank" rel="noopener" data-goatcounter-click="project-budget">Open live demo</a>
+        </div>
+      </article>
     </div>
-  </article>
+  </section>
 </main>
 
-<script data-goatcounter="https://loomwell-ops.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Japhette Alec Pulido · Manila, Philippines</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="social.html">Social</a>
+      <a href="design.html">Design</a>
+      <a href="lookbook.html">Lookbook</a>
+    </div>
+  </div>
+</footer>
+
 <script src="spatial.js" defer></script>
+<script data-goatcounter="https://loomwell-ops.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -1,133 +1,225 @@
 <!doctype html>
-<html lang="en" data-theme="kinetic">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Design | Japhette Alec Pulido</title>
+<title>Design &amp; Brand Concepts | Japhette Alec Pulido</title>
 <meta name="theme-color" content="#0c0e12">
-<script>(function(){var r=document.documentElement;r.className+=" js";var s=null;try{s=localStorage.getItem("loomwell-theme")}catch(e){}if(s!=="kinetic"&&s!=="swiss"&&s!=="liquid"){s="kinetic"}r.setAttribute("data-theme",s)})();</script>
-<meta name="description" content="Logo and brand design concepts by Japhette Alec Pulido, including brand boards for DR.PPF and Elusive Wraps.">
+<meta name="description" content="Curated logo, brand board, and application concepts for DR.PPF and Elusive Wraps by Japhette Alec Pulido.">
 <link rel="canonical" href="https://loomwell-ops.github.io/design.html">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <link rel="stylesheet" href="spatial.css">
 <style>
-.des-hero { padding: 2.5rem 0 1rem; }
-.des-hero p { max-width: 52ch; color: var(--muted); margin: 1rem 0 1.4rem; }
-.group h3 { margin: 1.75rem 0 0.75rem; }
-.tabs { display: flex; gap: 0.6rem; overflow-x: auto; padding-bottom: 0.5rem; margin-bottom: 1.25rem; }
-.tabs button {
-  font-family: var(--font-mono); font-size: 0.82rem; font-weight: 500;
-  min-height: 44px; padding: 0.45rem 1.1rem; border-radius: var(--r2);
-  border: 1px solid var(--line-strong); background: transparent; color: var(--ink);
-  cursor: pointer; white-space: nowrap;
+.page-hero { padding: var(--s8) 0 var(--s4); }
+.brand-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  margin-bottom: var(--s2);
 }
-.tabs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.gal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
-.gal.cut .th:nth-child(n+7) { display: none; }
-.th {
-  all: unset; box-sizing: border-box; cursor: zoom-in;
-  display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 0.5rem;
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2);
-  overflow: hidden; transition: border-color 0.2s ease, transform 0.2s ease;
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s4);
+  margin-top: var(--s4);
 }
-.th:hover { border-color: var(--accent); transform: translateY(-2px); }
-.th img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.more-btn {
-  font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600;
-  min-height: 44px; margin-top: 1rem; padding: 0.5rem 1.1rem; border-radius: var(--r2);
-  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer;
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4);
+  margin-top: var(--s4);
 }
-.more-btn:hover { border-color: var(--accent); color: var(--accent); }
-#lb { max-width: 96vw; max-height: 96vh; padding: 0; border: 0; background: transparent; overflow: visible; }
-#lb img { max-width: 92vw; max-height: 80vh; display: block; margin: 0 auto; border-radius: var(--r2); background: #000; border: 1px solid var(--line-strong); }
-#lb .lbc { margin: 0.75rem 0 0; color: #fff; text-align: center; font-size: 0.9rem; font-family: var(--font-mono); }
-#lb::backdrop { background: rgba(7, 8, 12, 0.92); }
-#lb .x, #lb .nv { position: fixed; border: 1px solid var(--accent); border-radius: 50%; background: rgba(12, 14, 18, 0.88); color: #fff; line-height: 1; cursor: pointer; width: 46px; height: 46px; font-size: 1.5rem; }
-#lb .x { top: 0.75rem; right: 0.75rem; }
-#lb .nv { top: 50%; transform: translateY(-50%); font-size: 1.8rem; }
-#lb .pv { left: 0.5rem; }
-#lb .nx { right: 0.5rem; }
-@media (max-width: 40rem) { .gal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile { margin: 0; display: flex; flex-direction: column; gap: var(--s1); }
+.tile button {
+  all: unset;
+  cursor: zoom-in;
+  display: block;
+}
+.tile .img-frame {
+  aspect-ratio: 16 / 10;
+  padding: var(--s1);
+}
+.tile .img-frame img {
+  object-fit: contain;
+}
+.tile figcaption { font-size: 0.9375rem; color: var(--muted); }
+.tile figcaption strong { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 52rem) {
+  .brand-grid, .apps-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
-<a class="skip" href="#design">Skip to content</a>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav class="site-nav" aria-label="Primary" id="top">
+<header class="site-nav">
   <div class="nav-inner">
-    <a class="brand" href="index.html"><span class="brand-mark">JP</span><span>Japhette Alec Pulido</span></a>
-    <div class="nav-links">
-      <a href="index.html">Portfolio</a>
-      <a href="social.html">Social work</a>
+    <a class="brand" href="index.html">Japhette Alec Pulido</a>
+    <nav class="nav-tabs" aria-label="Primary">
+      <a href="social.html">Social</a>
+      <a href="design.html" aria-current="page">Design</a>
       <a href="projects.html">Web apps</a>
-      <div class="theme-switch" role="group" aria-label="Switch visual theme">
-        <button type="button" data-set-theme="kinetic" aria-pressed="true">Kinetic</button>
-        <button type="button" data-set-theme="swiss" aria-pressed="false">Swiss</button>
-        <button type="button" data-set-theme="liquid" aria-pressed="false">Liquid</button>
-      </div>
-      <a class="cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="design-nav-book">Book a call</a>
+      <a href="lookbook.html">Lookbook</a>
+    </nav>
+    <a class="btn-primary" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="page-hero fade">
+    <h1>Brand &amp; logo <span class="key">concepts</span> built from a brief.</h1>
+    <p class="lead">One primary logo, one brand board, and three applications per brand. All pieces below are AI-assisted concept studies for automotive wrap and PPF shops. Tap any image to enlarge.</p>
+  </section>
+
+  <!-- BRAND 1: DR.PPF -->
+  <section class="section fade" id="drppf" aria-labelledby="h-drppf">
+    <div class="brand-head">
+      <h2 id="h-drppf" style="margin:0">DR.PPF</h2>
+      <span class="badge">Concept work · Sydney PPF &amp; Tint</span>
+    </div>
+    <p>Identity direction balancing protective-film precision with bold automotive presence.</p>
+
+    <div class="brand-grid">
+      <figure class="tile">
+        <button type="button" data-cursor="View" data-lightbox="work/drppf-13.jpg" data-fallback="work/t/drppf-13.jpg" data-caption="DR.PPF — Primary logo concept (gold &amp; black DR monogram)">
+          <span class="img-frame">
+            <img src="work/t/drppf-13.jpg" onerror="this.onerror=null;this.src='work/drppf-13.jpg'" width="880" height="480" alt="DR.PPF primary logo concept">
+          </span>
+        </button>
+        <figcaption><strong>Primary logo (Concept)</strong> — Gold &amp; black DR monogram with icon-only lockup.</figcaption>
+      </figure>
+
+      <figure class="tile">
+        <button type="button" data-cursor="View" data-lightbox="work/drppf-15.jpg" data-fallback="work/t/drppf-15.jpg" data-caption="DR.PPF — Brand board concept (decal, shop sign, polo, business cards)">
+          <span class="img-frame">
+            <img src="work/t/drppf-15.jpg" onerror="this.onerror=null;this.src='work/drppf-15.jpg'" width="880" height="480" alt="DR.PPF brand board concept">
+          </span>
+        </button>
+        <figcaption><strong>Brand board (Concept)</strong> — Color system, car decal, shop sign, polo, and cards.</figcaption>
+      </figure>
+    </div>
+
+    <div class="apps-grid">
+      <figure class="tile">
+        <button type="button" data-cursor="View" data-lightbox="work/drppf-16.jpg" data-fallback="work/t/drppf-16.jpg" data-caption="DR.PPF — Carbon-fibre shield mockup (Concept)">
+          <span class="img-frame">
+            <img src="work/t/drppf-16.jpg" onerror="this.onerror=null;this.src='work/drppf-16.jpg'" width="880" height="480" loading="lazy" alt="DR.PPF carbon-fibre shield application">
+          </span>
+        </button>
+        <figcaption><strong>Application 01 (Concept)</strong> — Carbon-fibre shield &amp; signage mockup.</figcaption>
+      </figure>
+
+      <figure class="tile">
+        <button type="button" data-cursor="View" data-lightbox="work/drppf-21.jpg" data-fallback="work/t/drppf-21.jpg" data-caption="DR.PPF — Construction grid for peel-corner D mark (Concept)">
+          <span class="img-frame">
+            <img src="work/t/drppf-21.jpg" onerror="this.onerror=null;this.src='work/drppf-21.jpg'" width="880" height="480" loading="lazy" alt="DR.PPF construction grid">
+          </span>
+        </button>
+        <figcaption><strong>Application 02 (Concept)</strong> — Geometric construction grid &amp; peel accent.</figcaption>
+      </figure>
+
+      <figure class="tile">
+        <button type="button" data-cursor="View" data-lightbox="work/drppf-1.jpg" data-fallback="work/t/drppf-1.jpg" data-caption="DR.PPF — Chrome blackletter badge variant (Concept)">
+          <span class="img-frame">
+            <img src="work/t/drppf-1.jpg" onerror="this.onerror=null;this.src='work/drppf-1.jpg'" width="880" height="480" loading="lazy" alt="DR.PPF chrome badge variant">
+          </span>
+        </button>
+        <figcaption><strong>Application 03 (Concept)</strong> — Chrome blackletter emblem for merchandise.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- BRAND 2: ELUSIVE WRAPS -->
+  <section class="section fade" id="elusive" aria-labelledby="h-elusive">
+    <div class="brand-head">
+      <h2 id="h-elusive" style="margin:0">Elusive Wraps</h2>
+      <span class="badge">Concept work · Sydney Wraps, PPF &amp; Tint</span>
+    </div>
+    <p>High-speed wordmark and wrap-peel brand board explorations for a custom vehicle studio.</p>
+
+    <div class="brand-grid">
+      <figure class="tile">
+        <button type="button" data-cursor="View" data-lightbox="work/elusive-60.jpg" data-fallback="work/t/elusive-60.jpg" data-caption="Elusive Wraps — Primary speed wordmark (Concept)">
+          <span class="img-frame">
+            <img src="work/t/elusive-60.jpg" onerror="this.onerror=null;this.src='work/elusive-60.jpg'" width="1100" height="550" loading="lazy" alt="Elusive Wraps primary logo concept">
+          </span>
+        </button>
+        <figcaption><strong>Primary logo (Concept)</strong> — Speed wordmark with electric blue accents.</figcaption>
+      </figure>
+
+      <figure class="tile">
+        <button type="button" data-cursor="View" data-lightbox="work/elusive-68.jpg" data-fallback="work/t/elusive-68.jpg" data-caption="Elusive Wraps — Full brand board in blue (Concept)">
+          <span class="img-frame">
+            <img src="work/t/elusive-68.jpg" onerror="this.onerror=null;this.src='work/elusive-68.jpg'" width="1100" height="733" loading="lazy" alt="Elusive Wraps brand board concept">
+          </span>
+        </button>
+        <figcaption><strong>Brand board (Concept)</strong> — Full studio identity, typography, and collateral.</figcaption>
+      </figure>
+    </div>
+
+    <div class="apps-grid">
+      <figure class="tile">
+        <button type="button" data-cursor="View" data-lightbox="work/elusive-73.jpg" data-fallback="work/t/elusive-73.jpg" data-caption="Elusive Wraps — Vinyl peel application board (Concept)">
+          <span class="img-frame">
+            <img src="work/t/elusive-73.jpg" onerror="this.onerror=null;this.src='work/elusive-73.jpg'" width="1100" height="733" loading="lazy" alt="Elusive Wraps vinyl peel application">
+          </span>
+        </button>
+        <figcaption><strong>Application 01 (Concept)</strong> — Vinyl peel studio &amp; apparel mockup.</figcaption>
+      </figure>
+
+      <figure class="tile">
+        <button type="button" data-cursor="View" data-lightbox="work/elusive-74.jpg" data-fallback="work/t/elusive-74.jpg" data-caption="Elusive Wraps — Color-shift finish direction (Concept)">
+          <span class="img-frame">
+            <img src="work/t/elusive-74.jpg" onerror="this.onerror=null;this.src='work/elusive-74.jpg'" width="1100" height="733" loading="lazy" alt="Elusive Wraps color-shift direction">
+          </span>
+        </button>
+        <figcaption><strong>Application 02 (Concept)</strong> — Iridescent color-shift wrap direction.</figcaption>
+      </figure>
+
+      <figure class="tile">
+        <button type="button" data-cursor="View" data-lightbox="work/elusive-75.jpg" data-fallback="work/t/elusive-75.jpg" data-caption="Elusive Wraps — Matte stealth edition board (Concept)">
+          <span class="img-frame">
+            <img src="work/t/elusive-75.jpg" onerror="this.onerror=null;this.src='work/elusive-75.jpg'" width="1100" height="733" loading="lazy" alt="Elusive Wraps stealth edition">
+          </span>
+        </button>
+        <figcaption><strong>Application 03 (Concept)</strong> — Matte stealth monochrome identity.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Japhette Alec Pulido · Manila, Philippines</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="social.html">Social</a>
+      <a href="projects.html">Web apps</a>
+      <a href="lookbook.html">Lookbook</a>
     </div>
   </div>
-</nav>
-
-<div class="wrap">
-  <header class="des-hero">
-    <span class="pill">Design work</span>
-    <h1>Logos and brand design, <span class="grad">built from a brief.</span></h1>
-    <p>Concept logos and brand boards for two wraps, PPF, and tint businesses. Tap any image to enlarge it.</p>
-    <div class="btns">
-      <a class="btn main" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" data-goatcounter-click="design-book">Work with me ↗</a>
-      <a class="btn alt" href="index.html">Back to portfolio</a>
-    </div>
-  </header>
-
-  <main id="design"><section>
-<div class="tabs" role="group" aria-label="Choose a client"><button type="button" data-g="g-drppf" aria-pressed="false">DR.PPF (20)</button><button type="button" data-g="g-elusive" aria-pressed="false">Elusive Wraps (17)</button></div>
-<div class="group" id="g-drppf"><h2>DR.PPF brand concepts</h2><p class="gd">Logo and brand explorations for DR.PPF, a Sydney paint protection film, wraps, and tint business. Concept work, AI-assisted.</p><h3>Logos (17)</h3><div class="gal" id="g-drppf-0"><button type="button" class="th"><img src="work/t/drppf-1.jpg" data-full="work/drppf-1.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Chrome blackletter wordmark on black with gold frame" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-2.jpg" data-full="work/drppf-2.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Orange graffiti sticker wordmark with peeling corner" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-3.jpg" data-full="work/drppf-3.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Vinyl record shield emblem" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-4.jpg" data-full="work/drppf-4.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Yellow and black graffiti wordmark" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-5.jpg" data-full="work/drppf-5.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Stacked wordmark with car icon" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-6.jpg" data-full="work/drppf-6.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Retro enamel sign with classic car" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-7.jpg" data-full="work/drppf-7.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Geometric panther head over car outline" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-8.jpg" data-full="work/drppf-8.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Layered translucent film shield icon" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-9.jpg" data-full="work/drppf-9.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Stethoscope and steering wheel shield mark" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-10.jpg" data-full="work/drppf-10.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Split D monogram with copper accent" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-11.jpg" data-full="work/drppf-11.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="D tile with peeling film corner" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-12.jpg" data-full="work/drppf-12.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Line-art shield with car silhouette" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-13.jpg" data-full="work/drppf-13.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="DR monogram in gold and black" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-14.jpg" data-full="work/drppf-14.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Orange and black angular D mark" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-17.jpg" data-full="work/drppf-17.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Winged caduceus crest" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-18.jpg" data-full="work/drppf-18.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Holographic glass D on black" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-19.jpg" data-full="work/drppf-19.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Heartbeat line forming a car outline" loading="lazy"></button></div><button type="button" class="more-btn" data-for="g-drppf-0" aria-expanded="false" hidden>Show all 17</button><h3>Brand boards and mockups (3)</h3><div class="gal" id="g-drppf-1"><button type="button" class="th"><img src="work/t/drppf-15.jpg" data-full="work/drppf-15.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Brand board in blue" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-16.jpg" data-full="work/drppf-16.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Carbon-fibre shield brand board" loading="lazy"></button><button type="button" class="th"><img src="work/t/drppf-21.jpg" data-full="work/drppf-21.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Construction grid for D mark" loading="lazy"></button></div></div>
-<div class="group" id="g-elusive"><h2>Elusive Wraps brand concepts</h2><p class="gd">Logo and brand board explorations for a Sydney wraps, PPF, and tint business. Concept work, AI-assisted.</p><h3>Logos (8)</h3><div class="gal" id="g-elusive-0"><button type="button" class="th"><img src="work/t/elusive-59.jpg" data-full="work/elusive-59.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Hex badge logo" loading="lazy"></button><button type="button" class="th"><img src="work/t/elusive-60.jpg" data-full="work/elusive-60.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Speed wordmark with blue accents" loading="lazy"></button><button type="button" class="th"><img src="work/t/elusive-61.jpg" data-full="work/elusive-61.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Angular fox logo" loading="lazy"></button><button type="button" class="th"><img src="work/t/elusive-62.jpg" data-full="work/elusive-62.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Chameleon logo" loading="lazy"></button><button type="button" class="th"><img src="work/t/elusive-63.jpg" data-full="work/elusive-63.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Panther emblem" loading="lazy"></button><button type="button" class="th"><img src="work/t/elusive-64.jpg" data-full="work/elusive-64.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Red speed emblem" loading="lazy"></button><button type="button" class="th"><img src="work/t/elusive-65.jpg" data-full="work/elusive-65.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Vinyl peel logo" loading="lazy"></button><button type="button" class="th"><img src="work/t/elusive-66.jpg" data-full="work/elusive-66.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Carbon fiber wordmark" loading="lazy"></button></div><button type="button" class="more-btn" data-for="g-elusive-0" aria-expanded="false" hidden>Show all 8</button><h3>Brand boards (9)</h3><div class="gal" id="g-elusive-1"><button type="button" class="th"><img src="work/t/elusive-67.jpg" data-full="work/elusive-67.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Hex badge brand board" loading="lazy"></button><button type="button" class="th"><img src="work/t/elusive-68.jpg" data-full="work/elusive-68.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Speed brand board in blue" loading="lazy"></button><button type="button" class="th"><img src="work/t/elusive-69.jpg" data-full="work/elusive-69.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Speed brand board in red" loading="lazy"></button><button type="button" class="th"><img src="work/t/elusive-70.jpg" data-full="work/elusive-70.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Geometric fox brand board" loading="lazy"></button><button type="button" class="th"><img src="work/t/elusive-71.jpg" data-full="work/elusive-71.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Panther brand board" loading="lazy"></button><button type="button" class="th"><img src="work/t/elusive-72.jpg" data-full="work/elusive-72.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Chameleon brand board" loading="lazy"></button><button type="button" class="th"><img src="work/t/elusive-73.jpg" data-full="work/elusive-73.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Vinyl peel brand board" loading="lazy"></button><button type="button" class="th"><img src="work/t/elusive-74.jpg" data-full="work/elusive-74.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Color-shift brand board" loading="lazy"></button><button type="button" class="th"><img src="work/t/elusive-75.jpg" data-full="work/elusive-75.jpg" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full" alt="Stealth brand board" loading="lazy"></button></div><button type="button" class="more-btn" data-for="g-elusive-1" aria-expanded="false" hidden>Show all 9</button></div>
-</section></main>
-
-  <footer id="contact">
-<div class="cta-card">
-<img class="cta-photo" src="profile.jpg" width="112" height="112" alt="" loading="lazy" onerror="this.style.display='none'">
-<div>
-<span class="pill">Open to new roles and clients</span>
-<h2>Let’s turn your leads into <span class="grad">booked customers.</span></h2>
-<p>Tell me how leads reach you today and I’ll tell you what I would fix first. I’m based in Manila (PHT) and adjust my hours to your time zone.</p>
-<div class="btns"><a class="btn main" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a 30-minute call ↗</a><a class="btn alt" href="mailto:loomwellops@gmail.com">Email me</a><a class="btn alt" href="https://www.linkedin.com/in/japhette-alec-pulido/" target="_blank" rel="noopener">LinkedIn</a></div>
-</div>
-</div>
-<p class="up"><a href="#top">Back to top</a> · <a href="index.html">Portfolio</a></p>
 </footer>
-</div>
 
-<dialog id="lb" aria-label="Enlarged image"><img alt=""><p class="lbc" aria-live="polite"><span id="lbn"></span> · <span id="lbt"></span></p><button type="button" class="x" aria-label="Close">×</button><button type="button" class="nv pv" aria-label="Previous image">‹</button><button type="button" class="nv nx" aria-label="Next image">›</button></dialog>
+<dialog class="lb" id="lb" aria-label="Enlarged image">
+  <div class="lb-inner">
+    <img src="" alt="">
+    <div class="lb-bar">
+      <span class="lb-cap"></span>
+      <button type="button" class="lb-close" aria-label="Close">×</button>
+    </div>
+  </div>
+</dialog>
 
-<script>
-(function(){
-var tabs=[].slice.call(document.querySelectorAll(".tabs button")),groups=[].slice.call(document.querySelectorAll(".group"));
-function show(id){tabs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.g===id)});groups.forEach(function(g){g.hidden=g.id!==id})}
-tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.g)})});
-var h=(location.hash||"").slice(1);show(groups.some(function(g){return g.id===h})?h:groups[0].id);
-[].forEach.call(document.querySelectorAll(".more-btn"),function(b){var g=document.getElementById(b.dataset["for"]),n=g.querySelectorAll(".th").length;b.hidden=false;g.classList.add("cut");
-b.addEventListener("click",function(){var c=g.classList.toggle("cut");b.textContent=c?"Show all "+n:"Show fewer";b.setAttribute("aria-expanded",String(!c))})});
-var d=document.getElementById("lb"),im=d.querySelector("img"),nn=document.getElementById("lbn"),tt=document.getElementById("lbt"),pv=d.querySelector(".pv"),nx=d.querySelector(".nx"),list=[],k=0;
-function render(){var a=list[k].querySelector("img");im.removeAttribute("src");im.src=a.dataset.full||a.src;im.alt=a.alt;nn.textContent=(k+1)+" of "+list.length;tt.textContent=a.alt;pv.hidden=nx.hidden=list.length<2}
-function step(s){k=(k+s+list.length)%list.length;render()}
-document.getElementById("design").addEventListener("click",function(e){var t=e.target.closest(".th");if(!t)return;list=[].slice.call(t.closest(".group").querySelectorAll(".th"));k=list.indexOf(t);render();d.showModal()});
-pv.addEventListener("click",function(){step(-1)});nx.addEventListener("click",function(){step(1)});
-d.querySelector(".x").addEventListener("click",function(){d.close()});
-d.addEventListener("click",function(e){if(e.target===d)d.close()});
-d.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){step(-1)}else if(e.key==="ArrowRight"){step(1)}});
-d.addEventListener("close",function(){im.removeAttribute("src")});
-})();
-</script>
-<script data-goatcounter="https://loomwell-ops.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="spatial.js" defer></script>
+<script data-goatcounter="https://loomwell-ops.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
