@@ -20,8 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   LOOMWELL OS // ISSUE 01 — DESIGN TOKENS
-   Darkroom Matte + Signal Yellow + Tactical Hardware Chrome
+   LOOMWELL OS // ISSUE 01 (v2 — FULL PHYSICS & 1:1 X-RAY)
    ========================================================================== */
 :root {
   --bg: #0a0b0e;
@@ -31,11 +30,10 @@
   --ink: #eceef2;
   --muted: #8f97a6;
   --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.22);
+  --line-strong: rgba(255, 255, 255, 0.24);
   --yellow: #f5c518;
   --yellow-ink: #0a0b0e;
   --red: #e5392a;
-  --green: #22c55e;
   --radius: 6px;
   --font-display: "Oswald", "Space Grotesk", system-ui, sans-serif;
   --font-grotesk: "Space Grotesk", system-ui, sans-serif;
@@ -59,14 +57,14 @@ html, body {
   user-select: none;
 }
 
-/* Subtle 35mm film grain */
+/* 35mm analog film grain */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 9990;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.032;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -75,7 +73,7 @@ body::after {
 a { color: inherit; text-decoration: none; }
 
 /* ==========================================================================
-   APP SHELL: TOP HARDWARE BAR + MAIN VIEWPORT
+   APP SHELL
    ========================================================================== */
 .shell {
   display: flex;
@@ -94,7 +92,7 @@ header.deck-bar {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  z-index: 100;
+  z-index: 200;
 }
 
 .deck-brand {
@@ -113,7 +111,6 @@ header.deck-bar {
 }
 .deck-brand small { color: var(--muted); font-weight: 400; }
 
-/* 4-Mode Hardware Switcher */
 .mode-rack {
   display: inline-flex;
   align-items: center;
@@ -150,7 +147,7 @@ header.deck-bar {
 .deck-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 .hw-btn {
   appearance: none;
@@ -184,7 +181,6 @@ header.deck-bar {
   position: relative;
   overflow: hidden;
 }
-
 .mode-view {
   position: absolute;
   inset: 0;
@@ -192,7 +188,8 @@ header.deck-bar {
 }
 
 /* ==========================================================================
-   MODE 01: SPLIT-BRAIN X-RAY (ART <-> OPS LIVE SLIDER)
+   MODE 01: 1:1 ALIGNED SPLIT-BRAIN X-RAY (ART <-> OPS)
+   Both layers share the exact same .xray-grid coordinates.
    ========================================================================== */
 .xray-stage {
   position: relative;
@@ -201,27 +198,35 @@ header.deck-bar {
   background: #08090c;
 }
 
-/* Bottom Layer: OPS / SYSTEMS X-RAY (Revealed as slider goes to 100%) */
-.xray-ops {
+.xray-layer {
   position: absolute;
   inset: 0;
-  background-color: #0b0d12;
-  background-image:
-    linear-gradient(rgba(245, 197, 24, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 197, 24, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-  padding: 36px 48px 116px;
+  padding: 32px 52px 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.xray-grid {
+  width: 100%;
+  max-width: 1320px;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 32px;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
   align-items: center;
 }
 
-.ops-panel {
-  background: rgba(16, 19, 27, 0.92);
-  border: 1px solid rgba(245, 197, 24, 0.35);
-  border-radius: 8px;
-  padding: 28px;
+/* Bottom Layer: OPS BLUEPRINT (1:1 aligned to Art Layer) */
+.xray-ops {
+  background-color: #090b10;
+  background-image:
+    linear-gradient(rgba(245, 197, 24, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 197, 24, 0.065) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: 1;
+}
+
+.ops-left {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -233,12 +238,13 @@ header.deck-bar {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.ops-panel h2 {
+.ops-left h2 {
   margin: 0;
-  font-family: var(--font-grotesk);
-  font-size: clamp(1.8rem, 3vw, 2.8rem);
-  line-height: 1.05;
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 3vw, 2.7rem);
+  line-height: 1.08;
   letter-spacing: -0.03em;
+  color: var(--ink);
 }
 .pipe-flow {
   display: grid;
@@ -246,74 +252,131 @@ header.deck-bar {
   gap: 6px;
 }
 .pipe-node {
-  background: #0a0c10;
-  border: 1px solid var(--line);
+  background: rgba(14, 17, 24, 0.94);
+  border: 1px solid rgba(245, 197, 24, 0.28);
   border-top: 2px solid var(--yellow);
   padding: 10px 8px;
   border-radius: 4px;
   font-family: var(--font-mono);
   font-size: 10px;
 }
-.pipe-node b { display: block; color: var(--ink); font-size: 11px; margin-bottom: 4px; }
+.pipe-node b { display: block; color: var(--ink); font-size: 11px; margin-bottom: 3px; }
 .pipe-node span { color: var(--muted); }
 
 .ops-metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: 10px;
 }
 .ops-stat {
-  background: #0a0c10;
+  background: rgba(14, 17, 24, 0.94);
   border: 1px solid var(--line);
-  padding: 14px;
-  border-radius: 6px;
+  padding: 12px 14px;
+  border-radius: 5px;
 }
 .ops-stat b {
   display: block;
   font-family: var(--font-grotesk);
-  font-size: 1.65rem;
+  font-size: 1.55rem;
   color: var(--yellow);
   line-height: 1.1;
 }
-.ops-stat span { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.ops-stat span { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
 
-.ops-apps-list {
+.ops-apps-mini {
   display: grid;
-  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
-.ops-app-row {
+.ops-app-chip {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 14px;
-  background: #0a0c10;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  cursor: pointer;
+  padding: 10px 12px;
+  background: rgba(14, 17, 24, 0.94);
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   transition: border-color 0.15s ease;
 }
-.ops-app-row:hover { border-color: var(--yellow); }
-.ops-app-row b { display: block; font-size: 14px; }
-.ops-app-row small { color: var(--muted); font-size: 12px; }
-.ops-app-row span { font-family: var(--font-mono); font-size: 11px; color: var(--yellow); }
+.ops-app-chip:hover { border-color: var(--yellow); color: var(--yellow); }
+
+/* Right Column X-Ray: Exact 1:1 Wireframe Spec matching the Poster Frame */
+.xray-spec-frame {
+  height: min(66vh, 550px);
+  border-radius: 6px;
+  border: 1px dashed var(--yellow);
+  background: rgba(12, 15, 22, 0.92);
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+}
+.xray-spec-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, transparent 49.8%, rgba(245,197,24,0.18) 50%, transparent 50.2%),
+    linear-gradient(to bottom, transparent 49.8%, rgba(245,197,24,0.18) 50%, transparent 50.2%);
+  pointer-events: none;
+}
+.spec-ghost {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.14;
+  filter: grayscale(100%) contrast(1.4);
+  pointer-events: none;
+}
+.spec-top, .spec-mid, .spec-bot { position: relative; z-index: 2; }
+.spec-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--yellow);
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(245,197,24,0.25);
+  padding-bottom: 10px;
+}
+.spec-mid {
+  border: 1px solid rgba(245,197,24,0.35);
+  background: rgba(9, 11, 16, 0.82);
+  padding: 16px;
+  border-radius: 4px;
+}
+.spec-mid b { display: block; font-size: 14px; color: var(--ink); margin-bottom: 8px; }
+.spec-mid ul {
+  margin: 0; padding: 0; list-style: none;
+  display: grid; gap: 6px;
+  font-size: 11px; color: var(--muted);
+}
+.spec-mid li strong { color: var(--yellow); font-weight: 500; }
+.spec-bot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+  border-top: 1px solid rgba(245,197,24,0.25);
+  padding-top: 10px;
+}
 
 /* Top Layer: ART DIRECTION (Clipped dynamically by slider) */
 .xray-art {
-  position: absolute;
-  inset: 0;
   background: #090a0d;
   clip-path: inset(0 0 0 0%);
-  padding: 36px 48px 116px;
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 40px;
-  align-items: center;
   z-index: 2;
 }
 .art-copy h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 6.4vw, 6.4rem);
+  font-size: clamp(3rem, 6.2vw, 6.1rem);
   line-height: 0.94;
   letter-spacing: -0.02em;
   text-transform: uppercase;
@@ -335,7 +398,7 @@ header.deck-bar {
 }
 .art-poster-wrap {
   position: relative;
-  height: min(68vh, 560px);
+  height: min(66vh, 550px);
   border-radius: 6px;
   overflow: hidden;
   border: 1px solid var(--line-strong);
@@ -352,7 +415,7 @@ header.deck-bar {
 .art-poster-label {
   position: absolute;
   left: 14px; right: 14px; bottom: 14px;
-  background: rgba(10, 11, 14, 0.86);
+  background: rgba(10, 11, 14, 0.88);
   backdrop-filter: blur(8px);
   border: 1px solid var(--line-strong);
   border-radius: 5px;
@@ -364,34 +427,33 @@ header.deck-bar {
   font-size: 11px;
 }
 
-/* Vertical X-Ray Laser Divider */
+/* Draggable X-Ray Laser Divider */
 .xray-beam {
   position: absolute;
   top: 0; bottom: 0;
   left: 0%;
   width: 2px;
   background: var(--yellow);
-  box-shadow: 0 0 18px var(--yellow);
-  z-index: 5;
+  box-shadow: 0 0 20px var(--yellow);
+  z-index: 10;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.15s ease;
 }
 .xray-beam.visible { opacity: 1; }
 
-/* Tactile Hardware Slider Dock */
 .xray-dock {
   position: absolute;
   left: 50%;
-  bottom: 22px;
+  bottom: 20px;
   transform: translateX(-50%);
-  z-index: 20;
+  z-index: 25;
   width: min(680px, 92vw);
   background: rgba(14, 16, 22, 0.94);
   backdrop-filter: blur(14px);
   border: 1px solid var(--line-strong);
   border-radius: 10px;
-  padding: 14px 20px;
+  padding: 13px 20px;
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
@@ -405,8 +467,7 @@ header.deck-bar {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.xray-dock span.art-lbl { color: var(--ink); }
-.xray-dock span.ops-lbl { color: var(--yellow); }
+.xray-dock span.ops-lbl { color: var(--yellow); min-width: 72px; text-align: right; }
 .xray-range {
   -webkit-appearance: none;
   appearance: none;
@@ -430,7 +491,7 @@ header.deck-bar {
 }
 
 /* ==========================================================================
-   MODE 02: TACTILE WORKBENCH ("LOOMWELL OS")
+   MODE 02: REAL DRAGGABLE "LOOMWELL OS" WORKBENCH
    ========================================================================== */
 .os-desktop {
   width: 100%;
@@ -439,37 +500,31 @@ header.deck-bar {
   background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
   background-size: 24px 24px;
   position: relative;
-  overflow: auto;
-  padding: 20px;
-}
-
-.os-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 1.15fr;
-  grid-template-rows: 1.1fr 0.9fr;
-  gap: 16px;
-  height: 100%;
-  min-height: 580px;
+  overflow: hidden;
 }
 
 .os-win {
+  position: absolute;
   background: var(--panel);
   border: 1px solid var(--line-strong);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 14px 36px rgba(0,0,0,0.45);
-  position: relative;
+  box-shadow: 0 18px 48px rgba(0,0,0,0.55);
+  resize: both;
+  min-width: 300px;
+  min-height: 200px;
 }
-.os-win.focused { border-color: var(--yellow); z-index: 15; }
+.os-win.focused { border-color: var(--yellow); box-shadow: 0 22px 60px rgba(0,0,0,0.72); }
+.os-win.minimized { display: none; }
 
 .os-bar {
   flex: none;
   height: 36px;
   background: var(--panel-2);
   border-bottom: 1px solid var(--line);
-  padding: 0 12px;
+  padding: 0 10px 0 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -477,23 +532,38 @@ header.deck-bar {
   font-size: 11px;
   color: var(--muted);
   cursor: grab;
+  touch-action: none;
 }
 .os-bar:active { cursor: grabbing; }
 .os-bar-left { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; }
 .os-dot { width: 8px; height: 8px; border-radius: 2px; background: var(--yellow); }
+.os-win-ctrls { display: flex; align-items: center; gap: 6px; }
+.os-min-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #0d0f14;
+  color: var(--muted);
+  width: 22px; height: 22px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+.os-min-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+
 .os-body {
   flex: 1;
   min-height: 0;
-  padding: 16px;
+  padding: 14px;
   overflow: auto;
   user-select: text;
 }
 
-/* Light Table Module */
 .light-table-stage {
   display: grid;
-  grid-template-columns: 1fr 120px;
-  gap: 12px;
+  grid-template-columns: 1fr 92px;
+  gap: 10px;
   height: 100%;
 }
 .lt-main {
@@ -503,98 +573,78 @@ header.deck-bar {
   overflow: hidden;
   display: grid;
   place-items: center;
-  position: relative;
 }
 .lt-main img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.lt-strip {
-  display: grid;
-  gap: 8px;
-  overflow-y: auto;
-  padding-right: 4px;
-}
+.lt-strip { display: grid; gap: 6px; overflow-y: auto; }
 .lt-strip button {
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  background: #000;
-  cursor: pointer;
+  padding: 0; border: 1px solid var(--line); border-radius: 4px;
+  overflow: hidden; aspect-ratio: 4/5; background: #000; cursor: pointer;
 }
 .lt-strip button.on { border: 2px solid var(--yellow); }
 .lt-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* Live App Terminal Module */
-.term-tabs {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 10px;
-  flex-wrap: wrap;
-}
+.term-tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
 .term-tabs button {
-  appearance: none;
-  border: 1px solid var(--line);
-  background: #0a0c10;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  padding: 5px 10px;
-  border-radius: 4px;
-  cursor: pointer;
+  appearance: none; border: 1px solid var(--line); background: #0a0c10; color: var(--muted);
+  font-family: var(--font-mono); font-size: 10px; padding: 5px 10px; border-radius: 4px; cursor: pointer;
 }
-.term-tabs button.on {
-  background: var(--yellow);
-  color: var(--yellow-ink);
-  border-color: var(--yellow);
-  font-weight: 700;
-}
-.term-frame {
-  width: 100%;
-  height: calc(100% - 36px);
-  min-height: 220px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: #07080b;
-}
+.term-tabs button.on { background: var(--yellow); color: var(--yellow-ink); border-color: var(--yellow); font-weight: 700; }
+.term-frame { width: 100%; flex: 1; min-height: 200px; border: 1px solid var(--line); border-radius: 5px; background: #07080b; }
 
-/* Proof Tape Module */
-.proof-tape {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  height: 100%;
-}
+.proof-tape { display: grid; gap: 10px; }
 .tape-card {
   background: #0b0d12;
   border: 1px dashed var(--line-strong);
   border-radius: 5px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
+  padding: 12px;
+  display: flex; flex-direction: column; gap: 8px;
 }
-.tape-card p { margin: 0; font-size: 13px; color: var(--ink); line-height: 1.5; }
-.tape-card cite { font-style: normal; font-family: var(--font-mono); font-size: 11px; color: var(--yellow); }
+.tape-card p { margin: 0; font-size: 12.5px; color: var(--ink); line-height: 1.5; }
+.tape-card cite { font-style: normal; font-family: var(--font-mono); font-size: 10.5px; color: var(--yellow); }
 
-/* Booking Deck Module */
-.deck-rates {
-  display: grid;
-  gap: 8px;
-  font-size: 13px;
-}
+.deck-rates { display: grid; gap: 7px; font-size: 12.5px; }
 .deck-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 10px;
-  background: #0b0d12;
-  border: 1px solid var(--line);
-  border-radius: 4px;
+  display: flex; justify-content: space-between; padding: 8px 10px;
+  background: #0b0d12; border: 1px solid var(--line); border-radius: 4px;
 }
-.deck-row span { font-family: var(--font-mono); color: var(--yellow); font-size: 12px; }
+.deck-row span { font-family: var(--font-mono); color: var(--yellow); font-size: 11.5px; }
+
+/* OS Bottom Dock */
+.os-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 120;
+  background: rgba(13, 15, 20, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.os-dock button {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.os-dock button:hover, .os-dock button.active {
+  color: var(--ink);
+  background: var(--panel-2);
+  border-color: var(--line);
+}
+.os-dock .sep { width: 1px; height: 18px; background: var(--line); margin: 0 2px; }
 
 /* ==========================================================================
-   MODE 03: INFINITE DARKROOM WALL (2D SPATIAL CANVAS + MINIMAP)
+   MODE 03: INFINITE DARKROOM WALL (INERTIA PHYSICS + ZOOM + LIVE MINIMAP)
    ========================================================================== */
 .wall-viewport {
   width: 100%;
@@ -603,10 +653,11 @@ header.deck-bar {
   overflow: hidden;
   background-color: #07080a;
   background-image:
-    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
   background-size: 64px 64px;
   cursor: grab;
+  touch-action: none;
 }
 .wall-viewport:active { cursor: grabbing; }
 
@@ -614,59 +665,93 @@ header.deck-bar {
   position: absolute;
   top: 0; left: 0;
   width: 2400px;
-  height: 1600px;
+  height: 1500px;
   transform-origin: 0 0;
   will-change: transform;
 }
 
-.wall-cluster {
+.wall-zone {
   position: absolute;
-  padding: 20px;
-  border: 1px dashed rgba(255,255,255,0.16);
-  border-radius: 8px;
-  background: rgba(14, 16, 22, 0.72);
 }
-.cluster-tape {
-  position: absolute;
-  top: -12px;
-  left: 24px;
+.zone-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.gaffer-tape {
   background: var(--yellow);
   color: var(--yellow-ink);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  padding: 3px 10px;
+  padding: 4px 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  transform: rotate(-1.5deg);
+  transform: rotate(-1.2deg);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.5);
 }
-.cluster-tape.red { background: var(--red); color: #fff; transform: rotate(1.2deg); }
+.gaffer-tape.red { background: var(--red); color: #fff; transform: rotate(1deg); }
 
-.wall-posters {
-  display: flex;
-  gap: 18px;
-  margin-top: 12px;
-}
+.wall-posters { display: flex; gap: 24px; }
 .wall-pin {
-  width: 210px;
-  background: #0c0e13;
+  width: 220px;
+  background: #101218;
   border: 1px solid var(--line-strong);
-  border-radius: 4px;
+  border-radius: 3px;
   overflow: hidden;
   cursor: zoom-in;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.65);
   transition: transform 0.2s ease, border-color 0.2s ease;
+  position: relative;
 }
-.wall-pin:hover { transform: translateY(-4px); border-color: var(--yellow); }
-.wall-pin img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+.wall-pin::before {
+  content: "";
+  position: absolute;
+  top: -4px; left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 48px; height: 14px;
+  background: rgba(245, 197, 24, 0.72);
+  z-index: 3;
+}
+.wall-pin:hover { transform: translateY(-5px) scale(1.02); border-color: var(--yellow); }
+.wall-pin img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; pointer-events: none; }
 .wall-pin small {
   display: block;
-  padding: 8px 10px;
+  padding: 9px 10px;
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--muted);
 }
 
-/* Interactive Corner Minimap */
+/* Wall HUD: Zoom Controls + Live Minimap */
+.wall-hud-left {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.zoom-rack {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(12, 14, 19, 0.94);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 4px;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.zoom-rack button {
+  appearance: none; border: 0; background: #181c26; color: var(--ink);
+  width: 28px; height: 28px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono);
+}
+.zoom-rack button:hover { background: var(--yellow); color: var(--yellow-ink); }
+.zoom-rack span { padding: 0 8px; color: var(--yellow); min-width: 48px; text-align: center; }
+
 .minimap {
   position: absolute;
   right: 20px;
@@ -676,77 +761,84 @@ header.deck-bar {
   border: 1px solid var(--line-strong);
   border-radius: 8px;
   padding: 12px;
-  width: 240px;
+  width: 250px;
 }
-.minimap-head {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--muted);
-  margin-bottom: 8px;
-  text-transform: uppercase;
-}
-.minimap-btns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
-.minimap-btns button {
-  appearance: none;
+.minimap-radar {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  background: #07080b;
   border: 1px solid var(--line);
-  background: #141821;
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  padding: 7px 8px;
   border-radius: 4px;
-  cursor: pointer;
-  text-align: left;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.radar-dot {
+  position: absolute;
+  background: rgba(255,255,255,0.22);
+  border-radius: 2px;
+}
+.radar-vp {
+  position: absolute;
+  border: 1.5px solid var(--yellow);
+  background: rgba(245, 197, 24, 0.12);
+  pointer-events: none;
+}
+.minimap-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.minimap-btns button {
+  appearance: none; border: 1px solid var(--line); background: #141821; color: var(--ink);
+  font-family: var(--font-mono); font-size: 10px; padding: 6px 8px; border-radius: 4px; cursor: pointer; text-align: left;
 }
 .minimap-btns button:hover { border-color: var(--yellow); color: var(--yellow); }
-.wall-hint {
-  position: absolute;
-  left: 20px;
-  bottom: 20px;
-  z-index: 30;
-  background: rgba(12, 14, 19, 0.88);
-  border: 1px solid var(--line);
-  padding: 8px 12px;
-  border-radius: 5px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-}
 
 /* ==========================================================================
-   MODE 04: KINETIC STREET ZINE ("ISSUE 01" + TEAR-OFF BOOKING TICKET)
+   MODE 04: KINETIC STREET ZINE (CLIP-PATH TRANSITIONS + TEAR-OFF TICKET)
    ========================================================================== */
 .zine-stage {
   width: 100%;
   height: 100%;
-  background-color: #0d0e11;
-  background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-color: #0c0d10;
+  background-image: radial-gradient(rgba(255,255,255,0.065) 1px, transparent 1px);
   background-size: 10px 10px;
   display: flex;
   flex-direction: column;
+  position: relative;
+}
+
+.zine-viewport {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
 }
 
 .zine-spread {
-  flex: 1;
-  min-height: 0;
-  padding: 28px 48px;
+  position: absolute;
+  inset: 0;
+  padding: 28px 52px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 36px;
+  gap: 40px;
   align-items: center;
   overflow-y: auto;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(40px) scale(0.98);
+  clip-path: inset(0 0 0 100%);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+              clip-path 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.28s ease;
 }
-.zine-spread[hidden] { display: none !important; }
+.zine-spread.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+  clip-path: inset(0 0 0 0%);
+}
 
 .zine-big {
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 7vw, 7.2rem);
+  font-size: clamp(3.4rem, 7.2vw, 7.2rem);
   line-height: 0.9;
   text-transform: uppercase;
   letter-spacing: -0.02em;
@@ -771,10 +863,10 @@ header.deck-bar {
   height: min(64vh, 520px);
   overflow: hidden;
   position: relative;
+  box-shadow: 10px 10px 0 var(--yellow);
 }
 .zine-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* Perforated Tear-Off Booking Ticket */
 .ticket-wrap {
   grid-column: 1 / -1;
   max-width: 780px;
@@ -788,12 +880,9 @@ header.deck-bar {
   color: var(--yellow-ink);
   border-radius: 6px;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  box-shadow: 12px 12px 0 rgba(255,255,255,0.12);
 }
-.ticket-left {
-  padding: 32px;
-  border-right: 3px dashed #0a0b0e;
-}
+.ticket-left { padding: 32px; border-right: 3px dashed #0a0b0e; }
 .ticket-left h2 {
   margin: 0 0 10px;
   font-family: var(--font-display);
@@ -804,42 +893,18 @@ header.deck-bar {
 .ticket-left p { margin: 0 0 18px; font-weight: 500; }
 .ticket-stub {
   padding: 28px 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  text-align: center;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
   background: #e8b812;
-  transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), opacity 0.4s ease;
+  transition: transform 0.5s cubic-bezier(0.22,1,0.36,1), opacity 0.45s ease;
 }
-.ticket-stub.torn {
-  transform: translate(36px, 28px) rotate(12deg);
-  opacity: 0.25;
-}
+.ticket-stub.torn { transform: translate(48px, 34px) rotate(14deg); opacity: 0.2; }
 .tear-btn {
-  appearance: none;
-  border: 2px solid #0a0b0e;
-  background: #0a0b0e;
-  color: var(--yellow);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 12px 16px;
-  text-transform: uppercase;
-  cursor: pointer;
-  width: 100%;
+  appearance: none; border: 2px solid #0a0b0e; background: #0a0b0e; color: var(--yellow);
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700; padding: 12px 16px; text-transform: uppercase; cursor: pointer; width: 100%;
 }
 .ticket-unlocked {
-  margin-top: 16px;
-  padding: 16px;
-  background: #0a0b0e;
-  color: var(--ink);
-  border-radius: 6px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  margin-top: 16px; padding: 14px; background: #0a0b0e; color: var(--ink); border-radius: 6px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
 }
 
 .zine-footer {
@@ -848,22 +913,14 @@ header.deck-bar {
   border-top: 2px solid var(--line-strong);
   background: #090a0d;
   padding: 0 28px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 12px;
 }
 
 /* Lightbox Modal */
 dialog.lb {
-  max-width: 92vw;
-  max-height: 92vh;
-  padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  background: #0a0b0e;
-  color: var(--ink);
+  max-width: 92vw; max-height: 92vh; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: 8px; background: #0a0b0e; color: var(--ink);
 }
 dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); }
 .lb-box { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
@@ -876,10 +933,13 @@ dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); 
   header.deck-bar { height: auto; padding: 10px 12px; flex-wrap: wrap; }
   .viewport { min-height: 82vh; overflow: visible; }
   .mode-view { position: relative; min-height: 82vh; }
-  .xray-ops, .xray-art, .os-grid, .zine-spread, .ticket { grid-template-columns: 1fr; }
-  .xray-ops, .xray-art { padding: 20px 16px 110px; }
-  .pipe-flow { grid-template-columns: repeat(2, 1fr); }
-  .proof-tape, .light-table-stage { grid-template-columns: 1fr; }
+  .xray-grid, .zine-spread, .ticket { grid-template-columns: 1fr; }
+  .xray-layer { padding: 20px 16px 110px; position: relative; }
+  .xray-art { position: absolute; inset: 0; }
+  .pipe-flow, .ops-apps-mini { grid-template-columns: 1fr 1fr; }
+  .os-desktop { overflow: auto; padding: 14px; }
+  .os-win { position: relative !important; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; margin-bottom: 14px; resize: none; }
+  .os-dock { display: none; }
   .ticket-left { border-right: 0; border-bottom: 3px dashed #0a0b0e; }
   .deck-actions .hide-sm { display: none; }
 }
@@ -914,78 +974,87 @@ dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); 
   <main class="viewport">
 
     <!-- ====================================================================
-         MODE 01: SPLIT-BRAIN X-RAY ("ART / OPS" LIVE SLIDER)
+         MODE 01: 1:1 ALIGNED SPLIT-BRAIN X-RAY (ART <-> OPS)
          ==================================================================== -->
     <section class="mode-view" id="view-xray">
       <div class="xray-stage">
-        <!-- UNDERNEATH: OPS / SYSTEMS LAYER -->
-        <div class="xray-ops">
-          <div class="ops-panel">
-            <span class="ops-tag">X-Ray Layer // GoHighLevel &amp; Custom Software</span>
-            <h2>The machinery behind the creative.</h2>
-            <div class="pipe-flow">
-              <div class="pipe-node"><b>01 Lead</b><span>60s SMS + Email</span></div>
-              <div class="pipe-node"><b>02 Call</b><span>~100 calls/day</span></div>
-              <div class="pipe-node"><b>03 Book</b><span>24h &amp; 2h ping</span></div>
-              <div class="pipe-node"><b>04 Show</b><span>No-show rebook</span></div>
-              <div class="pipe-node"><b>05 Close</b><span>~90% quota</span></div>
+        <!-- LAYER A (BOTTOM): OPS BLUEPRINT — EXACT 1:1 COORDINATES -->
+        <div class="xray-layer xray-ops">
+          <div class="xray-grid">
+            <div class="ops-left">
+              <span class="ops-tag">X-Ray Blueprint // GoHighLevel &amp; Custom Software</span>
+              <h2>Lead-to-booking pipeline &amp; operational telemetry.</h2>
+              <div class="pipe-flow">
+                <div class="pipe-node"><b>01 Lead</b><span>60s SMS/Email</span></div>
+                <div class="pipe-node"><b>02 Call</b><span>~100 calls/day</span></div>
+                <div class="pipe-node"><b>03 Book</b><span>24h &amp; 2h ping</span></div>
+                <div class="pipe-node"><b>04 Show</b><span>No-show flow</span></div>
+                <div class="pipe-node"><b>05 Close</b><span>~90% quota</span></div>
+              </div>
+              <div class="ops-metrics">
+                <div class="ops-stat"><b>~50/mo</b><span>Appointments booked (FBBC)</span></div>
+                <div class="ops-stat"><b>&lt;24h</b><span>Approvals (from 3-4 days)</span></div>
+                <div class="ops-stat"><b>5 Stores</b><span>DHL hubs in 4 US states</span></div>
+              </div>
+              <div class="ops-apps-mini">
+                <a class="ops-app-chip" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener"><span>Content Calendar</span><span>↗</span></a>
+                <a class="ops-app-chip" href="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" target="_blank" rel="noopener"><span>Pipeline CRM</span><span>↗</span></a>
+                <a class="ops-app-chip" href="https://loomwell-ops.github.io/tracker/demo.html" target="_blank" rel="noopener"><span>Job Tracker</span><span>↗</span></a>
+                <a class="ops-app-chip" href="https://loomwell-ops.github.io/budget/" target="_blank" rel="noopener"><span>USD/PHP Budget</span><span>↗</span></a>
+              </div>
             </div>
-            <div class="ops-metrics">
-              <div class="ops-stat"><b>~50/mo</b><span>Appointments booked (FBBC)</span></div>
-              <div class="ops-stat"><b>&lt;24h</b><span>Post approvals (from 3-4 days)</span></div>
-              <div class="ops-stat"><b>5 Stores</b><span>DHL hubs in 4 US states</span></div>
-            </div>
-          </div>
 
-          <div class="ops-panel">
-            <span class="ops-tag">Production Web Apps // Click to launch</span>
-            <div class="ops-apps-list">
-              <a class="ops-app-row" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener">
-                <div><b>Content Calendar</b><small>Cut client sign-off from 3-4 days to under 24 hours</small></div>
-                <span>DEMO ↗</span>
-              </a>
-              <a class="ops-app-row" href="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" target="_blank" rel="noopener">
-                <div><b>Contacts &amp; Pipeline CRM</b><small>6-stage drag-and-drop lead board with notes timeline</small></div>
-                <span>DEMO ↗</span>
-              </a>
-              <a class="ops-app-row" href="https://loomwell-ops.github.io/tracker/demo.html" target="_blank" rel="noopener">
-                <div><b>Job Application Tracker</b><small>Outreach board, calendar, and follow-up reminders</small></div>
-                <span>DEMO ↗</span>
-              </a>
-              <a class="ops-app-row" href="https://loomwell-ops.github.io/budget/" target="_blank" rel="noopener">
-                <div><b>USD / PHP Budget Tracker</b><small>Dual-currency cash flow with 30-day forecast</small></div>
-                <span>APP ↗</span>
-              </a>
+            <!-- 1:1 Wireframe Spec directly underneath the Poster -->
+            <div class="xray-spec-frame">
+              <img class="spec-ghost" id="specGhost" src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" alt="">
+              <div class="spec-top">
+                <span id="specCode">SPEC // PLATE 01 OF 06</span>
+                <span>4:5 RATIO · SAFE CROP</span>
+              </div>
+              <div class="spec-mid">
+                <b id="specTitle">Borders Are Just Lines on Paper.</b>
+                <ul id="specList">
+                  <li><strong>CLIENT:</strong> DHL Express (5 U.S. Hubs)</li>
+                  <li><strong>TECHNIQUE:</strong> Editorial Occlusion + 35mm Grain</li>
+                  <li><strong>MEDIA SPEC:</strong> Sized for $1/day Meta Hook Tests</li>
+                  <li><strong>WORKFLOW:</strong> Approved in &lt;24h via Custom Calendar</li>
+                </ul>
+              </div>
+              <div class="spec-bot">
+                <span>X-RAY ACTIVE</span>
+                <span>CLICK POSTER TO CYCLE SPEC</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- ON TOP: ART DIRECTION LAYER -->
-        <div class="xray-art" id="xrayArt">
-          <div class="art-copy">
-            <h1>Social campaigns &amp; <em>automated systems</em> that book calls.</h1>
-            <p>I direct high-contrast social campaigns and build the follow-up systems that turn leads into booked calls. Based in Manila, working US business hours.</p>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-              <a class="hw-btn cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" style="padding:12px 22px;font-size:13px">Book a 30-min call ↗</a>
-              <a class="hw-btn" href="resume.pdf" target="_blank" rel="noopener" style="padding:12px 18px;font-size:13px">Resume (PDF)</a>
-              <button type="button" class="hw-btn" id="jumpToOps" style="padding:12px 18px;font-size:13px">Peel to X-Ray →</button>
+        <!-- LAYER B (TOP): ART DIRECTION — EXACT 1:1 COORDINATES -->
+        <div class="xray-layer xray-art" id="xrayArt">
+          <div class="xray-grid">
+            <div class="art-copy">
+              <h1>Social campaigns &amp; <em>automated systems</em> that book calls.</h1>
+              <p>I direct high-contrast social campaigns and build the follow-up systems that turn leads into booked calls. Based in Manila, working US business hours.</p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+                <a class="hw-btn cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener" style="padding:12px 22px;font-size:13px">Book a 30-min call ↗</a>
+                <a class="hw-btn" href="resume.pdf" target="_blank" rel="noopener" style="padding:12px 18px;font-size:13px">Resume (PDF)</a>
+                <button type="button" class="hw-btn" id="jumpToOps" style="padding:12px 18px;font-size:13px">Peel to X-Ray →</button>
+              </div>
             </div>
-          </div>
 
-          <div class="art-poster-wrap" id="xrayPoster">
-            <img id="xrayPosterImg" src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" alt="DHL Express campaign cover">
-            <div class="art-poster-label">
-              <strong id="xrayPosterTitle">Borders Are Just Lines on Paper.</strong>
-              <span style="color:var(--yellow)">Click plate · 01/06</span>
+            <div class="art-poster-wrap" id="xrayPoster">
+              <img id="xrayPosterImg" src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" alt="DHL Express campaign cover">
+              <div class="art-poster-label">
+                <strong id="xrayPosterTitle">Borders Are Just Lines on Paper.</strong>
+                <span id="xrayPosterIdx" style="color:var(--yellow)">Click plate · 01/06</span>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="xray-beam" id="xrayBeam"></div>
 
-        <!-- LIVE ART / OPS SLIDER DOCK -->
         <div class="xray-dock">
-          <span class="art-lbl">0% ART</span>
+          <span>0% ART</span>
           <input type="range" class="xray-range" id="xraySlider" min="0" max="100" value="0" aria-label="Drag to peel between Art Direction and Operations X-Ray">
           <span class="ops-lbl" id="xrayPct">OPS 0%</span>
         </div>
@@ -993,99 +1062,115 @@ dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); 
     </section>
 
     <!-- ====================================================================
-         MODE 02: TACTILE WORKBENCH ("LOOMWELL OS")
+         MODE 02: REAL DRAGGABLE "LOOMWELL OS" WORKBENCH
          ==================================================================== -->
     <section class="mode-view" id="view-os" hidden>
-      <div class="os-desktop">
-        <div class="os-grid">
-          <!-- Module 1: Light Table -->
-          <div class="os-win focused" data-win>
-            <div class="os-bar">
-              <div class="os-bar-left"><span class="os-dot"></span>01 // LIGHT TABLE</div>
-              <span>6 PLATES · CLICK TO SCRUB</span>
-            </div>
-            <div class="os-body">
-              <div class="light-table-stage">
-                <div class="lt-main">
-                  <img id="ltMainImg" src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" alt="Selected poster">
-                </div>
-                <div class="lt-strip" id="ltStrip"></div>
-              </div>
+      <div class="os-desktop" id="osDesktop">
+        <!-- Window 1: Light Table -->
+        <div class="os-win focused" id="win-lt" data-win style="left:24px; top:20px; width:46%; height:52%;">
+          <div class="os-bar" data-drag="win-lt">
+            <div class="os-bar-left"><span class="os-dot"></span>01 // LIGHT TABLE</div>
+            <div class="os-win-ctrls">
+              <span>DRAG BAR</span>
+              <button type="button" class="os-min-btn" data-min="win-lt" title="Minimize">−</button>
             </div>
           </div>
-
-          <!-- Module 2: Live CRM & App Terminal -->
-          <div class="os-win" data-win>
-            <div class="os-bar">
-              <div class="os-bar-left"><span class="os-dot"></span>02 // LIVE SOFTWARE TERMINAL</div>
-              <a id="termExtLink" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener" style="color:var(--yellow)">OPEN TAB ↗</a>
-            </div>
-            <div class="os-body" style="display:flex;flex-direction:column">
-              <div class="term-tabs" id="termTabs">
-                <button type="button" class="on" data-url="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html">Content Calendar</button>
-                <button type="button" data-url="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html">Pipeline CRM</button>
-                <button type="button" data-url="https://loomwell-ops.github.io/tracker/demo.html">Job Tracker</button>
-                <button type="button" data-url="https://loomwell-ops.github.io/budget/">USD/PHP Budget</button>
-              </div>
-              <iframe class="term-frame" id="termFrame" src="" title="Live web app terminal"></iframe>
+          <div class="os-body">
+            <div class="light-table-stage">
+              <div class="lt-main"><img id="ltMainImg" src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" alt="Selected poster"></div>
+              <div class="lt-strip" id="ltStrip"></div>
             </div>
           </div>
+        </div>
 
-          <!-- Module 3: Proof Tape (Verbatim Testimonials) -->
-          <div class="os-win" data-win>
-            <div class="os-bar">
-              <div class="os-bar-left"><span class="os-dot"></span>03 // PROOF TAPE</div>
-              <span>VERBATIM CLIENT QUOTES</span>
-            </div>
-            <div class="os-body">
-              <div class="proof-tape">
-                <blockquote class="tape-card" style="margin:0">
-                  <p>“Working with Japhette completely elevated our local marketing and store operations. From designing sharp ad creatives and promotional graphics to streamlining our retail compliance and onboarding forms, he brings a rare mix of creativity and operational discipline.”</p>
-                  <cite>Dom, Store Owner, DHL Express Partner Location</cite>
-                </blockquote>
-                <blockquote class="tape-card" style="margin:0">
-                  <p>“Japhette was instrumental in keeping our member accounts, billing, and lead funnels running smoothly. He handled everything from CRM automation and social media content to member support with speed, accuracy, and zero drama.”</p>
-                  <cite>Steve, Owner, Fit Body Boot Camp</cite>
-                </blockquote>
-              </div>
+        <!-- Window 2: Live Software Terminal -->
+        <div class="os-win" id="win-term" data-win style="left:50%; top:20px; width:48%; height:56%;">
+          <div class="os-bar" data-drag="win-term">
+            <div class="os-bar-left"><span class="os-dot"></span>02 // LIVE SOFTWARE TERMINAL</div>
+            <div class="os-win-ctrls">
+              <a id="termExtLink" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener" style="color:var(--yellow)">TAB ↗</a>
+              <button type="button" class="os-min-btn" data-min="win-term" title="Minimize">−</button>
             </div>
           </div>
+          <div class="os-body" style="display:flex;flex-direction:column">
+            <div class="term-tabs" id="termTabs">
+              <button type="button" class="on" data-url="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html">Content Calendar</button>
+              <button type="button" data-url="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html">Pipeline CRM</button>
+              <button type="button" data-url="https://loomwell-ops.github.io/tracker/demo.html">Job Tracker</button>
+              <button type="button" data-url="https://loomwell-ops.github.io/budget/">USD/PHP Budget</button>
+            </div>
+            <iframe class="term-frame" id="termFrame" src="" title="Live web app terminal"></iframe>
+          </div>
+        </div>
 
-          <!-- Module 4: Booking Deck -->
-          <div class="os-win" data-win>
-            <div class="os-bar">
-              <div class="os-bar-left"><span class="os-dot"></span>04 // BOOKING DECK</div>
+        <!-- Window 3: Proof Tape -->
+        <div class="os-win" id="win-proof" data-win style="left:24px; top:56%; width:46%; height:34%;">
+          <div class="os-bar" data-drag="win-proof">
+            <div class="os-bar-left"><span class="os-dot"></span>03 // PROOF TAPE</div>
+            <div class="os-win-ctrls">
+              <span>VERBATIM</span>
+              <button type="button" class="os-min-btn" data-min="win-proof" title="Minimize">−</button>
+            </div>
+          </div>
+          <div class="os-body">
+            <div class="proof-tape">
+              <blockquote class="tape-card" style="margin:0">
+                <p>“Working with Japhette completely elevated our local marketing and store operations. From designing sharp ad creatives and promotional graphics to streamlining our retail compliance and onboarding forms, he brings a rare mix of creativity and operational discipline.”</p>
+                <cite>Dom, Store Owner, DHL Express Partner Location</cite>
+              </blockquote>
+              <blockquote class="tape-card" style="margin:0">
+                <p>“Japhette was instrumental in keeping our member accounts, billing, and lead funnels running smoothly. He handled everything from CRM automation and social media content to member support with speed, accuracy, and zero drama.”</p>
+                <cite>Steve, Owner, Fit Body Boot Camp</cite>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+
+        <!-- Window 4: Booking Deck -->
+        <div class="os-win" id="win-book" data-win style="left:50%; top:60%; width:48%; height:30%;">
+          <div class="os-bar" data-drag="win-book">
+            <div class="os-bar-left"><span class="os-dot"></span>04 // BOOKING DECK</div>
+            <div class="os-win-ctrls">
               <span id="osClock">MANILA, PH</span>
-            </div>
-            <div class="os-body" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
-              <div class="deck-rates">
-                <div class="deck-row"><b>Free Mini Audit</b><span>FREE</span></div>
-                <div class="deck-row"><b>Lead-to-Booking Setup (2-week GHL sprint)</b><span>FROM $300</span></div>
-                <div class="deck-row"><b>Social Media Management</b><span>$350 / MO</span></div>
-                <div class="deck-row"><b>GoHighLevel Automation / EA Ops</b><span>$12/HR · $8/HR</span></div>
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <a class="hw-btn cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call ↗</a>
-                <a class="hw-btn" href="mailto:loomwellops@gmail.com">Email</a>
-                <a class="hw-btn" href="resume.pdf" target="_blank" rel="noopener">Resume.pdf</a>
-                <a class="hw-btn" href="design.html">Design Concepts</a>
-              </div>
+              <button type="button" class="os-min-btn" data-min="win-book" title="Minimize">−</button>
             </div>
           </div>
+          <div class="os-body" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+            <div class="deck-rates">
+              <div class="deck-row"><b>Free Mini Audit / Lead-to-Booking Setup</b><span>FREE · FROM $300</span></div>
+              <div class="deck-row"><b>Social Media · GHL Automation · EA Ops</b><span>$350/MO · $12/HR · $8/HR</span></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="hw-btn cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Book a call ↗</a>
+              <a class="hw-btn" href="mailto:loomwellops@gmail.com">Email</a>
+              <a class="hw-btn" href="resume.pdf" target="_blank" rel="noopener">Resume.pdf</a>
+              <a class="hw-btn" href="design.html">Design</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- OS Dock -->
+        <div class="os-dock">
+          <button type="button" class="active" data-restore="win-lt">01 Light Table</button>
+          <button type="button" class="active" data-restore="win-term">02 Terminal</button>
+          <button type="button" class="active" data-restore="win-proof">03 Proof</button>
+          <button type="button" class="active" data-restore="win-book">04 Booking</button>
+          <span class="sep"></span>
+          <button type="button" id="resetOsBtn" style="color:var(--yellow)">Reset Grid</button>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         MODE 03: INFINITE DARKROOM WALL (2D SPATIAL CANVAS + MINIMAP)
+         MODE 03: INFINITE DARKROOM WALL (INERTIA + ZOOM + LIVE MINIMAP)
          ==================================================================== -->
     <section class="mode-view" id="view-wall" hidden>
       <div class="wall-viewport" id="wallViewport">
         <div class="wall-world" id="wallWorld">
 
-          <!-- Cluster A: DHL Express 5 US Hubs -->
-          <div class="wall-cluster" style="left:120px; top:120px;">
-            <span class="cluster-tape">01 // DHL Express (5 US Hubs · Jan - Oct 2026)</span>
+          <!-- Zone 1: DHL Express -->
+          <div class="wall-zone" style="left:120px; top:110px;">
+            <div class="zone-header"><span class="gaffer-tape">01 // DHL Express (5 US Hubs · Jan - Oct 2026)</span></div>
             <div class="wall-posters">
               <div class="wall-pin" data-lb="work/lb/borders.jpg" data-fb="borders.jpg" data-cap="Borders Are Just Lines on Paper — DHL Express">
                 <img src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" loading="lazy" alt="Borders">
@@ -1106,9 +1191,9 @@ dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); 
             </div>
           </div>
 
-          <!-- Cluster B: Zapatos Culture -->
-          <div class="wall-cluster" style="left:1220px; top:160px;">
-            <span class="cluster-tape red">02 // Zapatos Sneaker Culture (Concept)</span>
+          <!-- Zone 2: Zapatos Culture -->
+          <div class="wall-zone" style="left:1260px; top:140px;">
+            <div class="zone-header"><span class="gaffer-tape red">02 // Zapatos Sneaker Culture (Concept)</span></div>
             <div class="wall-posters">
               <div class="wall-pin" data-lb="work/lb/4am-delivery.jpg" data-fb="4am-delivery.jpg" data-cap="4:00 AM Delivery — Zapatos Initial D Study">
                 <img src="work/lb/4am-delivery.jpg" onerror="this.onerror=null;this.src='4am-delivery.jpg'" loading="lazy" alt="4AM Delivery">
@@ -1125,28 +1210,28 @@ dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); 
             </div>
           </div>
 
-          <!-- Cluster C: Systems & 4 Web Apps -->
-          <div class="wall-cluster" style="left:180px; top:760px; width:760px;">
-            <span class="cluster-tape">03 // Systems &amp; 4 Live Web Apps</span>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
-              <a class="ops-app-row" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener">
-                <div><b>Content Calendar</b><small>3-4 days to &lt;24h approval</small></div><span>OPEN ↗</span>
+          <!-- Zone 3: Systems & 4 Web Apps -->
+          <div class="wall-zone" style="left:140px; top:760px; width:820px;">
+            <div class="zone-header"><span class="gaffer-tape">03 // Systems &amp; 4 Live Web Apps</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <a class="ops-app-chip" style="padding:18px" href="https://loomwell-ops.github.io/smm-calendar/calendar-demo.html" target="_blank" rel="noopener">
+                <div><b style="display:block;font-size:14px">Content Calendar</b><small style="color:var(--muted)">3-4 days to &lt;24h approval</small></div><span style="color:var(--yellow)">OPEN ↗</span>
               </a>
-              <a class="ops-app-row" href="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" target="_blank" rel="noopener">
-                <div><b>Pipeline CRM</b><small>6-stage lead board</small></div><span>OPEN ↗</span>
+              <a class="ops-app-chip" style="padding:18px" href="https://loomwell-ops.github.io/contact-pipeline-lead/crm-demo.html" target="_blank" rel="noopener">
+                <div><b style="display:block;font-size:14px">Pipeline CRM</b><small style="color:var(--muted)">6-stage lead board</small></div><span style="color:var(--yellow)">OPEN ↗</span>
               </a>
-              <a class="ops-app-row" href="https://loomwell-ops.github.io/tracker/demo.html" target="_blank" rel="noopener">
-                <div><b>Job Tracker</b><small>Outreach &amp; follow-ups</small></div><span>OPEN ↗</span>
+              <a class="ops-app-chip" style="padding:18px" href="https://loomwell-ops.github.io/tracker/demo.html" target="_blank" rel="noopener">
+                <div><b style="display:block;font-size:14px">Job Tracker</b><small style="color:var(--muted)">Outreach &amp; follow-ups</small></div><span style="color:var(--yellow)">OPEN ↗</span>
               </a>
-              <a class="ops-app-row" href="https://loomwell-ops.github.io/budget/" target="_blank" rel="noopener">
-                <div><b>USD/PHP Budget</b><small>Dual-currency forecast</small></div><span>OPEN ↗</span>
+              <a class="ops-app-chip" style="padding:18px" href="https://loomwell-ops.github.io/budget/" target="_blank" rel="noopener">
+                <div><b style="display:block;font-size:14px">USD/PHP Budget</b><small style="color:var(--muted)">Dual-currency forecast</small></div><span style="color:var(--yellow)">OPEN ↗</span>
               </a>
             </div>
           </div>
 
-          <!-- Cluster D: Brand Concepts -->
-          <div class="wall-cluster" style="left:1140px; top:760px;">
-            <span class="cluster-tape red">04 // DR.PPF &amp; Elusive Wraps (Concept)</span>
+          <!-- Zone 4: Brand Concepts -->
+          <div class="wall-zone" style="left:1220px; top:760px;">
+            <div class="zone-header"><span class="gaffer-tape red">04 // DR.PPF &amp; Elusive Wraps (Concept)</span></div>
             <div class="wall-posters">
               <div class="wall-pin" data-lb="work/drppf-15.jpg" data-fb="work/t/drppf-15.jpg" data-cap="DR.PPF Brand Board Concept">
                 <img src="work/t/drppf-15.jpg" onerror="this.onerror=null;this.src='og-image.jpg'" loading="lazy" alt="DR.PPF Brand Board">
@@ -1161,93 +1246,111 @@ dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); 
 
         </div>
 
-        <div class="wall-hint">Drag anywhere to pan the studio wall · Click any poster to enlarge</div>
+        <!-- Zoom HUD -->
+        <div class="wall-hud-left">
+          <div class="zoom-rack">
+            <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+            <span id="zoomReadout">100%</span>
+            <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+            <button type="button" id="zoomReset" style="width:auto;padding:0 8px">1:1</button>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);background:rgba(12,14,19,0.88);padding:7px 10px;border-radius:5px;border:1px solid var(--line)">Flick to glide · Wheel to zoom</span>
+        </div>
 
+        <!-- Live Minimap -->
         <div class="minimap">
-          <div class="minimap-head"><span>Studio Minimap</span><span>Fly to zone</span></div>
+          <div class="minimap-radar" id="radar">
+            <div class="radar-dot" style="left:5%;top:7%;width:40%;height:30%"></div>
+            <div class="radar-dot" style="left:52%;top:9%;width:32%;height:30%"></div>
+            <div class="radar-dot" style="left:6%;top:50%;width:34%;height:26%"></div>
+            <div class="radar-dot" style="left:50%;top:50%;width:24%;height:26%"></div>
+            <div class="radar-vp" id="radarVp"></div>
+          </div>
           <div class="minimap-btns">
-            <button type="button" data-fly="0,0">01 DHL Hubs</button>
-            <button type="button" data-fly="-1080,-40">02 Zapatos</button>
-            <button type="button" data-fly="-40,-620">03 Web Apps</button>
-            <button type="button" data-fly="-1000,-620">04 Brands</button>
+            <button type="button" data-fly="60,40">01 DHL Hubs</button>
+            <button type="button" data-fly="1180,60">02 Zapatos</button>
+            <button type="button" data-fly="80,680">03 Web Apps</button>
+            <button type="button" data-fly="1140,680">04 Brands</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         MODE 04: KINETIC STREET ZINE ("ISSUE 01" + TEAR-OFF BOOKING TICKET)
+         MODE 04: KINETIC STREET ZINE (CLIP-PATH TRANSITIONS + TEAR TICKET)
          ==================================================================== -->
     <section class="mode-view" id="view-zine" hidden>
       <div class="zine-stage">
-        <!-- Page 1: Cover -->
-        <div class="zine-spread" data-zine="0">
-          <div>
-            <span class="zine-sticker">Issue 01 // Manila to US Hours</span>
-            <h2 class="zine-big">Don’t<br><span>Blend In.</span></h2>
-            <p style="margin:20px 0 24px;max-width:42ch;color:#b4bac6;font-size:17px">Creative direction for 5 US DHL Express stores (Jan - Oct 2026) and GoHighLevel automation that booked ~50 appointments a month at Fit Body Boot Camp.</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <a class="hw-btn cta" href="social.html" target="_blank" rel="noopener">Open Social Page ↗</a>
-              <a class="hw-btn" href="lookbook.html" target="_blank" rel="noopener">Open 17-Page Lookbook ↗</a>
+        <div class="zine-viewport">
+          <!-- Spread 1 -->
+          <div class="zine-spread active" data-zine="0">
+            <div>
+              <span class="zine-sticker">Issue 01 // Manila to US Hours</span>
+              <h2 class="zine-big">Don’t<br><span>Blend In.</span></h2>
+              <p style="margin:20px 0 24px;max-width:42ch;color:#b4bac6;font-size:17px">Creative direction for 5 US DHL Express stores (Jan - Oct 2026) and GoHighLevel automation that booked ~50 appointments a month at Fit Body Boot Camp.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <a class="hw-btn cta" href="social.html" target="_blank" rel="noopener">Open Social Page ↗</a>
+                <a class="hw-btn" href="lookbook.html" target="_blank" rel="noopener">Open 17-Page Lookbook ↗</a>
+              </div>
+            </div>
+            <div class="zine-photo">
+              <img src="work/lb/dont-blend-in.jpg" onerror="this.onerror=null;this.src='dont-blend-in.jpg'" alt="Don't Blend In">
             </div>
           </div>
-          <div class="zine-photo">
-            <img src="work/lb/dont-blend-in.jpg" onerror="this.onerror=null;this.src='dont-blend-in.jpg'" alt="Don't Blend In">
-          </div>
-        </div>
 
-        <!-- Page 2: DHL Express -->
-        <div class="zine-spread" data-zine="1" hidden>
-          <div class="zine-photo">
-            <img src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" alt="Borders Are Just Lines on Paper">
+          <!-- Spread 2 -->
+          <div class="zine-spread" data-zine="1">
+            <div class="zine-photo">
+              <img src="work/lb/borders.jpg" onerror="this.onerror=null;this.src='borders.jpg'" alt="Borders Are Just Lines on Paper">
+            </div>
+            <div>
+              <span class="zine-sticker">Spread 02 // DHL Express</span>
+              <h2 class="zine-big">5 Hubs.<br><span>4 States.</span></h2>
+              <p style="margin:20px 0 24px;max-width:42ch;color:#b4bac6;font-size:17px">Replaced stock franchise templates with one-subject editorial covers across Utah, Colorado, California, and Washington. Cut approval time from 3-4 days to under 24 hours with my custom Content Calendar.</p>
+              <p style="font-family:var(--font-mono);font-size:12px;color:var(--yellow)">“He brings a rare mix of creativity and operational discipline.” — Dom, Store Owner</p>
+            </div>
           </div>
-          <div>
-            <span class="zine-sticker">Spread 02 // DHL Express</span>
-            <h2 class="zine-big">5 Hubs.<br><span>4 States.</span></h2>
-            <p style="margin:20px 0 24px;max-width:42ch;color:#b4bac6;font-size:17px">Replaced stock franchise templates with one-subject editorial covers across Utah, Colorado, California, and Washington. Cut approval time from 3-4 days to under 24 hours with my custom Content Calendar.</p>
-            <p style="font-family:var(--font-mono);font-size:12px;color:var(--yellow)">“He brings a rare mix of creativity and operational discipline.” — Dom, Store Owner</p>
-          </div>
-        </div>
 
-        <!-- Page 3: Zapatos -->
-        <div class="zine-spread" data-zine="2" hidden>
-          <div>
-            <span class="zine-sticker">Spread 03 // Zapatos Concept</span>
-            <h2 class="zine-big">4:00 AM<br><span>Delivery.</span></h2>
-            <p style="margin:20px 0 24px;max-width:42ch;color:#b4bac6;font-size:17px">Sneaker culture and street style studies built for organic shares, comments, and saves. Editorial occlusion, Kodak film grain, and zero stock templates.</p>
-            <a class="hw-btn" href="lookbook.html" target="_blank" rel="noopener">See full Lookbook ↗</a>
+          <!-- Spread 3 -->
+          <div class="zine-spread" data-zine="2">
+            <div>
+              <span class="zine-sticker">Spread 03 // Zapatos Concept</span>
+              <h2 class="zine-big">4:00 AM<br><span>Delivery.</span></h2>
+              <p style="margin:20px 0 24px;max-width:42ch;color:#b4bac6;font-size:17px">Sneaker culture and street style studies built for organic shares, comments, and saves. Editorial occlusion, Kodak film grain, and zero stock templates.</p>
+              <a class="hw-btn" href="lookbook.html" target="_blank" rel="noopener">See full Lookbook ↗</a>
+            </div>
+            <div class="zine-photo">
+              <img src="work/lb/4am-delivery.jpg" onerror="this.onerror=null;this.src='4am-delivery.jpg'" alt="4:00 AM Delivery">
+            </div>
           </div>
-          <div class="zine-photo">
-            <img src="work/lb/4am-delivery.jpg" onerror="this.onerror=null;this.src='4am-delivery.jpg'" alt="4:00 AM Delivery">
-          </div>
-        </div>
 
-        <!-- Page 4: Tear-Off Booking Ticket -->
-        <div class="zine-spread" data-zine="3" hidden>
-          <div class="ticket-wrap">
-            <div class="ticket">
-              <div class="ticket-left">
-                <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;text-transform:uppercase">Admit One // Free 30-Min Audit Call</span>
-                <h2>Fix your feed &amp; lead follow-up.</h2>
-                <p>Tell me how leads or content move today. I will tell you honestly what I would fix first. Replies within one business day.</p>
-                <div style="font-family:var(--font-mono);font-size:12px;font-weight:700">SMM $350/MO · GHL SETUP FROM $300 · EA $8/HR</div>
-                <div class="ticket-unlocked" id="ticketUnlocked" hidden>
-                  <a class="hw-btn cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Open Calendly ↗</a>
-                  <a class="hw-btn" href="mailto:loomwellops@gmail.com">loomwellops@gmail.com</a>
-                  <a class="hw-btn" href="resume.pdf" target="_blank" rel="noopener">Resume.pdf</a>
+          <!-- Spread 4: Tear-Off Booking Ticket -->
+          <div class="zine-spread" data-zine="3">
+            <div class="ticket-wrap">
+              <div class="ticket">
+                <div class="ticket-left">
+                  <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;text-transform:uppercase">Admit One // Free 30-Min Audit Call</span>
+                  <h2>Fix your feed &amp; lead follow-up.</h2>
+                  <p>Tell me how leads or content move today. I will tell you honestly what I would fix first. Replies within one business day.</p>
+                  <div style="font-family:var(--font-mono);font-size:12px;font-weight:700">SMM $350/MO · GHL SETUP FROM $300 · EA $8/HR</div>
+                  <div class="ticket-unlocked" id="ticketUnlocked" hidden>
+                    <a class="hw-btn cta" href="https://calendly.com/loomwellops/30min" target="_blank" rel="noopener">Open Calendly ↗</a>
+                    <a class="hw-btn" href="mailto:loomwellops@gmail.com">loomwellops@gmail.com</a>
+                    <a class="hw-btn" href="resume.pdf" target="_blank" rel="noopener">Resume.pdf</a>
+                  </div>
                 </div>
-              </div>
-              <div class="ticket-stub" id="ticketStub">
-                <div style="font-family:var(--font-mono);font-size:11px;font-weight:700">ISSUE 01<br>NO. 0042</div>
-                <button type="button" class="tear-btn" id="tearTicketBtn">Tear Ticket ✂</button>
-                <div style="font-family:var(--font-mono);font-size:10px">MANILA · US HOURS</div>
+                <div class="ticket-stub" id="ticketStub">
+                  <div style="font-family:var(--font-mono);font-size:11px;font-weight:700">ISSUE 01<br>NO. 0042</div>
+                  <button type="button" class="tear-btn" id="tearTicketBtn">Tear Ticket ✂</button>
+                  <div style="font-family:var(--font-mono);font-size:10px">MANILA · US HOURS</div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         <div class="zine-footer">
-          <span id="zineCounter">ISSUE 01 // SPREAD 01 OF 04</span>
+          <span id="zineCounter">ISSUE 01 // SPREAD 01 OF 04 · KEYS ← →</span>
           <div style="display:flex;gap:8px">
             <button type="button" class="hw-btn" id="zinePrev">← Prev Cut</button>
             <button type="button" class="hw-btn cta" id="zineNext">Next Cut →</button>
@@ -1272,27 +1375,23 @@ dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); 
 
 <script>
 (function () {
-  // ---- 0. Synthesized Mechanical Audio (Web Audio API, OFF by default) ----
-  var sfxOn = false;
-  var audioCtx = null;
+  // ---- 0. Synthesized Mechanical Audio (OFF by default) ----
+  var sfxOn = false, audioCtx = null;
   var sfxBtn = document.getElementById("sfxToggle");
-
   function playClick(freq, dur) {
     if (!sfxOn) return;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      var o = audioCtx.createOscillator();
-      var g = audioCtx.createGain();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
       o.type = "triangle";
-      o.frequency.setValueAtTime(freq || 420, audioCtx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(90, audioCtx.currentTime + (dur || 0.045));
-      g.gain.setValueAtTime(0.14, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.045));
+      o.frequency.setValueAtTime(freq || 440, audioCtx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(85, audioCtx.currentTime + (dur || 0.04));
+      g.gain.setValueAtTime(0.13, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.04));
       o.connect(g); g.connect(audioCtx.destination);
-      o.start(); o.stop(audioCtx.currentTime + (dur || 0.045));
+      o.start(); o.stop(audioCtx.currentTime + (dur || 0.04));
     } catch (e) {}
   }
-
   sfxBtn.addEventListener("click", function () {
     sfxOn = !sfxOn;
     sfxBtn.setAttribute("aria-pressed", String(sfxOn));
@@ -1301,7 +1400,7 @@ dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); 
     if (sfxOn) playClick(620, 0.05);
   });
 
-  // ---- 1. 4-Mode Hardware Switcher ----
+  // ---- 1. 4-Mode Switcher ----
   var modeBtns = [].slice.call(document.querySelectorAll(".mode-rack button"));
   var views = {
     xray: document.getElementById("view-xray"),
@@ -1309,9 +1408,10 @@ dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); 
     wall: document.getElementById("view-wall"),
     zine: document.getElementById("view-zine")
   };
-  var osLoaded = false;
+  var currentMode = "xray", osLoaded = false;
 
   function setMode(m) {
+    currentMode = m;
     playClick(520, 0.04);
     modeBtns.forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.mode === m)); });
     Object.keys(views).forEach(function (k) { views[k].hidden = k !== m; });
@@ -1319,17 +1419,18 @@ dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); 
       osLoaded = true;
       document.getElementById("termFrame").src = "https://loomwell-ops.github.io/smm-calendar/calendar-demo.html";
     }
+    if (m === "wall") updateRadar();
   }
   modeBtns.forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
 
-  // ---- 2. MODE 01: X-RAY LIVE SLIDER & POSTER CYCLE ----
+  // ---- 2. MODE 01: 1:1 X-RAY SLIDER + SYNCED POSTER/WIREFRAME SPEC ----
   var PLATES = [
-    { src: "work/lb/borders.jpg", fb: "borders.jpg", title: "Borders Are Just Lines on Paper." },
-    { src: "work/lb/dont-blend-in.jpg", fb: "dont-blend-in.jpg", title: "Don’t Blend In." },
-    { src: "work/lb/4am-delivery.jpg", fb: "4am-delivery.jpg", title: "4:00 AM Delivery." },
-    { src: "work/lb/stop-reading-ads.jpg", fb: "stop-reading-ads.jpg", title: "Stop Reading Ads. Send the Box." },
-    { src: "work/lb/snip-it.jpg", fb: "snip-it.jpg", title: "Snip It. I Dare You." },
-    { src: "work/lb/one-roll.jpg", fb: "one-roll.jpg", title: "One Roll. 220+ Countries." }
+    { src: "work/lb/borders.jpg", fb: "borders.jpg", title: "Borders Are Just Lines on Paper.", client: "DHL Express (5 U.S. Hubs)", tech: "Editorial Occlusion + 35mm Grain", spec: "Sized for $1/day Meta Hook Tests" },
+    { src: "work/lb/dont-blend-in.jpg", fb: "dont-blend-in.jpg", title: "Don’t Blend In.", client: "DHL Express (Awareness)", tech: "High-Contrast Yellow Focal Lock", spec: "Zero promo codes · Pure recall" },
+    { src: "work/lb/4am-delivery.jpg", fb: "4am-delivery.jpg", title: "4:00 AM Delivery.", client: "Zapatos Sneaker Culture", tech: "Initial D Night Film Emulation", spec: "Organic share & save study" },
+    { src: "work/lb/stop-reading-ads.jpg", fb: "stop-reading-ads.jpg", title: "Stop Reading Ads. Send the Box.", client: "DHL Express (Pattern Interrupt)", tech: "Stark Swiss Typographic Cut", spec: "Local reach test hook" },
+    { src: "work/lb/snip-it.jpg", fb: "snip-it.jpg", title: "Snip It. I Dare You.", client: "Zapatos Sneaker Culture", tech: "Macro Studio + Debate Copy", spec: "Comment-trigger engagement study" },
+    { src: "work/lb/one-roll.jpg", fb: "one-roll.jpg", title: "One Roll. 220+ Countries.", client: "DHL Express (International)", tech: "City-Code Typographic Label", spec: "Visual global reach proof" }
   ];
 
   var slider = document.getElementById("xraySlider");
@@ -1349,31 +1450,36 @@ dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); 
   slider.addEventListener("input", function () { updateXray(slider.value); });
   document.getElementById("jumpToOps").addEventListener("click", function () {
     playClick(340, 0.06);
-    var cur = +slider.value;
-    var target = cur < 50 ? 100 : 0;
-    var step = (target - cur) / 14;
-    var i = 0;
-    var t = setInterval(function () {
-      i++;
-      updateXray(cur + step * i);
-      if (i >= 14) { clearInterval(t); updateXray(target); }
-    }, 16);
+    var cur = +slider.value, target = cur < 50 ? 100 : 0, step = (target - cur) / 14, i = 0;
+    var t = setInterval(function () { i++; updateXray(cur + step * i); if (i >= 14) { clearInterval(t); updateXray(target); } }, 16);
   });
 
   var xpIdx = 0;
-  var xpImg = document.getElementById("xrayPosterImg");
-  var xpTitle = document.getElementById("xrayPosterTitle");
+  function renderPlate(i) {
+    xpIdx = (i + PLATES.length) % PLATES.length;
+    var p = PLATES[xpIdx];
+    var img = document.getElementById("xrayPosterImg");
+    var ghost = document.getElementById("specGhost");
+    img.onerror = function () { this.onerror = null; this.src = p.fb; };
+    ghost.onerror = function () { this.onerror = null; this.src = p.fb; };
+    img.src = p.src;
+    ghost.src = p.src;
+    document.getElementById("xrayPosterTitle").textContent = p.title;
+    document.getElementById("xrayPosterIdx").textContent = "Click plate · 0" + (xpIdx + 1) + "/06";
+    document.getElementById("specCode").textContent = "SPEC // PLATE 0" + (xpIdx + 1) + " OF 06";
+    document.getElementById("specTitle").textContent = p.title;
+    document.getElementById("specList").innerHTML =
+      "<li><strong>CLIENT:</strong> " + p.client + "</li>" +
+      "<li><strong>TECHNIQUE:</strong> " + p.tech + "</li>" +
+      "<li><strong>MEDIA SPEC:</strong> " + p.spec + "</li>" +
+      "<li><strong>WORKFLOW:</strong> Approved in &lt;24h via Custom Calendar</li>";
+  }
   document.getElementById("xrayPoster").addEventListener("click", function () {
     playClick(760, 0.035);
-    xpIdx = (xpIdx + 1) % PLATES.length;
-    var p = PLATES[xpIdx];
-    xpImg.onerror = function () { this.onerror = null; this.src = p.fb; };
-    xpImg.src = p.src;
-    xpTitle.textContent = p.title;
-    document.querySelector(".art-poster-label span").textContent = "Click plate · 0" + (xpIdx + 1) + "/06";
+    renderPlate(xpIdx + 1);
   });
 
-  // ---- 3. MODE 02: LOOMWELL OS WORKBENCH ----
+  // ---- 3. MODE 02: REAL DRAGGABLE & STACKABLE LOOMWELL OS WINDOWS ----
   var ltStrip = document.getElementById("ltStrip");
   var ltMain = document.getElementById("ltMainImg");
   PLATES.forEach(function (p, i) {
@@ -1382,8 +1488,7 @@ dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); 
     if (i === 0) b.className = "on";
     var im = document.createElement("img");
     im.onerror = function () { this.onerror = null; this.src = p.fb; };
-    im.src = p.src;
-    im.alt = p.title;
+    im.src = p.src; im.alt = p.title;
     b.appendChild(im);
     b.addEventListener("click", function () {
       playClick(680, 0.03);
@@ -1406,60 +1511,196 @@ dialog.lb::backdrop { background: rgba(4,5,8,0.88); backdrop-filter: blur(6px); 
     });
   });
 
-  document.querySelectorAll("[data-win]").forEach(function (w) {
-    w.addEventListener("mousedown", function () {
-      document.querySelectorAll("[data-win]").forEach(function (x) { x.classList.remove("focused"); });
-      w.classList.add("focused");
+  var topZ = 20;
+  var osDesktop = document.getElementById("osDesktop");
+  var DEFAULTS = {
+    "win-lt": { left: "24px", top: "20px", width: "46%", height: "52%" },
+    "win-term": { left: "50%", top: "20px", width: "48%", height: "56%" },
+    "win-proof": { left: "24px", top: "56%", width: "46%", height: "34%" },
+    "win-book": { left: "50%", top: "60%", width: "48%", height: "30%" }
+  };
+
+  function focusWin(win) {
+    topZ++;
+    document.querySelectorAll("[data-win]").forEach(function (w) { w.classList.remove("focused"); });
+    win.classList.add("focused");
+    win.style.zIndex = topZ;
+  }
+
+  document.querySelectorAll("[data-win]").forEach(function (win) {
+    win.addEventListener("pointerdown", function () { focusWin(win); });
+  });
+
+  document.querySelectorAll("[data-drag]").forEach(function (bar) {
+    bar.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("button, a")) return;
+      var win = document.getElementById(bar.dataset.drag);
+      focusWin(win);
+      var rect = win.getBoundingClientRect();
+      var desk = osDesktop.getBoundingClientRect();
+      var ox = e.clientX - rect.left;
+      var oy = e.clientY - rect.top;
+      win.style.width = rect.width + "px";
+      win.style.height = rect.height + "px";
+
+      function onMove(ev) {
+        var nx = Math.max(0, Math.min(desk.width - 120, ev.clientX - desk.left - ox));
+        var ny = Math.max(0, Math.min(desk.height - 60, ev.clientY - desk.top - oy));
+        win.style.left = nx + "px";
+        win.style.top = ny + "px";
+      }
+      function onUp() {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+      }
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
     });
   });
 
-  // ---- 4. MODE 03: INFINITE DARKROOM WALL (2D PAN + MINIMAP) ----
+  document.querySelectorAll("[data-min]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      playClick(300, 0.03);
+      var id = btn.dataset.min;
+      document.getElementById(id).classList.add("minimized");
+      var dockBtn = document.querySelector('[data-restore="' + id + '"]');
+      if (dockBtn) dockBtn.classList.remove("active");
+    });
+  });
+
+  document.querySelectorAll("[data-restore]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      playClick(540, 0.035);
+      var win = document.getElementById(btn.dataset.restore);
+      win.classList.remove("minimized");
+      focusWin(win);
+      btn.classList.add("active");
+    });
+  });
+
+  document.getElementById("resetOsBtn").addEventListener("click", function () {
+    playClick(620, 0.05);
+    Object.keys(DEFAULTS).forEach(function (id) {
+      var win = document.getElementById(id), d = DEFAULTS[id];
+      win.classList.remove("minimized");
+      win.style.left = d.left; win.style.top = d.top;
+      win.style.width = d.width; win.style.height = d.height;
+      var dockBtn = document.querySelector('[data-restore="' + id + '"]');
+      if (dockBtn) dockBtn.classList.add("active");
+    });
+  });
+
+  // ---- 4. MODE 03: DARKROOM WALL (INERTIA PHYSICS + ZOOM + LIVE RADAR) ----
   var vp = document.getElementById("wallViewport");
   var world = document.getElementById("wallWorld");
-  var wx = -60, wy = -60, dragging = false, sx = 0, sy = 0;
+  var radarVp = document.getElementById("radarVp");
+  var zoomReadout = document.getElementById("zoomReadout");
 
-  function applyWall(smooth) {
-    world.style.transition = smooth ? "transform 0.55s cubic-bezier(0.22,1,0.36,1)" : "none";
-    world.style.transform = "translate3d(" + wx + "px," + wy + "px,0)";
+  var wx = -60, wy = -40, scale = 1;
+  var vx = 0, vy = 0, dragging = false, lastX = 0, lastY = 0;
+
+  function clampWall() {
+    var minX = Math.min(80, vp.clientWidth - 2400 * scale - 80);
+    var minY = Math.min(80, vp.clientHeight - 1500 * scale - 80);
+    wx = Math.max(minX, Math.min(120, wx));
+    wy = Math.max(minY, Math.min(120, wy));
   }
-  applyWall(false);
+
+  function updateRadar() {
+    if (!radarVp || !vp.clientWidth) return;
+    var rx = (-wx / (2400 * scale)) * 100;
+    var ry = (-wy / (1500 * scale)) * 100;
+    var rw = (vp.clientWidth / (2400 * scale)) * 100;
+    var rh = (vp.clientHeight / (1500 * scale)) * 100;
+    radarVp.style.left = Math.max(0, Math.min(95, rx)) + "%";
+    radarVp.style.top = Math.max(0, Math.min(95, ry)) + "%";
+    radarVp.style.width = Math.min(100, rw) + "%";
+    radarVp.style.height = Math.min(100, rh) + "%";
+  }
+
+  function renderWall() {
+    clampWall();
+    world.style.transform = "translate3d(" + wx + "px," + wy + "px,0) scale(" + scale + ")";
+    zoomReadout.textContent = Math.round(scale * 100) + "%";
+    updateRadar();
+  }
+
+  // Physics loop for smooth flick inertia
+  (function wallLoop() {
+    if (!dragging && (Math.abs(vx) > 0.2 || Math.abs(vy) > 0.2)) {
+      wx += vx; wy += vy;
+      vx *= 0.91; vy *= 0.91;
+      renderWall();
+    }
+    requestAnimationFrame(wallLoop);
+  })();
 
   vp.addEventListener("pointerdown", function (e) {
-    if (e.target.closest(".minimap, .wall-pin, a")) return;
+    if (e.target.closest(".minimap, .wall-hud-left, .wall-pin, a")) return;
     dragging = true;
-    sx = e.clientX - wx;
-    sy = e.clientY - wy;
+    vx = 0; vy = 0;
+    lastX = e.clientX; lastY = e.clientY;
     world.style.transition = "none";
   });
   window.addEventListener("pointermove", function (e) {
     if (!dragging) return;
-    wx = Math.min(120, Math.max(-1600, e.clientX - sx));
-    wy = Math.min(120, Math.max(-1000, e.clientY - sy));
-    applyWall(false);
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    wx += dx; wy += dy;
+    vx = dx * 0.85; vy = dy * 0.85;
+    renderWall();
   });
   window.addEventListener("pointerup", function () { dragging = false; });
+
+  function setZoom(nextScale) {
+    scale = Math.max(0.45, Math.min(1.6, nextScale));
+    world.style.transition = "transform 0.22s ease";
+    renderWall();
+    setTimeout(function () { world.style.transition = "none"; }, 230);
+  }
+  vp.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    var delta = e.deltaY > 0 ? -0.08 : 0.08;
+    scale = Math.max(0.45, Math.min(1.6, scale + delta));
+    world.style.transition = "none";
+    renderWall();
+  }, { passive: false });
+
+  document.getElementById("zoomIn").addEventListener("click", function () { playClick(600, 0.03); setZoom(scale + 0.15); });
+  document.getElementById("zoomOut").addEventListener("click", function () { playClick(420, 0.03); setZoom(scale - 0.15); });
+  document.getElementById("zoomReset").addEventListener("click", function () { playClick(520, 0.03); setZoom(1); });
 
   document.querySelectorAll("[data-fly]").forEach(function (b) {
     b.addEventListener("click", function () {
       playClick(540, 0.04);
-      var coords = b.dataset.fly.split(",");
-      wx = +coords[0]; wy = +coords[1];
-      applyWall(true);
+      vx = 0; vy = 0;
+      var c = b.dataset.fly.split(",");
+      wx = -(+c[0]) * scale;
+      wy = -(+c[1]) * scale;
+      world.style.transition = "transform 0.55s cubic-bezier(0.22,1,0.36,1)";
+      renderWall();
+      setTimeout(function () { world.style.transition = "none"; }, 560);
     });
   });
+  renderWall();
 
-  // ---- 5. MODE 04: KINETIC STREET ZINE + TEAR-OFF TICKET ----
+  // ---- 5. MODE 04: KINETIC STREET ZINE (CLIP-PATH CUTS + KEYBOARD) ----
   var spreads = [].slice.call(document.querySelectorAll("[data-zine]"));
   var zCounter = document.getElementById("zineCounter");
   var zIdx = 0;
   function showZine(n) {
     playClick(700, 0.03);
     zIdx = (n + spreads.length) % spreads.length;
-    spreads.forEach(function (s, i) { s.hidden = i !== zIdx; });
-    zCounter.textContent = "ISSUE 01 // SPREAD 0" + (zIdx + 1) + " OF 0" + spreads.length;
+    spreads.forEach(function (s, i) { s.classList.toggle("active", i === zIdx); });
+    zCounter.textContent = "ISSUE 01 // SPREAD 0" + (zIdx + 1) + " OF 0" + spreads.length + " · KEYS ← →";
   }
   document.getElementById("zinePrev").addEventListener("click", function () { showZine(zIdx - 1); });
   document.getElementById("zineNext").addEventListener("click", function () { showZine(zIdx + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (currentMode !== "zine" || document.querySelector("dialog[open]")) return;
+    if (e.key === "ArrowRight") showZine(zIdx + 1);
+    else if (e.key === "ArrowLeft") showZine(zIdx - 1);
+  });
 
   document.getElementById("tearTicketBtn").addEventListener("click", function () {
     playClick(240, 0.09);
